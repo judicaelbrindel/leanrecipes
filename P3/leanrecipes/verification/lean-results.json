@@ -1,0 +1,1530 @@
+{
+  "testedAt": "2026-12-05T16:18:31.928Z",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "checks": [
+    {
+      "id": "lucas-primality-certificate",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "3de7c418dffe771d2b4a938b2ae01495f903e37cf24ff71e6a330974ac4f4ed0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 1756,
+      "log": "'certified_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "concrete-primality",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "47df00b93997eb0d73a74773a9dca83a21fe6a19ba654e6abe1e3c03baf54cfc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2570,
+      "log": "'recipe_concrete_primality' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "composite-factor",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "ffbb95c6dbd581e4714717ff95604da7c7809cfaca424e08a3ccbf96a6c08f9a",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2506,
+      "log": "'recipe_composite_factor' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "divisibility-witness",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "0b494671aab919f57d4a6eb06d6bb28308b98c2683a904560371b73f31dd63d7",
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2435,
+      "log": "'recipe_divisibility_witness' does not depend on any axioms\n"
+    },
+    {
+      "id": "divisibility-transitivity",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "7ad7dc26a8d6702af1ddbd31075ebc696d14dffb4a1a9fae875dc03a35d8d6e5",
+      "axioms": [
+        "propext"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2486,
+      "log": "'recipe_divisibility_transitivity' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "modular-remainder",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "718edd8cdab9856a699eea6bb5d94209dec74b35a0090a9a8b141e69cbcd9f75",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2430,
+      "log": "'recipe_modular_remainder' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "zmod-polynomial",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "90bfa290bfd191b00a5329bcc4400c871bdf2951cdcd64a57b695b100c22411a",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2470,
+      "log": "'recipe_zmod_polynomial' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "even-witness",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "207720159e49358601e6bbc91a32d3209ad4a7304164ef92b1fac36cac5e4150",
+      "axioms": [
+        "propext"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2464,
+      "log": "'recipe_even_witness' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "odd-witness",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "51cb8e1132b77e88e6b1fbb4f17b4dba9c00be5ea1a4e35d258ef3863fca327b",
+      "axioms": [
+        "propext"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2472,
+      "log": "'recipe_odd_witness' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "gcd-certificate",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "14f2692e5a9e16a70983ea414e50065cc2ac967c5269bd0d9c9c032edcddddfd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2560,
+      "log": "'recipe_gcd_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "bezout-certificate",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "63b795de92bba71cbc3dffdb240b47cc269dc6ccf323c540f21cb298651289fe",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2675,
+      "log": "'recipe_bezout_certificate' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "prime-divides-product",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "163a37f0f4c9f5be2170885bd9f5653b3ca769da37b5a7e8acd35c4607b7a28a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2508,
+      "log": "'recipe_prime_divides_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "finite-computation-certificate",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "d7422078301a1e2526925f5908d83c891c2006ba1d3a31ed6b6c51c289190d90",
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 1112,
+      "log": "'finite_square_check' does not depend on any axioms\n'square_bound_of_range' does not depend on any axioms\n"
+    },
+    {
+      "id": "finite-residue-certificate",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "139ceb27fd6f0ba19db2f1d4523750e1b5675b8c01a9bf0d5536ec1ed0582491",
+      "axioms": [
+        "propext"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2581,
+      "log": "'recipe_finite_residue_certificate' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "prime-list-certificate",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "766ecb231b5719d762a20ba472ca8f5f75dad626de1b296ba9fde3d8e6d7d473",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2607,
+      "log": "'recipe_prime_list_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "boolean-list-soundness",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "c74c96fc0bbf94fefbba5603bcbae87374017a21503e60190df45851bb53f916",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2415,
+      "log": "'recipe_boolean_list_soundness' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "bounded-case-enumeration",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "df14632cff599dfcb29e925ee4228a9323607ecadde3b56e999ca10b3494447c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2465,
+      "log": "'recipe_bounded_case_enumeration' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "sos-certificate-transfer",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "6ef379d20789b7a07acc2a8f5c350d526b4f363e9d09abcb13dbbf265c9b7243",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2479,
+      "log": "'recipe_sos_certificate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "periodic-finite-transfer",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "ca03353865a54cfcc0d85a8977787341c4967625cff1f0a579e16f6ceadccd57",
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2469,
+      "log": "'recipe_periodic_finite_transfer' does not depend on any axioms\n"
+    },
+    {
+      "id": "derivative-addition",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "79168ae2305a873c01ec59e37ece7372c01e9791985577a84e979a29be0b2e3d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2561,
+      "log": "'recipe_derivative_addition' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "derivative-product",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "00026cb65ce6e293efa7dd3db49f84ac86e962d3f6ed663dde158f449fc4edd2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 11506,
+      "log": "'recipe_derivative_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "derivative-chain",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "2bc0ca944c99c61a53a3a865b15296bff09d282a57c434f4d038c31f32d2ec42",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2679,
+      "log": "'recipe_derivative_chain' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "derivative-power",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "636a331dee3e36d386cee162123de644211e68a9de3ca687f36b63a0b0d9dccb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2597,
+      "log": "'recipe_derivative_power' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "derivative-exponential",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "173da6a01fffe8f0fb2432d0335ef4544276da7f7e3e27df3e0d58edb85009fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2622,
+      "log": "'recipe_derivative_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "derivative-implies-continuity",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "67ca8ffae8bb44745150c9ab2def4a665f9f2e38a3a2e8791e30645f7c20a597",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 10758,
+      "log": "'recipe_derivative_implies_continuity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "derivative-reciprocal",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "7fdba8460223642be8bb9cdf19dfb875fa7008d5a0312192f8223df61fa51747",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2743,
+      "log": "'recipe_derivative_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "derivative-monotonicity",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "b4426091d3e559027d50c34c2433421e78b17314eb9b25589c8a95bb3751e950",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2520,
+      "log": "'recipe_derivative_monotonicity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "finite-cardinality-monotone",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "9eaaeff4c0d25aa57499c04151da3d2eba2c37bdd0808f0779b87fcd4bd6171d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2462,
+      "log": "'recipe_finite_cardinality_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "finite-disjoint-union",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "1aa973a53925d66e5bef7b744a891a58094d4800808a492637607520d44667e1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2503,
+      "log": "'recipe_finite_disjoint_union' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "finite-image-cardinality",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "57dae5529cc0e848d6fedb132f1ca6aa3afd9cf225c4901bb0c80a0439134c4f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 11095,
+      "log": "'recipe_finite_image_cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "finite-type-bijection",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "3eb32a10772075c7e5e77771e3b1d0a923311b733b6785f14eac2bd7b6200af0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2396,
+      "log": "'recipe_finite_type_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "finite-set-extensionality",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "1234298544781f4089b5e26c06645b7d350859c81d8f4d61231153422d77f6fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2412,
+      "log": "'recipe_finite_set_extensionality' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "finite-inclusion-exclusion",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "e6a6a19110f1a5406d9d005924defc82df0935c07615a10a3c2ea18ab0e37445",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2406,
+      "log": "'recipe_finite_inclusion_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "finite-filter-membership",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "d2fb9436275185f3568ed5fcae31a807123b83983aa17529c983817373623f0b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 6121,
+      "log": "'recipe_finite_filter_membership' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "positive-count-witness",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "8f79f314ab2d0e27377459906ca696ee6ea4f92b1bd9353d5dd6b736d7077375",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2606,
+      "log": "'recipe_positive_count_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "sum-add-distribute",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "02eae130d97130608f1cbc7de90734a1de093c1d68f217af2935f3ea712fe83d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 4536,
+      "log": "'recipe_sum_add_distribute' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "sum-pointwise-congruence",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "69b400c72d6d394ea81e2d5dfa6b6efa307038c0ab696abdbc94e3c8ad1e3020",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2474,
+      "log": "'recipe_sum_pointwise_congruence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "sum-pointwise-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "ff0a4f2df8090e119f84b26ef6edf5c8081bad635bfd1043a237258511092e20",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2499,
+      "log": "'recipe_sum_pointwise_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "sum-range-endpoint",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "be128e0ad02731d409a9fb499402b013f6c8f6279bb2db7c6decb193909468b1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2509,
+      "log": "'recipe_sum_range_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "sum-image-injective",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "9641cedac34b668914d03909dc41a138aa48e86a6810320ac1b738acb4a1528c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 14504,
+      "log": "'recipe_sum_image_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "double-sum-swap",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "0d1d62ed5bd7368142f3036506ca9032eae9568016c409ec34cbdf39447255e0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 8975,
+      "log": "'recipe_double_sum_swap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "product-multiply-distribute",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "a2fd4070aaa0fb4427a7c71981138f001e300aef874411338b72a7e18961fd73",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2591,
+      "log": "'recipe_product_multiply_distribute' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "telescoping-sum",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "1c87c33fd878a8ffb7fc977f8e476e7d6677c7e86a876a9ace6ed19a36e09c0c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2610,
+      "log": "'recipe_telescoping_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "sum-restrict-support",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "99f2ba58acd7c427b5af777aac5a5e96b7a5aafca8b7753348ec830c8eec78e2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 11960,
+      "log": "'recipe_sum_restrict_support' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "finite-product-positive",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "7aa39a24c174b23866a6a205481b344b6f7c3b4838434ec7daa91b58e0782cea",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2627,
+      "log": "'recipe_finite_product_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "inductive-lower-invariant",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "a94c97badc5ad284dae4693b683477178dfb00ec81e76e63ac1d1ad83f362967",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 1288,
+      "log": "'lower_bound_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "induction-exponential-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "54d801e50380bebda5090f852ad78eca2f126aadb29b738c96018a3b2c2b328c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2569,
+      "log": "'recipe_induction_exponential_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "strong-induction-contract",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "597a9a250582e4e09f164db3d8598d248273b616f0e83ae0bb21cb6d1fb54f90",
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2574,
+      "log": "'recipe_strong_induction_contract' does not depend on any axioms\n"
+    },
+    {
+      "id": "predicate-invariant",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "930ca98e0a4d2a9482dce852546ed63a6a0e87bb02e9a82687e57963502e4249",
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2488,
+      "log": "'recipe_predicate_invariant' does not depend on any axioms\n"
+    },
+    {
+      "id": "additive-recurrence",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "4c5a6407d70eedb6d74e9bb05790c6d3d2f106aa45c8a2378fdf897e709d7181",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2516,
+      "log": "'recipe_additive_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "geometric-recurrence",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "1f0dd210e842b563b9f22f661aff91d61c4c60171a3809c00ab05b95dceaa83a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2523,
+      "log": "'recipe_geometric_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "monotone-successor",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "c6b6f413c04ea31442b79f34891866cc25ed8a908ceeb7a347b0f08f11df3fe1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2537,
+      "log": "'recipe_monotone_successor' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "induction-generalize",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "c9f66927d0e5b6e2cc3b67d1e21af1829b5fd548c4b20532e716fa7f85e038bd",
+      "axioms": [
+        "propext"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 5338,
+      "log": "'recipe_induction_generalize' depends on axioms: [propext]\n"
+    },
+    {
+      "id": "constant-sum-induction",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "b9a8c804ff4f217c5cbcadfedbfd68f818c8cbe2183dd3c9e2ac2555546643a3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2497,
+      "log": "'recipe_constant_sum_induction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "list-nonnegative-induction",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "6b3790fa9d5e13b31c8ffb55c09c5e48dd635d746c6bf7f6072684d4fa34a68c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2464,
+      "log": "'recipe_list_nonnegative_induction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "rational-bound-positive-denominator",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "8e58ff97be9aaeedd564a23dd4e4aea137d2fb2d1de81a2e6767436cbb82a4d6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 1387,
+      "log": "'reciprocal_quadratic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "linear-system-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "8faf7bb8771a71142f1abe4998d5fc1dac2646a0642263827ea7a08ed17f8aa9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2582,
+      "log": "'recipe_linear_system_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "strict-linear-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "b09652a79c6c90cbdd970e61a92051f6a051c3c20bd7347717da563c7baab03c",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2632,
+      "log": "'recipe_strict_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "natural-linear-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "50ca35a94bdf9e0b7aebabd06d49154b166d3c4da9ee4133d0497cc8c301ba2c",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2552,
+      "log": "'recipe_natural_linear_bound' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "id": "square-nonnegative",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "0473a13c02ab4fe90e8ef8e3a0f716e1e9b473a328746f9655899577572afa6d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2534,
+      "log": "'recipe_square_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "product-nonnegative",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "40b3b4ba2a6cd15d9ac69208ae88662c2d463ff17c6c87ad49d0e2703d373dd4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2513,
+      "log": "'recipe_product_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "quadratic-sos-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "cb01b34f57c4ddddc831a2274f1958aa27f25f9f1770600207026cd2f04a57cc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2602,
+      "log": "'recipe_quadratic_sos_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "absolute-value-interval",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "7ed53d966f0a119d1f02bf4b5fec742a2c2dda19398d83fc6e98ed6e94eed505",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2530,
+      "log": "'recipe_absolute_value_interval' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "triangle-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "6b9036c32921f8cf3f5bcab7805d736209681255a0edff43a3e81a439436497a",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2608,
+      "log": "'recipe_triangle_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "sum-upper-bounds",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "a265225b9a21ed4886fd40a65da479f27238421bd431d1ea408fd4242d668d8b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2431,
+      "log": "'recipe_sum_upper_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "positive-ratio",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "ccd2e07ee7567235f836e57bcfe7e716c8e5dba8baa8d43767b8b01ea80989d7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2438,
+      "log": "'recipe_positive_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "reciprocal-order",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "53d93c7c79f05cfda3f687db83946060f3066431264562f011b801fcdcd7095b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2431,
+      "log": "'recipe_reciprocal_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "cross-multiply-positive",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "1f30909b5d3b1783723e6c1bbf8cf41da34448e6fff7fceac91d3a4e0b9fd481",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2437,
+      "log": "'recipe_cross_multiply_positive' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "convex-combination-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "4d3f34ecfb68cdaa80696e83b2a4bb463d8af1ff4a9422a023a050642dbbb9d3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2614,
+      "log": "'recipe_convex_combination_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "minimum-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "3ecbfd86b5b935918464e3c63d2101ca2780819993196569f7a05e44a19292e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2470,
+      "log": "'recipe_minimum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "analytic-bound-library-transfer",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "f23f7bf5b4da572520c7d0c37dae4835fc6c3b68f56f8b0d1ef0ce3594026600",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 1693,
+      "log": "'exponential_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "integral-additivity",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "73bff24adaf5cfc357e7153d25b81d7c3d729fad786832d36f22e0aa43e18ced",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2759,
+      "log": "'recipe_integral_additivity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "integral-constant",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "c8b9a53b4b81205604657af1fc298e2a81c9c1d338be2612fd7c461477336f64",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2638,
+      "log": "/tmp/leanrecipes-check-2xVg3K/integral-constant.lean:9:2: warning: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n'recipe_integral_constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "integral-nonnegative",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "b18f32e5e6faf588261d1071786d42bd421bce4f03194555aab81dba81ac4407",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2638,
+      "log": "'recipe_integral_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "integral-comparison",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "3357b8e1a115cce05613058729eb7debc1ec17df584887a6d963d6613ac0b296",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2689,
+      "log": "'recipe_integral_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "geometric-series-sum",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "dc871c6fc9d0890c76166c2dec77ac80cfcacdcf0dd65f974e55453eb31c9955",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2664,
+      "log": "'recipe_geometric_series_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "series-nonnegative",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "4e13a8d89ef954b637ff48fe1d09f59d36de331b662eca797e01cc8dcb364c62",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2707,
+      "log": "'recipe_series_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "series-comparison-summability",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "84e8964f2a0ce2ab0c077a26fec13c2ba417a8d71f5f4722060a6a455c8bf1d2",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2659,
+      "log": "'recipe_series_comparison_summability' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "limit-addition",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "6556d5fe1f41778e6ca8fd9eae24c3f68a99718b560d1248d90a497a1901d0f7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2431,
+      "log": "'recipe_limit_addition' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "limit-multiplication",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "d4923b1ebf0b6aeabcc45df64c202703ff0b2b3c7df5e5dbb3fae091074aed30",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2449,
+      "log": "'recipe_limit_multiplication' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "limit-continuous-composition",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "f9f75063d3718d2712bc1e8ca7f6ba5e145f40615a67a8086949250dc8ac7e08",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2452,
+      "log": "'recipe_limit_continuous_composition' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "limit-uniqueness",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "1f1bb3c3c3be68456b8ef30f0c3e1ea45b73882f421f1bbf0ff68ec621d4b836",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2513,
+      "log": "'recipe_limit_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "squeeze-sequence-zero",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "35dfb179c58b3788934172fae9c21a7968cc33dc26656bcbd0afbeaa1e05942e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2487,
+      "log": "'recipe_squeeze_sequence_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "continuous-addition",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "9e05ef22c7a8e031ce62f0e36f9e824921559bee5ac99b864b0326102b0d2122",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2523,
+      "log": "'recipe_continuous_addition' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "continuous-composition",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "79351219a5ccf732c40edad1d9d09349418951086256f3dea13ce56fe7315a8d",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2441,
+      "log": "'recipe_continuous_composition' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "continuous-reciprocal",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "66b807cbe87cdbad9b912baca2047661a12cc910d955f30bbb0112e32255bc79",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2508,
+      "log": "'recipe_continuous_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "nat-int-order",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "fda1dc39252f271c07250497003cc1f29923a70a673a1ab26cfae209dc82b701",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2513,
+      "log": "'recipe_nat_int_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "nat-real-add",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "0eeee7afbfa2800d47b87c13f9918127f53ab138eb767da676a3490c3ceeffe6",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2473,
+      "log": "'recipe_nat_real_add' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "int-real-order",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "782f144d9c638d40f01d723f518e4957c40961637fe79b71a10d49f552166f0e",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2459,
+      "log": "'recipe_int_real_order' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "cast-natural-subtraction",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "548d1b8de93c08503bbeba1baf35e0ca7869c623cf104d74244c7b09ca6a6ba9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2429,
+      "log": "'recipe_cast_natural_subtraction' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "natural-division-semantics",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "7505ab78993704533d8042690693dfd32bea23bfaa28fdefc9f4c64cf4e92fb0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2411,
+      "log": "'recipe_natural_division_semantics' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "cast-finite-sum",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "e19b43f45ba9a609b6c03edb1e8e6a71d0d4971f630f9aa9db3cb8c70a3379f8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2425,
+      "log": "'recipe_cast_finite_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "cast-powers",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "4c3b64e905ca676dcd81026e43db35f2c4bed599a66e2ea057e17f162b567b59",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2475,
+      "log": "'recipe_cast_powers' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "cast-positive-natural",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "0530b0a696afd9ab729c4b718b742fa25ddd2fab46ba38e626738c0333304450",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2496,
+      "log": "'recipe_cast_positive_natural' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "equivalence-two-directions",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "74e8bcb04ed5a52b738c6f9b63ced3ea70de77cb25ca841be40fa9c80bdf31a6",
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2428,
+      "log": "'recipe_equivalence_two_directions' does not depend on any axioms\n"
+    },
+    {
+      "id": "existential-witness-bound",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "3fbc60fffc53bee61944383d8acc636840cc6961a5ca60fd160e251d088cf9ef",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2436,
+      "log": "'recipe_existential_witness_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "extract-existential-witness",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "559625c79f2a9c01be09ad4b1bf3d6587c19fdb995c75f16e4cd71d1f8e3cdd7",
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2431,
+      "log": "'recipe_extract_existential_witness' does not depend on any axioms\n"
+    },
+    {
+      "id": "contrapositive-structure",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "4869962eb1d8726b41529107163d1782cdad948e1fa65196239342a26eb2b380",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2505,
+      "log": "'recipe_contrapositive_structure' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "case-split-interface",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "2d67664bdd65de2ca6577112597d6cda378b09adb4f3356d9cb1850d3f6f94f7",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2463,
+      "log": "'recipe_case_split_interface' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "function-extensionality",
+      "expectedSuccess": true,
+      "ok": true,
+      "digest": "b69d5825c5ec5551b50cf9198c76c4479c4cca74c44baee7a31086a811a5176b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "unexpectedAxioms": [],
+      "exitCode": 0,
+      "milliseconds": 2445,
+      "log": "'recipe_function_extensionality' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "id": "reject-composite-certificate",
+      "expectedSuccess": false,
+      "ok": true,
+      "digest": null,
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 1,
+      "milliseconds": 1602,
+      "log": "/tmp/leanrecipes-check-2xVg3K/reject-composite-certificate.lean:3:2: error: no provided witness certifies the primality of 65535\n"
+    },
+    {
+      "id": "reject-false-rational-bound",
+      "expectedSuccess": false,
+      "ok": true,
+      "digest": null,
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 1,
+      "milliseconds": 1409,
+      "log": "/tmp/leanrecipes-check-2xVg3K/reject-false-rational-bound.lean:6:2: error: linarith failed to find a contradiction\nx : ℝ\nhx : 0 ≤ x\nhd : 0 < 1 + x\na✝ : 0 * (1 + x) < 1\n⊢ False\nfailed\n"
+    },
+    {
+      "id": "reject-invalid-natural-cast",
+      "expectedSuccess": false,
+      "ok": true,
+      "digest": null,
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 1,
+      "milliseconds": 2532,
+      "log": "/tmp/leanrecipes-check-2xVg3K/reject-invalid-natural-cast.lean:3:45: error: unsolved goals\n⊢ False\n"
+    },
+    {
+      "id": "reject-outside-finite-range",
+      "expectedSuccess": false,
+      "ok": true,
+      "digest": null,
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 1,
+      "milliseconds": 2506,
+      "log": "/tmp/leanrecipes-check-2xVg3K/reject-outside-finite-range.lean:2:33: error: unsolved goals\n⊢ False\n"
+    },
+    {
+      "id": "reject-reciprocal-sign",
+      "expectedSuccess": false,
+      "ok": true,
+      "digest": null,
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 1,
+      "milliseconds": 2464,
+      "log": "/tmp/leanrecipes-check-2xVg3K/reject-reciprocal-sign.lean:3:32: error: unsolved goals\n⊢ False\n"
+    },
+    {
+      "id": "reject-false-polynomial-bound",
+      "expectedSuccess": false,
+      "ok": true,
+      "digest": null,
+      "axioms": [],
+      "unexpectedAxioms": [],
+      "exitCode": 1,
+      "milliseconds": 2588,
+      "log": "/tmp/leanrecipes-check-2xVg3K/reject-false-polynomial-bound.lean:4:2: error: linarith failed to find a contradiction\nx : ℝ\na✝ : 0 ≤ x ^ 2\n⊢ False\nfailed\n"
+    }
+  ],
+  "passed": true
+}

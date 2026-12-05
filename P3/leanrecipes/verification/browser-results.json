@@ -1,0 +1,26 @@
+{
+  "testedAt": "2026-12-05T16:18:43.093Z",
+  "engine": "Playwright Chromium",
+  "passed": 18,
+  "checks": [
+    "loads one hundred recipes",
+    "methodological sections rendered",
+    "typo-tolerant intent search",
+    "documented certificate code displayed",
+    "snippet preview preserves tabstops",
+    "all action buttons send guide IDs",
+    "mobile layout has no horizontal page overflow",
+    "missing objective explicitly reported",
+    "domain filtering",
+    "objective clarification selects the certificate workflow",
+    "guided path is persisted",
+    "guided selection clears to the full catalog",
+    "manual search leaves guided mode",
+    "state persisted locally",
+    "insertion target displayed",
+    "wide layout remains bounded",
+    "no browser script errors",
+    "catalog text is not interpreted as HTML"
+  ],
+  "scope": "Real browser bundle; mocked VS Code messaging, not a real extension host"
+}

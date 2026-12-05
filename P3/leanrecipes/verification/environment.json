@@ -1,0 +1,17 @@
+{
+  "node": "v22.22.1",
+  "packages": {
+    "typescript": "5.7.3",
+    "@types/vscode": "1.95.0",
+    "@types/node": "22.10.2",
+    "@vscode/vsce": "4.1.1",
+    "playwright": "1.65.2",
+    "esbuild": "0.28.2"
+  },
+  "platform": "linux",
+  "architecture": "x64",
+  "testedAt": "2026-12-05T16:18:44.543Z",
+  "realVsCodeHostTested": false,
+  "githubActionsExecuted": false,
+  "marketplacePublished": false
+}

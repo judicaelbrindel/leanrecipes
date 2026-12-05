@@ -1,0 +1,39 @@
+ INFO  Files included in the VSIX:
+leanrecipes-0.2.0.vsix
+├─ [Content_Types].xml 
+├─ extension.vsixmanifest 
+└─ extension/
+   ├─ CATALOG.md [26.05 KB]
+   ├─ LICENSE.txt [1.05 KB]
+   ├─ THIRD_PARTY_NOTICES.md [1.69 KB]
+   ├─ changelog.md 
+   ├─ package.json [1.81 KB]
+   ├─ readme.md 
+   ├─ data/
+   │  ├─ compatibility.json [0.32 KB]
+   │  ├─ paths.json [13.27 KB]
+   │  └─ guides/
+   │     ├─ arithmetic.json [36.67 KB]
+   │     ├─ certification.json [23.57 KB]
+   │     ├─ derivatives.json [26.3 KB]
+   │     ├─ finite-sets.json [23.82 KB]
+   │     ├─ finite-sums.json [31.66 KB]
+   │     ├─ induction.json [35.89 KB]
+   │     ├─ inequalities.json [45.97 KB]
+   │     ├─ integrals-series.json [27.08 KB]
+   │     ├─ limits-continuity.json [25.57 KB]
+   │     ├─ numeric-types.json [23.4 KB]
+   │     └─ proof-architecture.json [19.01 KB]
+   ├─ dist/
+   │  ├─ extension.js [15.18 KB]
+   │  └─ webview.js [13.29 KB]
+   ├─ generated/
+   │  ├─ catalog.json [347.43 KB]
+   │  └─ lean.code-snippets [80.3 KB]
+   └─ media/
+      ├─ icon.svg [0.3 KB]
+      └─ styles.css [4.92 KB]
+
+ DONE  Packaged: /home/sprite/workspace/co-scientist-outputs/Extension VS Code de modèles de preuves Lean 4/leanrecipes-0.2.0.vsix (27 files, 138.64 KB)
+
+PASS: official VSIX packaging
