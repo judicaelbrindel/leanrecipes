@@ -1,0 +1,7 @@
+node_modules/
+*.vsix
+lean-tests/.lake/
+*.olean
+*.ilean
+*.trace
+.DS_Store
