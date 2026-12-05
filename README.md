@@ -1,33 +1,136 @@
+<div align="center">
+
 # LeanRecipes
 
-**100 curated proof recipes for Lean 4 — from mathematical intent to a structured formal proof.**
+### Know what you want to prove. Find a way to express it in Lean.
 
-LeanRecipes is an English-language, MIT-licensed VS Code extension. Describe an objective, follow a local methodological guide, and insert a documented template into your Lean project. No AI account, paid API, cloud database, telemetry or runtime server is involved.
+**The first 100 curated proof recipes for Lean 4 formalization: mathematical objectives connected to explained, adaptable Lean 4 code. An open catalog that keeps growing.**
 
-## The problem
+<br>
 
-Turning a mathematical argument into Lean code requires finding library results, choosing tactics, handling numerical types and assembling the right proof structure. Documentation and theorem search help, but knowing a lemma name does not always show how to build the surrounding formal argument.
+[![Download LeanRecipes 0.2.0](https://img.shields.io/badge/%E2%AC%87%20Download-LeanRecipes%200.2.0-2ea44f?style=for-the-badge)](https://github.com/judicaelbrindel/leanrecipes/raw/refs/heads/main/leanrecipes-0.2.0.vsix)
+[![Browse the recipes](https://img.shields.io/badge/Browse-the%20100%20recipes-0969da?style=for-the-badge)](CATALOG.md)
+[![Get the source](https://img.shields.io/badge/Get-the%20source-6e7781?style=for-the-badge)](https://github.com/judicaelbrindel/leanrecipes/raw/refs/heads/main/leanrecipes-0.2.0-source.zip)
 
-LeanRecipes brings together a strategy, prerequisites, tested imports, a working example and an adaptation contract for each supported objective. It complements Mathlib and theorem-search tools rather than copying, renaming or replacing them.
+![License](https://img.shields.io/badge/license-MIT-2ea44f)
+![Version](https://img.shields.io/badge/version-0.2.0-0969da)
+![Lean](https://img.shields.io/badge/Lean-4.36.0-5b3cc4)
+![VS Code](https://img.shields.io/badge/VS%20Code-desktop-007acc)
+![Local](https://img.shields.io/badge/runs-locally-lightgrey)
 
-## Version 0.2.0: the curated-100 edition
+A free, open-source **VS Code desktop extension for Lean 4 formalization**, made for mathematicians, researchers, and Lean users working with Mathlib.
+Local by design: no AI account, paid API, telemetry, or runtime server.
 
-- **100 recipes in 11 domains**, with 100 native snippets.
-- **11 objective paths** with local clarification questions and editorially selected methods.
-- Fuzzy natural-language retrieval, domain filtering and related recipes.
-- Four-section guide view with commented code, syntax highlighting and snippet preview.
-- Native VS Code insertion with linked tabstops, target tracking and explicit selection replacement consent.
-- Complete example opening and separate import copying.
-- A generated readable inventory in `CATALOG.md`.
+<sub>Initiator of the project and the concept: **Judicael Brindel** — Independent Researcher, Cotonou, Benin · [ORCID 0009-0007-4590-9874](https://orcid.org/0009-0007-4590-9874)</sub>
 
-The 100 default examples have been compiled against the pinned Lean/Mathlib environment. TypeScript checks, local search/catalog tests, mocked VS Code action tests and Chromium webview tests are supplied. **A real VS Code desktop extension-host smoke test and public GitHub/Marketplace publication have not been performed.** The publisher `leanrecipes-local` remains a local placeholder.
+</div>
 
-### What “100 recipes” means
+<br>
 
-This is a curated editorial selection, not a measured ranking of the most common proofs. It contains **17 Workflow recipes and 83 Building block recipes**: the former expose a multi-stage certificate or proof architecture; the latter cover supporting operations such as casting a subtraction safely or transporting a finite count. They are not 100 complete solutions to advanced research theorems.
+<table align="center">
+  <tr>
+    <td align="center"><b>100</b><br><sub>recipes so far</sub></td>
+    <td align="center"><b>11</b><br><sub>guided objective paths</sub></td>
+    <td align="center"><b>17</b><br><sub>multi-stage workflows</sub></td>
+    <td align="center"><b>83</b><br><sub>building blocks</sub></td>
+    <td align="center"><b>100</b><br><sub>examples compiled</sub></td>
+  </tr>
+</table>
+
+---
+
+## Your argument is mathematical. Getting started in Lean should not be guesswork.
+
+Formalization in Lean 4 is a skill of its own: knowing what to prove is not always enough to know how to formalize it. Which imports do you need? Which proof structure fits? What assumptions make the tactic applicable? What changes when you move from natural numbers to real numbers?
+
+**LeanRecipes gives you a method to follow, not just code to paste.**
+
+Search for a supported objective, understand the approach, and start from a commented template. Each guide makes the prerequisites and remaining proof obligations explicit.
+
+> **Find a method → Understand the steps → Open the example → Adapt the template → Check your proof with Lean.**
+
+---
+
+## What the extension does
+
+| | What you get |
+|---|---|
+| **Find relevant recipes** | Search by words describing your objective, filter by domain, or follow one of 11 guided objective paths. |
+| **Explain the proof structure** | Read the prerequisites, strategy, imports, and purpose of the proof steps. |
+| **Show working Lean examples** | Inspect commented code whose default form was compiled in the reference environment. |
+| **Bring the code into your workflow** | Open a complete example with imports, copy the required imports, or insert a template into a Lean editor with native tabstops. |
+| **Make adaptation explicit** | See which parameters to change, which hypotheses to establish, and where the method stops applying. |
+
+LeanRecipes complements Mathlib and theorem-search tools: finding a lemma is one task; assembling a proof around it is another.
+
+---
+
+## Start with the problem you actually have
+
+| Your objective | What the guide helps you organize |
+|---|---|
+| Verify a primality certificate | The Lucas witness, factor coverage, and certificate checks |
+| Bound a fraction | Denominator positivity and the reduction to an algebraic inequality |
+| Use a finite computation in a proof | The finite check and the reduction needed to justify its scope |
+| Establish an inductive lower bound | The invariant, base case, and induction step |
+| Move between numeric types | Coercions and the conditions needed for subtraction |
+| Work with derivatives, limits, or series | Library results and the hypotheses needed to combine them |
+
+> [!TIP]
+> Not sure which approach applies? Open **"Not sure which method? Choose a goal"** to narrow the recipe list with local, predefined questions.
+
+---
+
+## One recipe, four useful answers
+
+| Step | Section | What it tells you |
+|:---:|---|---|
+| **1** | **Goal & prerequisites** | What the method applies to and what you must supply. |
+| **2** | **How it works in Lean** | The strategy, imports, and proof steps. |
+| **3** | **Documented code template** | Commented example code and an insertable template. |
+| **4** | **Adapt it to your project** | Parameters, limitations, and related methods. |
+
+### Example: verify a Lucas primality certificate
+
+Search for **"primality"** and open **"Verify a Lucas primality certificate"**. The guide explains the witness data before presenting this default example:
+
+```lean
+import Mathlib.Tactic.Primality
+
+theorem certified_prime : Nat.Prime 65537 := by
+  primality (cert := .witnesses [
+    .lucas { root := 3, primeFactors := [2] }])
+```
+
+The example certifies `65537` using root `3` and the distinct prime-factor list `[2]` for `65537 − 1 = 2^16`. The recipe explains why those inputs matter.
+
+> [!NOTE]
+> The recipe does not discover a certificate for you: changing the candidate requires suitable new witness data.
+
+---
+
+## Install and open
+
+1. [**Download the `.vsix` file**](https://github.com/judicaelbrindel/leanrecipes/raw/refs/heads/main/leanrecipes-0.2.0.vsix).
+2. In VS Code, choose **Extensions → … → Install from VSIX…** and select it.
+3. Open the Command Palette and run **LeanRecipes: Open Methodological Assistant**.
+4. Search for an objective and open a recipe.
+
+> [!IMPORTANT]
+> **You can browse the guides without installing Lean or Mathlib.** To work with Lean-language templates and check proofs, install the official Lean 4 extension and use a configured Lean project with the required Mathlib dependencies. LeanRecipes does not bundle the proof checker or its libraries.
+
+Use **Open complete example** to open the code with its imports. When inserting a template instead, copy the imports separately. Current templates are top-level declarations: insert them outside an existing proof and use fresh declaration names.
+
+**Platform:** version 0.2.0 targets desktop VS Code. Browser-only `vscode.dev` support is not included. The GitHub repository provides downloads and documentation, not a hosted interactive application.
+
+---
+
+## The collection
+
+**100 recipes so far · 100 native snippets · 11 guided objective paths**
 
 | Domain | Recipes |
-|---|---:|
+|---|:---:|
 | Arithmetic | 12 |
 | Inequalities | 15 |
 | Numeric types | 8 |
@@ -41,112 +144,97 @@ This is a curated editorial selection, not a measured ranking of the most common
 | Proof architecture | 6 |
 | **Total** | **100** |
 
-## Install
+It combines **17 multi-stage workflows** with **83 supporting building blocks**. Some recipes organize a complete method; others help resolve a specific formalization step. This is a curated collection, not a claim to cover every mathematical objective. **100 is where the catalog stands today, not its limit.** New recipes can be added over time, by the author and by the community.
 
-1. In VS Code, open Extensions → `…` → **Install from VSIX…**.
-2. Select `leanrecipes-0.2.0.vsix`; reload if prompted.
-3. Open a `.lean` file inside your project. The official Lean 4 extension supplies the **Lean 4** language mode (`lean4`) and proof checking.
-4. Click the LeanRecipes Activity Bar icon, or run **LeanRecipes: Open Methodological Assistant**.
+[**Explore all 100 recipes →**](CATALOG.md)
 
-The guide browser is local and does not require Mathlib. Checking examples needs your project's Lean toolchain and dependencies installed already; these are not bundled in the VSIX. Initial development/dependency setup may require internet; extension use does not.
+---
 
-## A concrete workflow
+## Local, transparent, and open
 
-Search **“verify a primality certificate”**, or expand **Not sure which method? Choose a goal**:
+The extension searches a bundled JSON knowledge base. It does not send your objectives or code to an AI service, scan your workspace, or require a runtime network connection. There are no runtime npm dependencies.
 
-1. Select **Certify primality or arithmetic facts**.
-2. Choose **An explicit Lucas witness**.
-3. Read the prerequisites: the concrete candidate, root, complete prime-factor coverage of n − 1, and recursive witnesses where needed.
-4. Read the explanation of witness discovery versus formal verification.
-5. Copy the imports, then insert the template at a top-level cursor position.
-6. Press Tab through the parameters and adapt the certificate data.
-7. Let Lean check the result in your actual project.
+Initial downloads and setup of VS Code, Lean, Mathlib, or development tools are separate from the extension's local operation.
 
-For inequalities, the path distinguishes real linear constraints, natural subtraction, polynomial sign certificates, positive-denominator fractions, absolute values and analytic library estimates. The questions and routes are stored in local JSON; they do not infer the mathematical truth of your answers.
+---
 
-## Every guide has four sections
+## What has been checked?
 
-1. **Goal & prerequisites** — exact scope and required input facts.
-2. **How it works in Lean** — proof architecture, steps, imports and why each proof step is used.
-3. **Documented code template** — a complete commented example plus a snippet-tabstop preview.
-4. **Adapt it to your project** — parameters, mathematical edits, limits, related guides and insertion.
+**All 100 default examples compiled** with Lean **4.36.0** and Mathlib revision [`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`](https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842). Six deliberately invalid adaptations were rejected.
 
-All current templates are **top-level declarations**, not tactic fragments. Insert outside an existing proof and use fresh declaration names. Many tabstops rename variables only; changing a mathematical statement is not an automatic generalization. The original certificate templates also expose numerical data. The adaptation section says what still needs a new proof.
+A Windows desktop walkthrough also confirmed installation, opening the guide panel, searching for a recipe, displaying its content, and opening its complete example. Native snippet insertion and end-to-end proof checking have not yet been manually confirmed in that desktop walkthrough.
 
-Imports are deliberately copied separately, not silently inserted into your file. Some guides use the broad `Mathlib.Tactic` import for reliability; import minimality is not claimed. **Open complete example** opens an unsaved document with imports; save it within the intended project if its context is not resolved while untitled.
+> [!NOTE]
+> **A checked example is a starting point, not a guarantee for every edit.** Lean must check the adapted proof in your project's environment.
 
-The panel displays the last focused open Lean editor as insertion target. Nonempty selection replacement requires confirmation; an insertion is grouped for undo. Native snippets are also available through prefixes listed in `CATALOG.md`; use Ctrl+Space if completion does not appear automatically. Command-palette search is available as **LeanRecipes: Find a Proof Guide**.
+<details>
+<summary><strong>Automated verification details</strong></summary>
 
-## Scope and guarantees
+<br>
 
-The engine retrieves and routes to authored recipes. It does not synthesize arbitrary proofs, parse arbitrary mathematical language, inspect the current Lean goal, discover certificate witnesses, factor numbers, import arbitrary certificate formats or diagnose every compiler error.
+The 0.2.0 delivery includes:
 
-Warnings explain important distinctions: a finite table needs a proved reduction to imply an unbounded theorem; natural subtraction/division does not behave like real subtraction/division; `tsum` notation alone does not prove convergence; analytic estimates need analytic lemmas before arithmetic automation.
+| Check | Result |
+|---|---|
+| Catalog, search, generation, and objective-path checks | 330 |
+| Mocked VS Code API checks | 18 |
+| Chromium webview checks | 18 |
+| TypeScript | Strict compilation |
+| Default Lean examples | 100 compiled |
+| Invalid adaptations | 6 rejected |
 
-### What a compiled badge guarantees
+Proof checks enforce the axiom allowlist `propext`, `Classical.choice`, and `Quot.sound`. The examples use no `sorry`, `admit`, or `native_decide`. Saved example/import digests connect compilation reports to the catalog's verification status. Raw evidence is in `verification/` inside the source archive.
 
-Reference environment:
+Automated tests and the desktop walkthrough cover different parts of the workflow; neither establishes compatibility with every machine or Lean/Mathlib version. See [TESTING.md](TESTING.md) for the development test procedures; its original release notes predate the desktop walkthrough described above.
 
-- Lean **4.36.0**.
-- Mathlib **`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`**.
+</details>
 
-The badge concerns the exact default example and its imports, not every substitution or every project version. The generator checks that the saved verification report matches the example/import SHA-256 digests and version pins. Changing proof text makes the badge disappear until it is verified again. This is local provenance evidence, not a signed independent attestation.
+---
 
-Verification compiles all 100 examples, prints their declared theorem axioms and rejects axioms outside `propext`, `Classical.choice`, `Quot.sound`. No `sorry`, `admit` or `native_decide` is used. Six intentionally invalid adaptations must fail. See `verification/` in the source archive for exact logs and timestamps. Compilation is not a substitute for editorial review of applicability and pedagogical quality.
+## What it does not do
 
-## Build and test from source
+LeanRecipes does not generate arbitrary proofs, inspect the current Lean goal, discover witnesses, or automatically fix compiler errors. Its search retrieves authored recipes rather than reasoning about the truth of your statement.
 
-Use Node.js 22+ and npm:
+> **You supply the mathematical problem and adapt the argument. LeanRecipes supplies a documented starting structure. Lean checks the result.**
 
-```sh
-npm install
-npm run verify
-npx playwright install chromium
-npm run test:ui
-```
+---
 
-`verify` regenerates the catalog, snippets, inventory and Lean test sources; builds both bundles; type-checks TypeScript; and runs catalog/search/mock-host tests. Browser tests use the actual webview bundle with VS Code messaging mocked.
+## Help the catalog grow
 
-For Lean verification, install elan, then:
+LeanRecipes starts with a curated first collection of 100 recipes. **For now it is 100, and it is not meant to stop there.** The catalog is designed to **keep evolving with the people who use it**, so that formalizing a mathematical argument becomes easier for the whole scientific community, including researchers who are new to Lean.
 
-```sh
-lake -d lean-tests update
-lake -d lean-tests exe cache get
-lake -d lean-tests build
-lake -d lean-tests env node scripts/test-lean.cjs
-npm run build
-```
+Have a useful formalization pattern? Help make it reusable: explain when it applies, provide a checked example, identify its assumptions, and show what needs to change for another problem.
 
-Alternatively, set `LEAN_BIN` to a Lean 4.36.0 executable and `MATHLIB_DIR` to an existing checkout at the pinned revision, then run `npm run test:lean`. A full pass compiles 100 standalone examples, so allow several minutes and adequate memory. After a successful pass, rebuild to refresh the badges.
+| Ways to contribute | |
+|---|---|
+| **Propose a recipe** | Share an objective you met while formalizing your own work. |
+| **Improve an explanation** | Clarify a step that was unclear, or add a warning that was missing. |
+| **Report compatibility** | Tell us how it behaves with other Lean or Mathlib versions, or on other machines. |
+| **Review a recipe** | Check it for mathematical accuracy and clarity. |
+| **Open an issue** | Suggest an objective you would like the catalog to cover. |
 
-Press F5 in VS Code for the supplied Extension Development Host launch configuration. Follow `TESTING.md` for the remaining desktop checks. Package with:
+Every contribution should stay honest about its limits: precise hypotheses, a checked default example, and a clear statement of what must still be proved when the problem changes. See [CONTRIBUTING.md](CONTRIBUTING.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [CHANGELOG.md](CHANGELOG.md).
 
-```sh
-npm run package
-```
+> [!NOTE]
+> The complete development tree is available in the [source archive](https://github.com/judicaelbrindel/leanrecipes/raw/refs/heads/main/leanrecipes-0.2.0-source.zip). Extract it and work inside its `leanrecipes` directory. The repository's `P1`, `P2`, and `P3` folders are upload batches, not a combined build tree. The archive includes the implementation, recipe data, generated assets, Lean examples, test scripts, and build instructions.
 
-The package script uses official `@vscode/vsce` and refuses to package a catalog without a matching all-example compilation report. Development dependency versions are pinned directly; a reviewed transitive npm lockfile remains a public-release task. There are no runtime npm dependencies.
+---
 
-## Contribute
+## Author, credits and license
 
-- `data/guides/*.json`: source-of-truth guide files, grouped by domain.
-- `data/paths.json`: objective questions and routes to recipe IDs.
-- `schemas/`: JSON schemas; cross-reference and semantic checks are in `src/core.ts`.
-- `generated/`: derived catalog and native snippets.
-- `lean-tests/`: pinned Lean project with generated examples.
+**Initiator of the project and the concept: Judicael Brindel** — Independent Researcher, Cotonou, Benin.
 
-Keep template default expansion exactly equal to the executable example. Add precise hypotheses, adaptation instructions and honest limits. Do not hand-edit generated files. See `CONTRIBUTING.md`, `ARCHITECTURE.md`, `TESTING.md` and `CHANGELOG.md` in the source archive.
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0007--4590--9874-a6ce39?logo=orcid&logoColor=white)](https://orcid.org/0009-0007-4590-9874)
+[![GitHub](https://img.shields.io/badge/GitHub-judicaelbrindel-181717?logo=github)](https://github.com/judicaelbrindel)
 
-## Privacy and security
+Judicael Brindel initiated the project and the concept, and defined its scope and principles. It was developed with the assistance of **Academia's Co-scientist**.
 
-The extension reads its own bundled catalog and does not scan workspace files or invoke terminal processes. Code and metadata are rendered as text, not interpreted as HTML. The webview has a nonce-based CSP with network connections disabled; action messages carry a whitelisted action plus a bundled guide ID, never arbitrary code. URLs are reference text and are not fetched.
+Released under the [MIT License](LICENSE).
 
-Development tests can run Lean subprocesses or a loopback test server; those scripts are excluded from the VSIX. Other installed extensions have their own behavior and policies. Review all extension source before installing an untrusted package.
+Lean and Mathlib are separate dependencies with their own licenses. The collection packages standard mathematical methods for reuse; it makes no claim of mathematical novelty. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Before publication
+---
 
-Run the real desktop smoke tests, review the recipe methodology, generate/review the dependency lockfile, run the included workflow on the actual GitHub repository, replace the publisher placeholder and add real repository links. This delivery does not claim a public release or cross-platform desktop validation.
-
-## License
-
-MIT, copyright © 2026 Judicael Brindel. Lean and Mathlib are separate dependencies with their own licenses and are not bundled. No mathematical novelty is claimed for the standard proof methods. See `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+<div align="center">
+<sub>Lean 4 · Lean formalization · Mathlib · theorem proving · formal proofs · proof assistant · interactive theorem prover · VS Code extension · mathematics · tactics</sub>
+</div>
