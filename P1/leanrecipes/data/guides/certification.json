@@ -1,0 +1,510 @@
+[
+  {
+    "id": "finite-computation-certificate",
+    "title": "Certify a finite computation and reuse it for natural numbers",
+    "domain": "Certification",
+    "summary": "Separate a closed finite verification from the theorem that transports its result to an ordinary natural-number input.",
+    "goals": [
+      "certify a finite computation",
+      "verify every value in a finite range",
+      "turn a finite check into a theorem"
+    ],
+    "keywords": [
+      "finite",
+      "exhaustive",
+      "enumeration",
+      "computation",
+      "certificate",
+      "decide",
+      "bounded",
+      "range",
+      "check"
+    ],
+    "prefixes": [
+      "lean-finite-certificate"
+    ],
+    "prerequisites": [
+      "A decidable proposition over an explicitly finite domain.",
+      "A mathematically justified reduction to that finite domain; enumeration alone proves nothing beyond it."
+    ],
+    "strategy": "Prove a closed theorem over Fin N with kernel-reduced decide. Then write a separate transfer theorem that packages a natural number and its range hypothesis as an element of Fin N. This keeps the computational claim and its scope visible.",
+    "steps": [
+      "State the exact bounded property over Fin 32. The example checks a square bound; replace it by the actual decidable predicate.",
+      "Use decide for this small finite domain; no external Boolean result is trusted.",
+      "In the public theorem, require n < 32 explicitly and apply the finite result to ⟨n, hn⟩.",
+      "For a theorem about all naturals, supply an independent reduction such as a valid periodicity argument. This recipe does not invent that reduction."
+    ],
+    "imports": [
+      "Mathlib.Data.Fin.Basic"
+    ],
+    "tactics": [
+      {
+        "name": "decide",
+        "why": "Constructs a proof by reducing the decidable finite proposition inside Lean; unlike native_decide this recipe does not add native-code evaluation to the trust boundary."
+      },
+      {
+        "name": "exact",
+        "why": "Transports the checked theorem through the explicit range witness."
+      }
+    ],
+    "example": "-- A small closed computation, checked by Lean reduction.\ntheorem finite_square_check : ∀ k : Fin 32, k.val ^ 2 < 1024 := by\n  decide\n\n-- Keep the range assumption visible when returning to natural numbers.\ntheorem square_bound_of_range (n : ℕ) (hn : n < 32) : n ^ 2 < 1024 := by\n  -- The subtype constructor carries the required bound proof.\n  exact finite_square_check ⟨n, hn⟩\n",
+    "template": "-- A small closed computation, checked by Lean reduction.\ntheorem ${1:finite_square_check} : ∀ k : Fin ${2:32}, k.val ^ 2 < ${3:1024} := by\n  decide\n\n-- Keep the range assumption visible when returning to natural numbers.\ntheorem ${4:square_bound_of_range} (n : ℕ) (hn : n < $2) : n ^ 2 < $3 := by\n  -- The subtype constructor carries the required bound proof.\n  exact $1 ⟨n, hn⟩\n",
+    "adaptations": [
+      {
+        "parameter": "1 and 4 · theorem names",
+        "instruction": "Choose two fresh declaration names. The transfer theorem automatically refers to the first."
+      },
+      {
+        "parameter": "2 · range size",
+        "instruction": "Replace 32 by your finite range. Larger ranges can make reduction too slow."
+      },
+      {
+        "parameter": "3 · certified bound",
+        "instruction": "Replace 1024 by a valid bound; the default property uses k². To certify a different predicate, change both statements consistently."
+      }
+    ],
+    "limitations": [
+      "The example is deliberately small to expose the certification architecture; it is not a large-scale computation engine.",
+      "A checked finite range must never be presented as a proof for every natural number.",
+      "Scaling may require a purpose-built checker and a soundness theorem, rather than a larger decide invocation."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "inductive-lower-invariant",
+      "finite-residue-certificate"
+    ],
+    "references": [
+      {
+        "label": "Lean reference: tactics",
+        "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/"
+      }
+    ],
+    "level": "Building block"
+  },
+  {
+    "id": "finite-residue-certificate",
+    "title": "Certify a complete residue table",
+    "domain": "Certification",
+    "level": "Building block",
+    "summary": "State the exhaustive residue classification over Fin m. Reduce the closed decidable proposition inside Lean.",
+    "goals": [
+      "certify a complete residue table"
+    ],
+    "keywords": [
+      "finite",
+      "residues",
+      "table",
+      "certificate",
+      "certification"
+    ],
+    "prefixes": [
+      "lean-finite-residue-certificate"
+    ],
+    "prerequisites": [
+      "A small finite modulus and a precisely stated residue predicate."
+    ],
+    "strategy": "State the exhaustive residue classification over Fin m. Reduce the closed decidable proposition inside Lean.",
+    "steps": [
+      "State the exhaustive residue classification over Fin m.",
+      "Reduce the closed decidable proposition inside Lean."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "decide",
+        "why": "Reduce a closed decidable proposition to construct a checked proof."
+      }
+    ],
+    "example": "-- Certify a complete residue table.\n-- State the exhaustive residue classification over Fin m.\ntheorem recipe_finite_residue_certificate : ∀ k : Fin 7, k.val ^ 3 % 7 = 0 ∨ k.val ^ 3 % 7 = 1 ∨ k.val ^ 3 % 7 = 6 := by\n  -- Every residue class represented by Fin 7 is checked.\n  decide\n",
+    "template": "-- Certify a complete residue table.\n-- State the exhaustive residue classification over Fin m.\ntheorem ${1:recipe_finite_residue_certificate} : ∀ k : Fin 7, k.val ^ 3 % 7 = 0 ∨ k.val ^ 3 % 7 = 1 ∨ k.val ^ 3 % 7 = 6 := by\n  -- Every residue class represented by Fin 7 is checked.\n  decide\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Change the modulus or expression and recheck every case; prove modular reduction separately for unbounded inputs."
+      }
+    ],
+    "limitations": [
+      "The finite table does not by itself establish the statement for every natural input.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-computation-certificate",
+      "prime-list-certificate",
+      "boolean-list-soundness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "prime-list-certificate",
+    "title": "Certify every member of an explicit prime list",
+    "domain": "Certification",
+    "level": "Building block",
+    "summary": "State a universally quantified claim restricted to an explicit list. Let numerical proof construction certify each listed candidate.",
+    "goals": [
+      "certify every member of an explicit prime list"
+    ],
+    "keywords": [
+      "prime",
+      "list",
+      "certificate",
+      "finite",
+      "certification"
+    ],
+    "prefixes": [
+      "lean-prime-list-certificate"
+    ],
+    "prerequisites": [
+      "A finite candidate list with decidable numerical predicates."
+    ],
+    "strategy": "State a universally quantified claim restricted to an explicit list. Let numerical proof construction certify each listed candidate.",
+    "steps": [
+      "State a universally quantified claim restricted to an explicit list.",
+      "Let numerical proof construction certify each listed candidate."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "norm_num",
+        "why": "Certify closed numerical arithmetic; it does not prove a symbolic generalization."
+      }
+    ],
+    "example": "-- Certify every member of an explicit prime list.\n-- State a universally quantified claim restricted to an explicit list.\ntheorem recipe_prime_list_certificate : ∀ p ∈ ([2, 3, 5, 7, 11, 13] : List ℕ), Nat.Prime p := by\n  -- Membership reduces to the explicitly listed candidates.\n  norm_num\n",
+    "template": "-- Certify every member of an explicit prime list.\n-- State a universally quantified claim restricted to an explicit list.\ntheorem ${1:recipe_prime_list_certificate} : ∀ p ∈ ([2, 3, 5, 7, 11, 13] : List ℕ), Nat.Prime p := by\n  -- Membership reduces to the explicitly listed candidates.\n  norm_num\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the list and predicate; this proves soundness of listed entries, not completeness of a prime enumeration."
+      }
+    ],
+    "limitations": [
+      "An omitted prime does not invalidate this one-way list certificate.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-computation-certificate",
+      "finite-residue-certificate",
+      "boolean-list-soundness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "boolean-list-soundness",
+    "title": "Recover a member property from an all-true Boolean check",
+    "domain": "Certification",
+    "level": "Workflow",
+    "summary": "Separate the Boolean aggregate from its member-level meaning. Apply the soundness equivalence for List.all to a membership witness.",
+    "goals": [
+      "recover a member property from an all-true boolean check"
+    ],
+    "keywords": [
+      "boolean",
+      "checker",
+      "soundness",
+      "list",
+      "certification"
+    ],
+    "prefixes": [
+      "lean-boolean-list-soundness"
+    ],
+    "prerequisites": [
+      "A proved aggregate check and a listed input."
+    ],
+    "strategy": "Separate the Boolean aggregate from its member-level meaning. Apply the soundness equivalence for List.all to a membership witness.",
+    "steps": [
+      "Separate the Boolean aggregate from its member-level meaning.",
+      "Apply the soundness equivalence for List.all to a membership witness."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Recover a member property from an all-true Boolean check.\n-- Separate the Boolean aggregate from its member-level meaning.\ntheorem recipe_boolean_list_soundness (xs : List ℕ) (check : ℕ → Bool) (hcheck : xs.all check = true) (n : ℕ) (hn : n ∈ xs) : check n = true := by\n  -- The bridge theorem explains what all=true actually certifies.\n  exact List.all_eq_true.mp hcheck n hn\n",
+    "template": "-- Recover a member property from an all-true Boolean check.\n-- Separate the Boolean aggregate from its member-level meaning.\ntheorem ${1:recipe_boolean_list_soundness} (${2:xs} : List ℕ) (check : ℕ → Bool) (hcheck : $2.all check = true) (${3:n} : ℕ) (hn : $3 ∈ $2) : check $3 = true := by\n  -- The bridge theorem explains what all=true actually certifies.\n  exact List.all_eq_true.mp hcheck $3 hn\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · xs, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "To obtain a mathematical predicate P n, additionally prove that check n = true implies P n."
+      }
+    ],
+    "limitations": [
+      "A Boolean success is not automatically a theorem about an unrelated mathematical predicate.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-computation-certificate",
+      "finite-residue-certificate",
+      "prime-list-certificate"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "bounded-case-enumeration",
+    "title": "Prove a bounded arithmetic claim by explicit cases",
+    "domain": "Certification",
+    "level": "Building block",
+    "summary": "Supply the finite range before enumerating cases. Prove each resulting closed arithmetic statement.",
+    "goals": [
+      "prove a bounded arithmetic claim by explicit cases"
+    ],
+    "keywords": [
+      "finite",
+      "enumeration",
+      "interval_cases",
+      "bounded",
+      "certification"
+    ],
+    "prefixes": [
+      "lean-bounded-case-enumeration"
+    ],
+    "prerequisites": [
+      "A small bounded integer or natural input."
+    ],
+    "strategy": "Supply the finite range before enumerating cases. Prove each resulting closed arithmetic statement.",
+    "steps": [
+      "Supply the finite range before enumerating cases.",
+      "Prove each resulting closed arithmetic statement."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "norm_num",
+        "why": "Certify closed numerical arithmetic; it does not prove a symbolic generalization."
+      },
+      {
+        "name": "interval_cases",
+        "why": "Enumerate the bounded integer/natural cases justified by the context."
+      }
+    ],
+    "example": "-- Prove a bounded arithmetic claim by explicit cases.\n-- Supply the finite range before enumerating cases.\ntheorem recipe_bounded_case_enumeration (n : ℕ) (hn : n < 8) : n * (7 - n) ≤ 12 := by\n  -- interval_cases uses the range proof rather than assuming an unbounded search.\n  interval_cases n <;> norm_num\n",
+    "template": "-- Prove a bounded arithmetic claim by explicit cases.\n-- Supply the finite range before enumerating cases.\ntheorem ${1:recipe_bounded_case_enumeration} (${2:n} : ℕ) (hn : $2 < 8) : $2 * (7 - $2) ≤ 12 := by\n  -- interval_cases uses the range proof rather than assuming an unbounded search.\n  interval_cases $2 <;> norm_num\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Change the range and expression; watch the semantics of natural subtraction."
+      }
+    ],
+    "limitations": [
+      "Enumeration scales poorly and does not replace a proof of the range restriction.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-computation-certificate",
+      "finite-residue-certificate",
+      "prime-list-certificate"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "sos-certificate-transfer",
+    "title": "Use a proved sum-of-squares identity as a sign certificate",
+    "domain": "Certification",
+    "level": "Workflow",
+    "summary": "Separate discovery of a sum-of-squares decomposition from its verification. Rewrite with the proved identity and combine square nonnegativity.",
+    "goals": [
+      "use a proved sum-of-squares identity as a sign certificate"
+    ],
+    "keywords": [
+      "sum of squares",
+      "certificate",
+      "polynomial",
+      "nonnegative",
+      "certification"
+    ],
+    "prefixes": [
+      "lean-sos-certificate-transfer"
+    ],
+    "prerequisites": [
+      "A Lean proof of the decomposition identity."
+    ],
+    "strategy": "Separate discovery of a sum-of-squares decomposition from its verification. Rewrite with the proved identity and combine square nonnegativity.",
+    "steps": [
+      "Separate discovery of a sum-of-squares decomposition from its verification.",
+      "Rewrite with the proved identity and combine square nonnegativity."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "rw",
+        "why": "Rewrite by the displayed identity; check that the direction matches the goal."
+      }
+    ],
+    "example": "-- Use a proved sum-of-squares identity as a sign certificate.\n-- Separate discovery of a sum-of-squares decomposition from its verification.\ntheorem recipe_sos_certificate_transfer (p a b : ℝ) (hcertificate : p = a ^ 2 + b ^ 2) : 0 ≤ p := by\n  -- The hard algebraic identity is an explicit input, not a trusted external string.\n  rw [hcertificate]\n  exact add_nonneg (sq_nonneg a) (sq_nonneg b)\n",
+    "template": "-- Use ${3:a} proved sum-of-squares identity as $3 sign certificate.\n-- Separate discovery of $3 sum-of-squares decomposition from its verification.\ntheorem ${1:recipe_sos_certificate_transfer} (${2:p} $3 ${4:b} : ℝ) (hcertificate : $2 = $3 ^ 2 + $4 ^ 2) : 0 ≤ $2 := by\n  -- The hard algebraic identity is an explicit input, not $3 trusted external string.\n  rw [hcertificate]\n  exact add_nonneg (sq_nonneg $3) (sq_nonneg $4)\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · p, a, b",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Supply hcertificate using ring or a separate algebraic proof for your polynomial."
+      }
+    ],
+    "limitations": [
+      "A supplied numeric coefficient list still needs a theorem linking it to the target polynomial.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-computation-certificate",
+      "finite-residue-certificate",
+      "prime-list-certificate"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "periodic-finite-transfer",
+    "title": "Lift a finite residue proof through a proved reduction",
+    "domain": "Certification",
+    "level": "Workflow",
+    "summary": "Prove a reduction from arbitrary inputs to residues. Use the modulus positivity to justify the finite-range argument.",
+    "goals": [
+      "lift a finite residue proof through a proved reduction"
+    ],
+    "keywords": [
+      "periodic",
+      "finite to infinite",
+      "residue",
+      "reduction",
+      "certification"
+    ],
+    "prefixes": [
+      "lean-periodic-finite-transfer"
+    ],
+    "prerequisites": [
+      "A proved reduction equivalence and a checked theorem for every residue below m."
+    ],
+    "strategy": "Prove a reduction from arbitrary inputs to residues. Use the modulus positivity to justify the finite-range argument.",
+    "steps": [
+      "Prove a reduction from arbitrary inputs to residues.",
+      "Use the modulus positivity to justify the finite-range argument."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "apply",
+        "why": "Reduce the target to the premises of the named result."
+      }
+    ],
+    "example": "-- Lift a finite residue proof through a proved reduction.\n-- Prove a reduction from arbitrary inputs to residues.\ntheorem recipe_periodic_finite_transfer (P : ℕ → Prop) (m : ℕ) (hm : 0 < m) (hreduce : ∀ n, P n ↔ P (n % m)) (hfinite : ∀ r, r < m → P r) (n : ℕ) : P n := by\n  -- Reduction is a mathematical obligation; it must not be inferred from a table.\n  apply (hreduce n).mpr\n  exact hfinite (n % m) (Nat.mod_lt n hm)\n",
+    "template": "-- Lift a finite residue proof through a proved reduction.\n-- Prove a reduction from arbitrary inputs to residues.\ntheorem ${1:recipe_periodic_finite_transfer} (${2:P} : ℕ → Prop) (${3:m} : ℕ) (hm : 0 < $3) (hreduce : ∀ ${4:n}, $2 $4 ↔ $2 ($4 % $3)) (hfinite : ∀ r, r < $3 → $2 r) ($4 : ℕ) : $2 $4 := by\n  -- Reduction is a mathematical obligation; it must not be inferred from a table.\n  apply (hreduce $4).mpr\n  exact hfinite ($4 % $3) (Nat.mod_lt $4 hm)\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · P, m, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Establish hreduce for the actual predicate; many nonmodular predicates are not periodic."
+      }
+    ],
+    "limitations": [
+      "Finite observations alone cannot supply the reduction equivalence.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-computation-certificate",
+      "finite-residue-certificate",
+      "prime-list-certificate"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  }
+]

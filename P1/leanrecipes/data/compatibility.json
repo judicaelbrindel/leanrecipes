@@ -1,0 +1,5 @@
+{
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "note": "The compilation badge is derived from a matching Lean verification report. The reference environment is Lean 4.36.0 with the exact Mathlib revision shown here; it is not a promise about arbitrary projects or parameter substitutions."
+}

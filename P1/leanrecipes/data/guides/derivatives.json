@@ -1,0 +1,570 @@
+[
+  {
+    "id": "derivative-addition",
+    "title": "Combine explicit derivative witnesses for a sum",
+    "domain": "Derivatives",
+    "level": "Building block",
+    "summary": "Work with HasDerivAt rather than an unqualified deriv expression. Combine the two derivative witnesses.",
+    "goals": [
+      "combine explicit derivative witnesses for a sum"
+    ],
+    "keywords": [
+      "derivative",
+      "sum",
+      "hasderivat",
+      "derivatives"
+    ],
+    "prefixes": [
+      "lean-derivative-addition"
+    ],
+    "prerequisites": [
+      "Derivative proofs for both summands at the same point."
+    ],
+    "strategy": "Work with HasDerivAt rather than an unqualified deriv expression. Combine the two derivative witnesses.",
+    "steps": [
+      "Work with HasDerivAt rather than an unqualified deriv expression.",
+      "Combine the two derivative witnesses."
+    ],
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Combine explicit derivative witnesses for a sum.\n-- Work with HasDerivAt rather than an unqualified deriv expression.\ntheorem recipe_derivative_addition (f g : ℝ → ℝ) (x a b : ℝ) (hf : HasDerivAt f a x) (hg : HasDerivAt g b x) : HasDerivAt (fun y => f y + g y) (a + b) x := by\n  -- HasDerivAt carries both differentiability and the claimed derivative value.\n  exact hf.add hg\n",
+    "template": "-- Combine explicit derivative witnesses for a sum.\n-- Work with HasDerivAt rather than an unqualified deriv expression.\ntheorem ${1:recipe_derivative_addition} (${2:f} ${3:g} : ℝ → ℝ) (${4:x} a b : ℝ) (hf : HasDerivAt $2 a $4) (hg : HasDerivAt $3 b $4) : HasDerivAt (fun y => $2 y + $3 y) (a + b) $4 := by\n  -- HasDerivAt carries both differentiability and the claimed derivative value.\n  exact hf.add hg\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, g, x",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace a and b with expressions supplied by earlier derivative lemmas."
+      }
+    ],
+    "limitations": [
+      "A bare equality involving deriv does not always establish differentiability.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "derivative-product",
+      "derivative-chain",
+      "derivative-power"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+      }
+    ]
+  },
+  {
+    "id": "derivative-product",
+    "title": "Apply the product rule with explicit hypotheses",
+    "domain": "Derivatives",
+    "level": "Building block",
+    "summary": "Prove the derivatives of the two factors first. Apply the product rule with its checked derivative expression.",
+    "goals": [
+      "apply the product rule with explicit hypotheses"
+    ],
+    "keywords": [
+      "derivative",
+      "product rule",
+      "derivatives"
+    ],
+    "prefixes": [
+      "lean-derivative-product"
+    ],
+    "prerequisites": [
+      "Differentiability witnesses for both factors at x."
+    ],
+    "strategy": "Prove the derivatives of the two factors first. Apply the product rule with its checked derivative expression.",
+    "steps": [
+      "Prove the derivatives of the two factors first.",
+      "Apply the product rule with its checked derivative expression."
+    ],
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Apply the product rule with explicit hypotheses.\n-- Prove the derivatives of the two factors first.\ntheorem recipe_derivative_product (f g : ℝ → ℝ) (x a b : ℝ) (hf : HasDerivAt f a x) (hg : HasDerivAt g b x) : HasDerivAt (fun y => f y * g y) (a * g x + f x * b) x := by\n  -- Both factor derivative witnesses are supplied explicitly.\n  exact hf.mul hg\n",
+    "template": "-- Apply the product rule with explicit hypotheses.\n-- Prove the derivatives of the two factors first.\ntheorem ${1:recipe_derivative_product} (${2:f} ${3:g} : ℝ → ℝ) (${4:x} a b : ℝ) (hf : HasDerivAt $2 a $4) (hg : HasDerivAt $3 b $4) : HasDerivAt (fun y => $2 y * $3 y) (a * $3 $4 + $2 $4 * b) $4 := by\n  -- Both factor derivative witnesses are supplied explicitly.\n  exact hf.mul hg\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, g, x",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Normalize commutative rearrangements with ring if your target writes the derivative differently."
+      }
+    ],
+    "limitations": [
+      "A product rule cannot be applied without the differentiability inputs.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "derivative-addition",
+      "derivative-chain",
+      "derivative-power"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+      }
+    ]
+  },
+  {
+    "id": "derivative-chain",
+    "title": "Apply the chain rule at the correct intermediate point",
+    "domain": "Derivatives",
+    "level": "Workflow",
+    "summary": "Track the intermediate point in the outer derivative hypothesis. Compose the derivative witnesses at matching points.",
+    "goals": [
+      "apply the chain rule at the correct intermediate point"
+    ],
+    "keywords": [
+      "derivative",
+      "chain rule",
+      "compose",
+      "derivatives"
+    ],
+    "prefixes": [
+      "lean-derivative-chain"
+    ],
+    "prerequisites": [
+      "An inner derivative at x and an outer derivative at g x."
+    ],
+    "strategy": "Track the intermediate point in the outer derivative hypothesis. Compose the derivative witnesses at matching points.",
+    "steps": [
+      "Track the intermediate point in the outer derivative hypothesis.",
+      "Compose the derivative witnesses at matching points."
+    ],
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Apply the chain rule at the correct intermediate point.\n-- Track the intermediate point in the outer derivative hypothesis.\ntheorem recipe_derivative_chain (f g : ℝ → ℝ) (x a b : ℝ) (hf : HasDerivAt f a (g x)) (hg : HasDerivAt g b x) : HasDerivAt (fun y => f (g y)) (a * b) x := by\n  -- The outer derivative is required at g x, not at x.\n  exact hf.comp x hg\n",
+    "template": "-- Apply the chain rule at the correct intermediate point.\n-- Track the intermediate point in the outer derivative hypothesis.\ntheorem ${1:recipe_derivative_chain} (${2:f} ${3:g} : ℝ → ℝ) (${4:x} a b : ℝ) (hf : HasDerivAt $2 a ($3 $4)) (hg : HasDerivAt $3 b $4) : HasDerivAt (fun y => $2 ($3 y)) (a * b) $4 := by\n  -- The outer derivative is required at $3 $4, not at $4.\n  exact hf.comp $4 hg\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, g, x",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For longer compositions, name intermediate functions and apply the rule in stages."
+      }
+    ],
+    "limitations": [
+      "Using an outer derivative at the wrong point is a genuine mathematical mismatch.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "derivative-addition",
+      "derivative-product",
+      "derivative-power"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+      }
+    ]
+  },
+  {
+    "id": "derivative-power",
+    "title": "Differentiate a natural power of a real function",
+    "domain": "Derivatives",
+    "level": "Building block",
+    "summary": "Use the natural-power differentiation theorem on a derivative witness. Preserve the exact multiplication and exponent conventions.",
+    "goals": [
+      "differentiate a natural power of a real function"
+    ],
+    "keywords": [
+      "derivative",
+      "power",
+      "polynomial",
+      "derivatives"
+    ],
+    "prefixes": [
+      "lean-derivative-power"
+    ],
+    "prerequisites": [
+      "A natural exponent and a HasDerivAt witness."
+    ],
+    "strategy": "Use the natural-power differentiation theorem on a derivative witness. Preserve the exact multiplication and exponent conventions.",
+    "steps": [
+      "Use the natural-power differentiation theorem on a derivative witness.",
+      "Preserve the exact multiplication and exponent conventions."
+    ],
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Differentiate a natural power of a real function.\n-- Use the natural-power differentiation theorem on a derivative witness.\ntheorem recipe_derivative_power (f : ℝ → ℝ) (x a : ℝ) (n : ℕ) (hf : HasDerivAt f a x) : HasDerivAt (fun y => f y ^ n) ((n : ℝ) * f x ^ (n - 1) * a) x := by\n  -- The exponent is natural; n-1 is natural subtraction.\n  exact hf.pow n\n",
+    "template": "-- Differentiate a natural power of a real function.\n-- Use the natural-power differentiation theorem on a derivative witness.\ntheorem ${1:recipe_derivative_power} (${2:f} : ℝ → ℝ) (${3:x} a : ℝ) (${4:n} : ℕ) (hf : HasDerivAt $2 a $3) : HasDerivAt (fun y => $2 y ^ $4) (($4 : ℝ) * $2 $3 ^ ($4 - 1) * a) $3 := by\n  -- The exponent is natural; $4-1 is natural subtraction.\n  exact hf.pow $4\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, x, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Real-valued variable exponents require a different theorem and domain conditions."
+      }
+    ],
+    "limitations": [
+      "The formula is interpreted with natural subtraction at n=0.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "derivative-addition",
+      "derivative-product",
+      "derivative-chain"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+      }
+    ]
+  },
+  {
+    "id": "derivative-exponential",
+    "title": "Differentiate an exponential composition",
+    "domain": "Derivatives",
+    "level": "Building block",
+    "summary": "Provide the derivative of the inner real function. Use the exponential derivative theorem through the HasDerivAt API.",
+    "goals": [
+      "differentiate an exponential composition"
+    ],
+    "keywords": [
+      "derivative",
+      "exponential",
+      "exp",
+      "derivatives"
+    ],
+    "prefixes": [
+      "lean-derivative-exponential"
+    ],
+    "prerequisites": [
+      "A derivative proof for the inner expression."
+    ],
+    "strategy": "Provide the derivative of the inner real function. Use the exponential derivative theorem through the HasDerivAt API.",
+    "steps": [
+      "Provide the derivative of the inner real function.",
+      "Use the exponential derivative theorem through the HasDerivAt API."
+    ],
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Differentiate an exponential composition.\n-- Provide the derivative of the inner real function.\ntheorem recipe_derivative_exponential (f : ℝ → ℝ) (x a : ℝ) (hf : HasDerivAt f a x) : HasDerivAt (fun y => Real.exp (f y)) (Real.exp (f x) * a) x := by\n  -- The analytic exp derivative theorem is composed with hf.\n  exact hf.exp\n",
+    "template": "-- Differentiate an exponential composition.\n-- Provide the derivative of the inner real function.\ntheorem ${1:recipe_derivative_exponential} (${2:f} : ℝ → ℝ) (${3:x} a : ℝ) (hf : HasDerivAt $2 a $3) : HasDerivAt (fun y => Real.exp ($2 y)) (Real.exp ($2 $3) * a) $3 := by\n  -- The analytic exp derivative theorem is composed with hf.\n  exact hf.exp\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, x",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "If your formula uses a different factor order, normalize the commutative product."
+      }
+    ],
+    "limitations": [
+      "This is a real exponential recipe, not complex or real-power differentiation.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "derivative-addition",
+      "derivative-product",
+      "derivative-chain"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+      }
+    ]
+  },
+  {
+    "id": "derivative-implies-continuity",
+    "title": "Recover continuity from a derivative witness",
+    "domain": "Derivatives",
+    "level": "Building block",
+    "summary": "Reuse the stronger derivative statement rather than proving continuity again. Extract its continuity consequence at the same point.",
+    "goals": [
+      "recover continuity from a derivative witness"
+    ],
+    "keywords": [
+      "derivative",
+      "continuity",
+      "regularity",
+      "derivatives"
+    ],
+    "prefixes": [
+      "lean-derivative-implies-continuity"
+    ],
+    "prerequisites": [
+      "A valid HasDerivAt witness."
+    ],
+    "strategy": "Reuse the stronger derivative statement rather than proving continuity again. Extract its continuity consequence at the same point.",
+    "steps": [
+      "Reuse the stronger derivative statement rather than proving continuity again.",
+      "Extract its continuity consequence at the same point."
+    ],
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Recover continuity from a derivative witness.\n-- Reuse the stronger derivative statement rather than proving continuity again.\ntheorem recipe_derivative_implies_continuity (f : ℝ → ℝ) (x a : ℝ) (hf : HasDerivAt f a x) : ContinuousAt f x := by\n  -- No separate epsilon-delta continuity proof is needed.\n  exact hf.continuousAt\n",
+    "template": "-- Recover continuity from a derivative witness.\n-- Reuse the stronger derivative statement rather than proving continuity again.\ntheorem ${1:recipe_derivative_implies_continuity} (${2:f} : ℝ → ℝ) (${3:x} a : ℝ) (hf : HasDerivAt $2 a $3) : ContinuousAt $2 $3 := by\n  -- No separate epsilon-delta continuity proof is needed.\n  exact hf.continuousAt\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, x",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Use the within-set version for derivatives defined only on a restricted domain."
+      }
+    ],
+    "limitations": [
+      "A derivative value declared without differentiability is not this witness.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "derivative-addition",
+      "derivative-product",
+      "derivative-chain"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+      }
+    ]
+  },
+  {
+    "id": "derivative-reciprocal",
+    "title": "Differentiate an inverse with a nonzero denominator",
+    "domain": "Derivatives",
+    "level": "Building block",
+    "summary": "Prove the inner derivative and nonvanishing separately. Apply the inverse derivative theorem.",
+    "goals": [
+      "differentiate an inverse with a nonzero denominator"
+    ],
+    "keywords": [
+      "derivative",
+      "inverse",
+      "reciprocal",
+      "quotient",
+      "derivatives"
+    ],
+    "prefixes": [
+      "lean-derivative-reciprocal"
+    ],
+    "prerequisites": [
+      "A derivative witness and a nonzero value at x."
+    ],
+    "strategy": "Prove the inner derivative and nonvanishing separately. Apply the inverse derivative theorem.",
+    "steps": [
+      "Prove the inner derivative and nonvanishing separately.",
+      "Apply the inverse derivative theorem."
+    ],
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Differentiate an inverse with a nonzero denominator.\n-- Prove the inner derivative and nonvanishing separately.\ntheorem recipe_derivative_reciprocal (f : ℝ → ℝ) (x a : ℝ) (hf : HasDerivAt f a x) (hne : f x ≠ 0) : HasDerivAt (fun y => (f y)⁻¹) (-a / f x ^ 2) x := by\n  -- Inversion requires nonvanishing at the differentiation point.\n  exact hf.inv hne\n",
+    "template": "-- Differentiate an inverse with a nonzero denominator.\n-- Prove the inner derivative and nonvanishing separately.\ntheorem ${1:recipe_derivative_reciprocal} (${2:f} : ℝ → ℝ) (${3:x} a : ℝ) (hf : HasDerivAt $2 a $3) (hne : $2 $3 ≠ 0) : HasDerivAt (fun y => ($2 y)⁻¹) (-a / $2 $3 ^ 2) $3 := by\n  -- Inversion requires nonvanishing at the differentiation point.\n  exact hf.inv hne\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, x",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For a quotient, combine the inverse and product rules or use the quotient API."
+      }
+    ],
+    "limitations": [
+      "No differentiability claim is made at poles.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "derivative-addition",
+      "derivative-product",
+      "derivative-chain"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+      }
+    ]
+  },
+  {
+    "id": "derivative-monotonicity",
+    "title": "Deduce monotonicity from a nonnegative derivative",
+    "domain": "Derivatives",
+    "level": "Workflow",
+    "summary": "Separate differentiability from the sign estimate for the derivative. Use the real mean-value-theorem consequence to obtain monotonicity.",
+    "goals": [
+      "deduce monotonicity from a nonnegative derivative"
+    ],
+    "keywords": [
+      "derivative",
+      "monotone",
+      "mean value",
+      "derivatives"
+    ],
+    "prefixes": [
+      "lean-derivative-monotonicity"
+    ],
+    "prerequisites": [
+      "Global real differentiability and pointwise derivative nonnegativity."
+    ],
+    "strategy": "Separate differentiability from the sign estimate for the derivative. Use the real mean-value-theorem consequence to obtain monotonicity.",
+    "steps": [
+      "Separate differentiability from the sign estimate for the derivative.",
+      "Use the real mean-value-theorem consequence to obtain monotonicity."
+    ],
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.Analysis.Calculus.Deriv.Inv",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Deduce monotonicity from a nonnegative derivative.\n-- Separate differentiability from the sign estimate for the derivative.\ntheorem recipe_derivative_monotonicity (f : ℝ → ℝ) (hf : Differentiable ℝ f) (hderiv : ∀ x, 0 ≤ deriv f x) : Monotone f := by\n  -- Global differentiability is an explicit hypothesis, not a side effect of deriv notation.\n  exact monotone_of_deriv_nonneg hf hderiv\n",
+    "template": "-- Deduce monotonicity from a nonnegative derivative.\n-- Separate differentiability from the sign estimate for the derivative.\ntheorem ${1:recipe_derivative_monotonicity} (${2:f} : ℝ → ℝ) (hf : Differentiable ℝ $2) (hderiv : ∀ x, 0 ≤ deriv $2 x) : Monotone $2 := by\n  -- Global differentiability is an explicit hypothesis, not a side effect of deriv notation.\n  exact monotone_of_deriv_nonneg hf hderiv\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For an interval, use the restricted-domain theorem and discharge its domain assumptions."
+      }
+    ],
+    "limitations": [
+      "A sign claim about deriv alone is not enough without regularity hypotheses.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "derivative-addition",
+      "derivative-product",
+      "derivative-chain"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Calculus/Deriv/MeanValue.lean"
+      }
+    ]
+  }
+]

@@ -1,0 +1,454 @@
+[
+  {
+    "id": "primality",
+    "title": "Certify primality or arithmetic facts",
+    "question": "What mathematical evidence do you already have?",
+    "choices": [
+      {
+        "label": "An explicit Lucas witness",
+        "description": "Use a root and the prime factors of n − 1.",
+        "guideIds": [
+          "lucas-primality-certificate"
+        ]
+      },
+      {
+        "label": "A small candidate or a finite list",
+        "description": "Certify the displayed concrete arithmetic.",
+        "guideIds": [
+          "concrete-primality",
+          "prime-list-certificate",
+          "gcd-certificate"
+        ]
+      },
+      {
+        "label": "A proper factor or a product divisibility fact",
+        "description": "Prove compositeness or split a prime divisor.",
+        "guideIds": [
+          "composite-factor",
+          "prime-divides-product",
+          "divisibility-witness"
+        ]
+      },
+      {
+        "label": "A congruence or modular identity",
+        "description": "Choose remainder arithmetic or a modular ring.",
+        "guideIds": [
+          "modular-remainder",
+          "zmod-polynomial",
+          "finite-residue-certificate"
+        ]
+      },
+      {
+        "label": "Other supporting methods in this area",
+        "description": "Browse the remaining curated building blocks for this objective.",
+        "guideIds": [
+          "divisibility-transitivity",
+          "even-witness",
+          "odd-witness",
+          "bezout-certificate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inequalities",
+    "title": "Prove an explicit inequality",
+    "question": "Which expressions and sign information are involved?",
+    "choices": [
+      {
+        "label": "Linear real constraints",
+        "description": "Eliminate variables using proved linear hypotheses.",
+        "guideIds": [
+          "linear-system-bound",
+          "strict-linear-bound"
+        ]
+      },
+      {
+        "label": "Natural-number bounds or subtraction",
+        "description": "Keep discrete arithmetic and truncation explicit.",
+        "guideIds": [
+          "natural-linear-bound"
+        ]
+      },
+      {
+        "label": "Polynomial expressions with a sign certificate",
+        "description": "Expose a square, product or weighted nonnegative gap.",
+        "guideIds": [
+          "quadratic-sos-bound",
+          "sos-certificate-transfer",
+          "convex-combination-bound"
+        ]
+      },
+      {
+        "label": "Fractions with positive denominators",
+        "description": "Prove denominator signs before transforming the goal.",
+        "guideIds": [
+          "rational-bound-positive-denominator",
+          "cross-multiply-positive",
+          "reciprocal-order"
+        ]
+      },
+      {
+        "label": "Absolute values and error budgets",
+        "description": "Use two-sided bounds or the triangle inequality.",
+        "guideIds": [
+          "absolute-value-interval",
+          "triangle-bound"
+        ]
+      },
+      {
+        "label": "Special functions",
+        "description": "Bring an analytic theorem before arithmetic automation.",
+        "guideIds": [
+          "analytic-bound-library-transfer"
+        ]
+      },
+      {
+        "label": "Other supporting methods in this area",
+        "description": "Browse the remaining curated building blocks for this objective.",
+        "guideIds": [
+          "square-nonnegative",
+          "product-nonnegative",
+          "sum-upper-bounds",
+          "positive-ratio",
+          "minimum-bound"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "numeric-types",
+    "title": "Resolve a numerical type conversion",
+    "question": "Which operation causes the mismatch?",
+    "choices": [
+      {
+        "label": "An inequality across ℕ, ℤ and ℝ",
+        "description": "Transfer a compatible order statement.",
+        "guideIds": [
+          "nat-int-order",
+          "int-real-order",
+          "cast-positive-natural"
+        ]
+      },
+      {
+        "label": "A sum or power inside a cast",
+        "description": "Normalize operations preserved by the cast.",
+        "guideIds": [
+          "nat-real-add",
+          "cast-finite-sum",
+          "cast-powers"
+        ]
+      },
+      {
+        "label": "Subtraction or division",
+        "description": "Check truncation and domain semantics first.",
+        "guideIds": [
+          "cast-natural-subtraction",
+          "natural-division-semantics"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "induction",
+    "title": "Organize an induction or recurrence argument",
+    "question": "What is the local mathematical input?",
+    "choices": [
+      {
+        "label": "A one-step invariant or comparison",
+        "description": "State initialization and transition obligations.",
+        "guideIds": [
+          "predicate-invariant",
+          "inductive-lower-invariant",
+          "monotone-successor"
+        ]
+      },
+      {
+        "label": "An exact recurrence",
+        "description": "Align the recurrence with a candidate closed form.",
+        "guideIds": [
+          "additive-recurrence",
+          "geometric-recurrence"
+        ]
+      },
+      {
+        "label": "All smaller indices or a changing parameter",
+        "description": "Choose strong induction or generalize the hypothesis.",
+        "guideIds": [
+          "strong-induction-contract",
+          "induction-generalize"
+        ]
+      },
+      {
+        "label": "A list or partial sum",
+        "description": "Induct on the relevant finite structure.",
+        "guideIds": [
+          "list-nonnegative-induction",
+          "constant-sum-induction",
+          "telescoping-sum"
+        ]
+      },
+      {
+        "label": "Other supporting methods in this area",
+        "description": "Browse the remaining curated building blocks for this objective.",
+        "guideIds": [
+          "induction-exponential-bound"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "finite-sums",
+    "title": "Manipulate a finite sum or product",
+    "question": "What transformation do you need?",
+    "choices": [
+      {
+        "label": "Rewrite or compare summands",
+        "description": "Keep the index domain visible.",
+        "guideIds": [
+          "sum-pointwise-congruence",
+          "sum-pointwise-bound",
+          "sum-restrict-support"
+        ]
+      },
+      {
+        "label": "Reindex or exchange finite sums",
+        "description": "Check injectivity or the product-domain structure.",
+        "guideIds": [
+          "sum-image-injective",
+          "double-sum-swap"
+        ]
+      },
+      {
+        "label": "Expose recurrence structure",
+        "description": "Separate an endpoint or telescope differences.",
+        "guideIds": [
+          "sum-range-endpoint",
+          "telescoping-sum"
+        ]
+      },
+      {
+        "label": "Split algebraic operations or prove signs",
+        "description": "Use finite distributivity or pointwise positivity.",
+        "guideIds": [
+          "sum-add-distribute",
+          "product-multiply-distribute",
+          "finite-product-positive"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "counting",
+    "title": "Prove a finite counting statement",
+    "question": "What combinatorial certificate can you construct?",
+    "choices": [
+      {
+        "label": "An inclusion, injection or equivalence",
+        "description": "Translate the map or inclusion into a count.",
+        "guideIds": [
+          "finite-cardinality-monotone",
+          "finite-image-cardinality",
+          "finite-type-bijection"
+        ]
+      },
+      {
+        "label": "A union decomposition",
+        "description": "Distinguish disjoint counting from overlap.",
+        "guideIds": [
+          "finite-disjoint-union",
+          "finite-inclusion-exclusion"
+        ]
+      },
+      {
+        "label": "A membership condition or witness",
+        "description": "Unpack the finite domain or certify nonemptiness.",
+        "guideIds": [
+          "finite-filter-membership",
+          "finite-set-extensionality",
+          "positive-count-witness"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "certification",
+    "title": "Turn a computation into a theorem",
+    "question": "Which part still needs justification?",
+    "choices": [
+      {
+        "label": "A small finite verification",
+        "description": "Check the exact bounded proposition inside Lean.",
+        "guideIds": [
+          "finite-computation-certificate",
+          "bounded-case-enumeration",
+          "finite-residue-certificate"
+        ]
+      },
+      {
+        "label": "Meaning of a Boolean or algebraic certificate",
+        "description": "Prove a bridge from the checked data to the predicate.",
+        "guideIds": [
+          "boolean-list-soundness",
+          "sos-certificate-transfer"
+        ]
+      },
+      {
+        "label": "Passage from finite inputs to all inputs",
+        "description": "Supply a proved reduction, not a numerical extrapolation.",
+        "guideIds": [
+          "periodic-finite-transfer"
+        ]
+      },
+      {
+        "label": "Other supporting methods in this area",
+        "description": "Browse the remaining curated building blocks for this objective.",
+        "guideIds": [
+          "prime-list-certificate"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "limits",
+    "title": "Prove a limit or continuity statement",
+    "question": "What analytic facts are already established?",
+    "choices": [
+      {
+        "label": "Limits of component sequences",
+        "description": "Compose addition, multiplication or a continuous outer function.",
+        "guideIds": [
+          "limit-addition",
+          "limit-multiplication",
+          "limit-continuous-composition"
+        ]
+      },
+      {
+        "label": "A convergent envelope or two candidate limits",
+        "description": "Use a squeeze argument or limit uniqueness.",
+        "guideIds": [
+          "squeeze-sequence-zero",
+          "limit-uniqueness"
+        ]
+      },
+      {
+        "label": "Continuity of component functions",
+        "description": "Assemble the expression and discharge inverse domain conditions.",
+        "guideIds": [
+          "continuous-addition",
+          "continuous-composition",
+          "continuous-reciprocal"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "derivatives",
+    "title": "Differentiate or deduce monotonicity",
+    "question": "Which proof stage are you at?",
+    "choices": [
+      {
+        "label": "Assembling a derivative from components",
+        "description": "Use explicit derivative witnesses and check the intermediate point.",
+        "guideIds": [
+          "derivative-addition",
+          "derivative-product",
+          "derivative-chain"
+        ]
+      },
+      {
+        "label": "A power, exponential or reciprocal",
+        "description": "Use the function-specific rule with its domain assumptions.",
+        "guideIds": [
+          "derivative-power",
+          "derivative-exponential",
+          "derivative-reciprocal"
+        ]
+      },
+      {
+        "label": "Using a derivative theorem",
+        "description": "Extract continuity or prove monotonicity from a sign.",
+        "guideIds": [
+          "derivative-implies-continuity",
+          "derivative-monotonicity"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "integrals-series",
+    "title": "Estimate an integral or infinite series",
+    "question": "Which analytic obligation do you need to discharge?",
+    "choices": [
+      {
+        "label": "Evaluate or split an interval integral",
+        "description": "Keep integrability and orientation explicit.",
+        "guideIds": [
+          "integral-constant",
+          "integral-additivity"
+        ]
+      },
+      {
+        "label": "Compare interval integrals",
+        "description": "Supply an integrable envelope and pointwise bounds.",
+        "guideIds": [
+          "integral-comparison",
+          "integral-nonnegative"
+        ]
+      },
+      {
+        "label": "Evaluate a geometric series",
+        "description": "Check the ratio lies in the convergence domain.",
+        "guideIds": [
+          "geometric-series-sum"
+        ]
+      },
+      {
+        "label": "Prove summability or a sign",
+        "description": "Distinguish convergence from totalized-sum inequalities.",
+        "guideIds": [
+          "series-comparison-summability",
+          "series-nonnegative"
+        ]
+      },
+      {
+        "label": "Other supporting methods in this area",
+        "description": "Browse the remaining curated building blocks for this objective.",
+        "guideIds": [
+          "analytic-bound-library-transfer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "proof-structure",
+    "title": "Structure a logical argument",
+    "question": "What is the shape of the target?",
+    "choices": [
+      {
+        "label": "An equivalence or function equality",
+        "description": "Split directions or use pointwise extensionality.",
+        "guideIds": [
+          "equivalence-two-directions",
+          "function-extensionality"
+        ]
+      },
+      {
+        "label": "An existence statement",
+        "description": "Construct or unpack a witness together with its properties.",
+        "guideIds": [
+          "existential-witness-bound",
+          "extract-existential-witness"
+        ]
+      },
+      {
+        "label": "A contradiction or exhaustive split",
+        "description": "Make both branches and assumptions explicit.",
+        "guideIds": [
+          "contrapositive-structure",
+          "case-split-interface"
+        ]
+      }
+    ]
+  }
+]

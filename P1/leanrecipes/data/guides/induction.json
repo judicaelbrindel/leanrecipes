@@ -1,0 +1,778 @@
+[
+  {
+    "id": "inductive-lower-invariant",
+    "title": "Preserve a lower-bound invariant along an iteration",
+    "domain": "Induction",
+    "summary": "Package an initial bound and a one-step monotonicity estimate into a theorem valid at every natural-number iteration.",
+    "goals": [
+      "prove an invariant by induction",
+      "bound every iterate of a sequence",
+      "structure an induction proof for a recurrence"
+    ],
+    "keywords": [
+      "induction",
+      "recurrence",
+      "iteration",
+      "invariant",
+      "sequence",
+      "lower bound",
+      "monotone",
+      "récurrence"
+    ],
+    "prefixes": [
+      "lean-inductive-invariant"
+    ],
+    "prerequisites": [
+      "A sequence u : ℕ → ℝ and an initial estimate L ≤ u 0.",
+      "A one-step theorem u n ≤ u (n + 1). This is a proof obligation, not something induction establishes for free."
+    ],
+    "strategy": "Separate the local step estimate from the global induction. The reusable theorem assumes the local estimate, proves the invariant once and can then be instantiated with a particular recurrence after that estimate has been proved.",
+    "steps": [
+      "State the reusable theorem with u, L, the initial estimate and the local step estimate as explicit arguments.",
+      "Induct on the iteration index n, not on the real sequence value.",
+      "Use the initial estimate in the zero case.",
+      "In the successor case, compose the induction hypothesis with the local step via transitivity."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic"
+    ],
+    "tactics": [
+      {
+        "name": "induction n",
+        "why": "Exposes the base and successor obligations for a natural-number index."
+      },
+      {
+        "name": "exact le_trans ih (hstep n)",
+        "why": "Combines the already-proved invariant at n with the local transition estimate."
+      }
+    ],
+    "example": "-- Global guarantee, assuming a separately established local transition bound.\ntheorem lower_bound_invariant (u : ℕ → ℝ) (L : ℝ)\n    (hzero : L ≤ u 0) (hstep : ∀ n, u n ≤ u (n + 1))\n    (n : ℕ) : L ≤ u n := by\n  -- The induction hypothesis records the invariant at the preceding index.\n  induction n with\n  | zero => exact hzero\n  | succ n ih =>\n      -- Compose the invariant with the one-step estimate.\n      exact le_trans ih (hstep n)\n",
+    "template": "-- Global guarantee, assuming a separately established local transition bound.\ntheorem ${1:lower_bound_invariant} (${2:u} : ℕ → ℝ) (${3:L} : ℝ)\n    (hzero : $3 ≤ $2 0) (hstep : ∀ n, $2 n ≤ $2 (n + 1))\n    (n : ℕ) : $3 ≤ $2 n := by\n  -- The induction hypothesis records the invariant at the preceding index.\n  induction n with\n  | zero => exact hzero\n  | succ n ih =>\n      -- Compose the invariant with the one-step estimate.\n      exact le_trans ih (hstep n)\n",
+    "adaptations": [
+      {
+        "parameter": "1–3 · declaration and variable names",
+        "instruction": "Rename the theorem, sequence and lower bound. Linked occurrences follow automatically."
+      },
+      {
+        "parameter": "Local transition estimate",
+        "instruction": "Prove hstep for your recurrence before applying this theorem. If the step needs an invariant hypothesis, use a different induction contract."
+      }
+    ],
+    "limitations": [
+      "The template proves propagation, not the one-step inequality required by a specific dynamical system.",
+      "For strengthened invariants, strong induction or dependence on earlier indices, a different guide is needed."
+    ],
+    "related": [
+      "finite-computation-certificate",
+      "rational-bound-positive-denominator",
+      "induction-exponential-bound"
+    ],
+    "references": [
+      {
+        "label": "Lean reference: induction",
+        "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/#induction"
+      }
+    ],
+    "level": "Building block"
+  },
+  {
+    "id": "induction-exponential-bound",
+    "title": "Prove a discrete exponential bound by induction",
+    "domain": "Induction",
+    "level": "Building block",
+    "summary": "Choose an induction statement strong enough to control the next index. Rewrite the power at the successor and finish the linear consequence.",
+    "goals": [
+      "prove a discrete exponential bound by induction"
+    ],
+    "keywords": [
+      "induction",
+      "exponential",
+      "natural",
+      "induction"
+    ],
+    "prefixes": [
+      "lean-induction-exponential-bound"
+    ],
+    "prerequisites": [
+      "A natural index and a recurrence-compatible power expression."
+    ],
+    "strategy": "Choose an induction statement strong enough to control the next index. Rewrite the power at the successor and finish the linear consequence.",
+    "steps": [
+      "Choose an induction statement strong enough to control the next index.",
+      "Rewrite the power at the successor and finish the linear consequence."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "rw",
+        "why": "Rewrite by the displayed identity; check that the direction matches the goal."
+      },
+      {
+        "name": "norm_num",
+        "why": "Certify closed numerical arithmetic; it does not prove a symbolic generalization."
+      },
+      {
+        "name": "omega",
+        "why": "Solve Presburger arithmetic over naturals/integers, including supported subtraction and remainder constraints."
+      },
+      {
+        "name": "induction",
+        "why": "Make the base case and induction hypothesis explicit."
+      }
+    ],
+    "example": "-- Prove a discrete exponential bound by induction.\n-- Choose an induction statement strong enough to control the next index.\ntheorem recipe_induction_exponential_bound (n : ℕ) : n + 1 ≤ 2 ^ n := by\n  -- The successor case reuses the previous exponential bound.\n  induction n with\n  | zero => norm_num\n  | succ n ih =>\n      rw [pow_succ]\n      omega\n",
+    "template": "-- Prove a discrete exponential bound by induction.\n-- Choose an induction statement strong enough to control the next index.\ntheorem ${1:recipe_induction_exponential_bound} (${2:n} : ℕ) : $2 + 1 ≤ 2 ^ $2 := by\n  -- The successor case reuses the previous exponential bound.\n  induction $2 with\n  | zero => norm_num\n  | succ $2 ih =>\n      rw [pow_succ]\n      omega\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For another base or offset, verify the base case and successor implication anew."
+      }
+    ],
+    "limitations": [
+      "This does not establish every exponential growth comparison.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "inductive-lower-invariant",
+      "strong-induction-contract",
+      "predicate-invariant"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "strong-induction-contract",
+    "title": "Structure a proof using all smaller indices",
+    "domain": "Induction",
+    "level": "Workflow",
+    "summary": "State the local theorem assuming every smaller case. Apply strong induction to turn that obligation into the global result.",
+    "goals": [
+      "structure a proof using all smaller indices"
+    ],
+    "keywords": [
+      "strong induction",
+      "well founded",
+      "smaller",
+      "induction"
+    ],
+    "prefixes": [
+      "lean-strong-induction-contract"
+    ],
+    "prerequisites": [
+      "A separately proved step using only strictly smaller indices."
+    ],
+    "strategy": "State the local theorem assuming every smaller case. Apply strong induction to turn that obligation into the global result.",
+    "steps": [
+      "State the local theorem assuming every smaller case.",
+      "Apply strong induction to turn that obligation into the global result."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Structure a proof using all smaller indices.\n-- State the local theorem assuming every smaller case.\ntheorem recipe_strong_induction_contract (P : ℕ → Prop) (step : ∀ n, (∀ m, m < n → P m) → P n) (n : ℕ) : P n := by\n  -- step is the mathematical obligation your application must supply.\n  exact Nat.strong_induction_on n step\n",
+    "template": "-- Structure a proof using all smaller indices.\n-- State the local theorem assuming every smaller case.\ntheorem ${1:recipe_strong_induction_contract} (${2:P} : ℕ → Prop) (step : ∀ ${3:n}, (∀ m, m < $3 → $2 m) → $2 $3) ($3 : ℕ) : $2 $3 := by\n  -- step is the mathematical obligation your application must supply.\n  exact Nat.strong_induction_on $3 step\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · P, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace P with your target property and prove step; the template does not prove step for you."
+      }
+    ],
+    "limitations": [
+      "Circular use of P n is not allowed in the step hypothesis.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "inductive-lower-invariant",
+      "induction-exponential-bound",
+      "predicate-invariant"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "predicate-invariant",
+    "title": "Propagate an arbitrary inductive invariant",
+    "domain": "Induction",
+    "level": "Workflow",
+    "summary": "Separate initialization from preservation of a predicate. Induct on the iteration count with the predicate as invariant.",
+    "goals": [
+      "propagate an arbitrary inductive invariant"
+    ],
+    "keywords": [
+      "induction",
+      "invariant",
+      "predicate",
+      "induction"
+    ],
+    "prefixes": [
+      "lean-predicate-invariant"
+    ],
+    "prerequisites": [
+      "A base proof and a transition that consumes the invariant."
+    ],
+    "strategy": "Separate initialization from preservation of a predicate. Induct on the iteration count with the predicate as invariant.",
+    "steps": [
+      "Separate initialization from preservation of a predicate.",
+      "Induct on the iteration count with the predicate as invariant."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "induction",
+        "why": "Make the base case and induction hypothesis explicit."
+      }
+    ],
+    "example": "-- Propagate an arbitrary inductive invariant.\n-- Separate initialization from preservation of a predicate.\ntheorem recipe_predicate_invariant (P : ℕ → Prop) (hzero : P 0) (hstep : ∀ n, P n → P (n + 1)) (n : ℕ) : P n := by\n  induction n with\n  | zero => exact hzero\n  | succ n ih =>\n      -- Apply the transition to the established invariant.\n      exact hstep n ih\n",
+    "template": "-- Propagate an arbitrary inductive invariant.\n-- Separate initialization from preservation of a predicate.\ntheorem ${1:recipe_predicate_invariant} (${2:P} : ℕ → Prop) (hzero : $2 0) (hstep : ∀ ${3:n}, $2 $3 → $2 ($3 + 1)) ($3 : ℕ) : $2 $3 := by\n  induction $3 with\n  | zero => exact hzero\n  | succ $3 ih =>\n      -- Apply the transition to the established invariant.\n      exact hstep $3 ih\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · P, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Strengthen P if the transition needs extra information absent from the current invariant."
+      }
+    ],
+    "limitations": [
+      "This does not construct a suitable invariant automatically.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "inductive-lower-invariant",
+      "induction-exponential-bound",
+      "strong-induction-contract"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "additive-recurrence",
+    "title": "Derive the closed form of an additive recurrence",
+    "domain": "Induction",
+    "level": "Workflow",
+    "summary": "Rewrite one recurrence step at the successor. Substitute the induction hypothesis and normalize the resulting polynomial identity.",
+    "goals": [
+      "derive the closed form of an additive recurrence"
+    ],
+    "keywords": [
+      "recurrence",
+      "closed form",
+      "arithmetic progression",
+      "induction"
+    ],
+    "prefixes": [
+      "lean-additive-recurrence"
+    ],
+    "prerequisites": [
+      "An exact additive recurrence over real values."
+    ],
+    "strategy": "Rewrite one recurrence step at the successor. Substitute the induction hypothesis and normalize the resulting polynomial identity.",
+    "steps": [
+      "Rewrite one recurrence step at the successor.",
+      "Substitute the induction hypothesis and normalize the resulting polynomial identity."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "rw",
+        "why": "Rewrite by the displayed identity; check that the direction matches the goal."
+      },
+      {
+        "name": "simp",
+        "why": "Normalize using the explicitly named definitions and standard simplification rules."
+      },
+      {
+        "name": "ring",
+        "why": "Normalize commutative polynomial expressions, not arbitrary functions."
+      },
+      {
+        "name": "induction",
+        "why": "Make the base case and induction hypothesis explicit."
+      }
+    ],
+    "example": "-- Derive the closed form of an additive recurrence.\n-- Rewrite one recurrence step at the successor.\ntheorem recipe_additive_recurrence (u : ℕ → ℝ) (c : ℝ) (hstep : ∀ n, u (n + 1) = u n + c) (n : ℕ) : u n = u 0 + n * c := by\n  induction n with\n  | zero => simp\n  | succ n ih =>\n      -- Rewrite the recurrence before normalizing the casted index.\n      rw [hstep n, ih]\n      push_cast\n      ring\n",
+    "template": "-- Derive the closed form of an additive recurrence.\n-- Rewrite one recurrence step at the successor.\ntheorem ${1:recipe_additive_recurrence} (${2:u} : ℕ → ℝ) (${3:c} : ℝ) (hstep : ∀ ${4:n}, $2 ($4 + 1) = $2 $4 + $3) ($4 : ℕ) : $2 $4 = $2 0 + $4 * $3 := by\n  induction $4 with\n  | zero => simp\n  | succ $4 ih =>\n      -- Rewrite the recurrence before normalizing the casted index.\n      rw [hstep $4, ih]\n      push_cast\n      ring\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · u, c, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the recurrence and closed form together; variable increments normally require a finite sum."
+      }
+    ],
+    "limitations": [
+      "An inequality recurrence does not justify equality of closed forms.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "inductive-lower-invariant",
+      "induction-exponential-bound",
+      "strong-induction-contract"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "geometric-recurrence",
+    "title": "Derive the closed form of a geometric recurrence",
+    "domain": "Induction",
+    "level": "Workflow",
+    "summary": "Align the multiplicative transition with the successor law of powers. Use the initial value to fix the scale.",
+    "goals": [
+      "derive the closed form of a geometric recurrence"
+    ],
+    "keywords": [
+      "recurrence",
+      "geometric",
+      "powers",
+      "induction"
+    ],
+    "prefixes": [
+      "lean-geometric-recurrence"
+    ],
+    "prerequisites": [
+      "An exact multiplicative recurrence and initial value one."
+    ],
+    "strategy": "Align the multiplicative transition with the successor law of powers. Use the initial value to fix the scale.",
+    "steps": [
+      "Align the multiplicative transition with the successor law of powers.",
+      "Use the initial value to fix the scale."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "rw",
+        "why": "Rewrite by the displayed identity; check that the direction matches the goal."
+      },
+      {
+        "name": "simpa",
+        "why": "Normalize both the available theorem and target before matching them."
+      },
+      {
+        "name": "ring",
+        "why": "Normalize commutative polynomial expressions, not arbitrary functions."
+      },
+      {
+        "name": "induction",
+        "why": "Make the base case and induction hypothesis explicit."
+      }
+    ],
+    "example": "-- Derive the closed form of a geometric recurrence.\n-- Align the multiplicative transition with the successor law of powers.\ntheorem recipe_geometric_recurrence (u : ℕ → ℝ) (r : ℝ) (hzero : u 0 = 1) (hstep : ∀ n, u (n + 1) = r * u n) (n : ℕ) : u n = r ^ n := by\n  induction n with\n  | zero => simpa using hzero\n  | succ n ih =>\n      -- Match the multiplicative recurrence with the power successor identity.\n      rw [hstep n, ih, pow_succ]\n      ring\n",
+    "template": "-- Derive the closed form of a geometric recurrence.\n-- Align the multiplicative transition with the successor law of powers.\ntheorem ${1:recipe_geometric_recurrence} (${2:u} : ℕ → ℝ) (${3:r} : ℝ) (hzero : $2 0 = 1) (hstep : ∀ ${4:n}, $2 ($4 + 1) = $3 * $2 $4) ($4 : ℕ) : $2 $4 = $3 ^ $4 := by\n  induction $4 with\n  | zero => simpa using hzero\n  | succ $4 ih =>\n      -- Match the multiplicative recurrence with the power successor identity.\n      rw [hstep $4, ih, pow_succ]\n      ring\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · u, r, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For initial value u₀, state the scaled form u₀ * r^n and adapt the proof."
+      }
+    ],
+    "limitations": [
+      "No convergence conclusion follows without assumptions on r.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "inductive-lower-invariant",
+      "induction-exponential-bound",
+      "strong-induction-contract"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "monotone-successor",
+    "title": "Turn adjacent-step estimates into monotonicity",
+    "domain": "Induction",
+    "level": "Building block",
+    "summary": "Prove only the adjacent-step estimate for a natural-indexed sequence. Reuse the theorem that extends it to every ordered pair of indices.",
+    "goals": [
+      "turn adjacent-step estimates into monotonicity"
+    ],
+    "keywords": [
+      "sequence",
+      "monotone",
+      "successor",
+      "induction",
+      "induction"
+    ],
+    "prefixes": [
+      "lean-monotone-successor"
+    ],
+    "prerequisites": [
+      "A local nondecreasing transition for every index."
+    ],
+    "strategy": "Prove only the adjacent-step estimate for a natural-indexed sequence. Reuse the theorem that extends it to every ordered pair of indices.",
+    "steps": [
+      "Prove only the adjacent-step estimate for a natural-indexed sequence.",
+      "Reuse the theorem that extends it to every ordered pair of indices."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "induction",
+        "why": "Make the base case and induction hypothesis explicit."
+      }
+    ],
+    "example": "-- Turn adjacent-step estimates into monotonicity.\n-- Prove only the adjacent-step estimate for a natural-indexed sequence.\ntheorem recipe_monotone_successor (u : ℕ → ℝ) (hstep : ∀ n, u n ≤ u (n + 1)) : Monotone u := by\n  -- The library theorem packages induction between any two indices.\n  exact monotone_nat_of_le_succ hstep\n",
+    "template": "-- Turn adjacent-step estimates into monotonicity.\n-- Prove only the adjacent-step estimate for a natural-indexed sequence.\ntheorem ${1:recipe_monotone_successor} (${2:u} : ℕ → ℝ) (hstep : ∀ n, $2 n ≤ $2 (n + 1)) : Monotone $2 := by\n  -- The library theorem packages induction between any two indices.\n  exact monotone_nat_of_le_succ hstep\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · u",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Prove hstep from your recurrence, then apply monotonicity to compare distant indices."
+      }
+    ],
+    "limitations": [
+      "Indices in ℤ or ℝ need a different local-to-global argument.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "inductive-lower-invariant",
+      "induction-exponential-bound",
+      "strong-induction-contract"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "induction-generalize",
+    "title": "Keep an auxiliary variable general during induction",
+    "domain": "Induction",
+    "level": "Building block",
+    "summary": "Generalize auxiliary parameters that may change in a recursive call. Prove the successor equality by transporting the induction hypothesis.",
+    "goals": [
+      "keep an auxiliary variable general during induction"
+    ],
+    "keywords": [
+      "induction",
+      "generalizing",
+      "auxiliary parameter",
+      "induction"
+    ],
+    "prefixes": [
+      "lean-induction-generalize"
+    ],
+    "prerequisites": [
+      "A statement whose recursive use may need a fresh auxiliary parameter."
+    ],
+    "strategy": "Generalize auxiliary parameters that may change in a recursive call. Prove the successor equality by transporting the induction hypothesis.",
+    "steps": [
+      "Generalize auxiliary parameters that may change in a recursive call.",
+      "Prove the successor equality by transporting the induction hypothesis."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "simp",
+        "why": "Normalize using the explicitly named definitions and standard simplification rules."
+      },
+      {
+        "name": "simpa",
+        "why": "Normalize both the available theorem and target before matching them."
+      },
+      {
+        "name": "induction",
+        "why": "Make the base case and induction hypothesis explicit."
+      }
+    ],
+    "example": "-- Keep an auxiliary variable general during induction.\n-- Generalize auxiliary parameters that may change in a recursive call.\ntheorem recipe_induction_generalize (n m : ℕ) : n + m = m + n := by\n  -- Generalizing m keeps the induction hypothesis reusable at any m.\n  induction n generalizing m with\n  | zero => simp\n  | succ n ih =>\n      simpa only [Nat.succ_add, Nat.add_succ] using congrArg Nat.succ (ih m)\n",
+    "template": "-- Keep an auxiliary variable general during induction.\n-- Generalize auxiliary parameters that may change in a recursive call.\ntheorem ${1:recipe_induction_generalize} (${2:n} ${3:m} : ℕ) : $2 + $3 = $3 + $2 := by\n  -- Generalizing $3 keeps the induction hypothesis reusable at any $3.\n  induction $2 generalizing $3 with\n  | zero => simp\n  | succ $2 ih =>\n      simpa only [Nat.succ_add, Nat.add_succ] using congrArg Nat.succ (ih $3)\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · n, m",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For a substantive recurrence, identify which parameters must remain universally quantified in the induction hypothesis."
+      }
+    ],
+    "limitations": [
+      "The arithmetic identity is an illustrative vehicle, not a new commutativity theorem.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "inductive-lower-invariant",
+      "induction-exponential-bound",
+      "strong-induction-contract"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "constant-sum-induction",
+    "title": "Prove a finite constant-sum formula by induction",
+    "domain": "Induction",
+    "level": "Building block",
+    "summary": "Expose the endpoint contribution in a sum over range n. Combine it with the induction hypothesis and the casted successor identity.",
+    "goals": [
+      "prove a finite constant-sum formula by induction"
+    ],
+    "keywords": [
+      "induction",
+      "sum",
+      "range",
+      "induction"
+    ],
+    "prefixes": [
+      "lean-constant-sum-induction"
+    ],
+    "prerequisites": [
+      "A natural finite range and a real constant summand."
+    ],
+    "strategy": "Expose the endpoint contribution in a sum over range n. Combine it with the induction hypothesis and the casted successor identity.",
+    "steps": [
+      "Expose the endpoint contribution in a sum over range n.",
+      "Combine it with the induction hypothesis and the casted successor identity."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "rw",
+        "why": "Rewrite by the displayed identity; check that the direction matches the goal."
+      },
+      {
+        "name": "simp",
+        "why": "Normalize using the explicitly named definitions and standard simplification rules."
+      },
+      {
+        "name": "ring",
+        "why": "Normalize commutative polynomial expressions, not arbitrary functions."
+      },
+      {
+        "name": "induction",
+        "why": "Make the base case and induction hypothesis explicit."
+      }
+    ],
+    "example": "-- Prove a finite constant-sum formula by induction.\n-- Expose the endpoint contribution in a sum over range n.\ntheorem recipe_constant_sum_induction (c : ℝ) (n : ℕ) : (∑ _i ∈ Finset.range n, c) = n * c := by\n  induction n with\n  | zero => simp\n  | succ n ih =>\n      -- Expose the added endpoint before applying the induction hypothesis.\n      rw [Finset.sum_range_succ, ih]\n      push_cast\n      ring\n",
+    "template": "-- Prove a finite constant-sum formula by induction.\n-- Expose the endpoint contribution in a sum over range ${3:n}.\ntheorem ${1:recipe_constant_sum_induction} (${2:c} : ℝ) ($3 : ℕ) : (∑ _i ∈ Finset.range $3, $2) = $3 * $2 := by\n  induction $3 with\n  | zero => simp\n  | succ $3 ih =>\n      -- Expose the added endpoint before applying the induction hypothesis.\n      rw [Finset.sum_range_succ, ih]\n      push_cast\n      ring\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · c, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For a variable summand, replace the closed form and prove the new successor identity."
+      }
+    ],
+    "limitations": [
+      "Do not reuse the constant-summand formula for varying terms.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "inductive-lower-invariant",
+      "induction-exponential-bound",
+      "strong-induction-contract"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "list-nonnegative-induction",
+    "title": "Prove a list aggregate invariant structurally",
+    "domain": "Induction",
+    "level": "Building block",
+    "summary": "Induct on the data structure rather than a numerical index. Separate the head condition and tail invariant in the constructor case.",
+    "goals": [
+      "prove a list aggregate invariant structurally"
+    ],
+    "keywords": [
+      "list",
+      "structural induction",
+      "sum",
+      "nonnegative",
+      "induction"
+    ],
+    "prefixes": [
+      "lean-list-nonnegative-induction"
+    ],
+    "prerequisites": [
+      "A nonnegativity hypothesis for every list member."
+    ],
+    "strategy": "Induct on the data structure rather than a numerical index. Separate the head condition and tail invariant in the constructor case.",
+    "steps": [
+      "Induct on the data structure rather than a numerical index.",
+      "Separate the head condition and tail invariant in the constructor case."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "intro",
+        "why": "Introduce the quantified variables or hypotheses required by the goal."
+      },
+      {
+        "name": "simp",
+        "why": "Normalize using the explicitly named definitions and standard simplification rules."
+      },
+      {
+        "name": "simpa",
+        "why": "Normalize both the available theorem and target before matching them."
+      },
+      {
+        "name": "induction",
+        "why": "Make the base case and induction hypothesis explicit."
+      },
+      {
+        "name": "have",
+        "why": "Name an intermediate fact so the mathematical dependency is visible."
+      }
+    ],
+    "example": "-- Prove a list aggregate invariant structurally.\n-- Induct on the data structure rather than a numerical index.\ntheorem recipe_list_nonnegative_induction (xs : List ℝ) (h : ∀ x ∈ xs, 0 ≤ x) : 0 ≤ xs.sum := by\n  induction xs with\n  | nil => simp\n  | cons a xs ih =>\n      -- Split the head hypothesis from the tail invariant.\n      have ha : 0 ≤ a := h a (by simp)\n      have ht : ∀ x ∈ xs, 0 ≤ x := by\n        intro x hx\n        exact h x (by simp [hx])\n      simpa using add_nonneg ha (ih ht)\n",
+    "template": "-- Prove a list aggregate invariant structurally.\n-- Induct on the data structure rather than a numerical index.\ntheorem ${1:recipe_list_nonnegative_induction} (${2:xs} : List ℝ) (h : ∀ x ∈ $2, 0 ≤ x) : 0 ≤ $2.sum := by\n  induction $2 with\n  | nil => simp\n  | cons a $2 ih =>\n      -- Split the head hypothesis from the tail invariant.\n      have ha : 0 ≤ a := h a (by simp)\n      have ht : ∀ x ∈ $2, 0 ≤ x := by\n        intro x hx\n        exact h x (by simp [hx])\n      simpa using add_nonneg ha (ih ht)\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · xs",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the aggregate and invariant while preserving the head/tail contract."
+      }
+    ],
+    "limitations": [
+      "Lists retain duplicates; a Finset has different membership and counting semantics.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "inductive-lower-invariant",
+      "induction-exponential-bound",
+      "strong-induction-contract"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  }
+]

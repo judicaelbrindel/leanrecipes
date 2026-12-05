@@ -1,0 +1,560 @@
+[
+  {
+    "id": "limit-addition",
+    "title": "Combine two convergent sequences by addition",
+    "domain": "Limits & continuity",
+    "level": "Building block",
+    "summary": "Keep the source filter consistent across the two limits. Apply continuity of addition through the Tendsto API.",
+    "goals": [
+      "combine two convergent sequences by addition"
+    ],
+    "keywords": [
+      "limit",
+      "sequence",
+      "addition",
+      "convergence",
+      "limits & continuity"
+    ],
+    "prefixes": [
+      "lean-limit-addition"
+    ],
+    "prerequisites": [
+      "Two real sequences with established limits."
+    ],
+    "strategy": "Keep the source filter consistent across the two limits. Apply continuity of addition through the Tendsto API.",
+    "steps": [
+      "Keep the source filter consistent across the two limits.",
+      "Apply continuity of addition through the Tendsto API."
+    ],
+    "imports": [
+      "Mathlib.Topology.Instances.Real.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Combine two convergent sequences by addition.\n-- Keep the source filter consistent across the two limits.\ntheorem recipe_limit_addition (u v : ℕ → ℝ) (a b : ℝ) (hu : Filter.Tendsto u Filter.atTop (nhds a)) (hv : Filter.Tendsto v Filter.atTop (nhds b)) : Filter.Tendsto (fun n => u n + v n) Filter.atTop (nhds (a + b)) := by\n  -- Both limits must use the same source filter.\n  exact hu.add hv\n",
+    "template": "-- Combine two convergent sequences by addition.\n-- Keep the source filter consistent across the two limits.\ntheorem ${1:recipe_limit_addition} (${2:u} ${3:v} : ℕ → ℝ) (${4:a} ${5:b} : ℝ) (hu : Filter.Tendsto $2 Filter.atTop (nhds $4)) (hv : Filter.Tendsto $3 Filter.atTop (nhds $5)) : Filter.Tendsto (fun n => $2 n + $3 n) Filter.atTop (nhds ($4 + $5)) := by\n  -- Both limits must use the same source filter.\n  exact hu.add hv\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · u, v, a, b",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the sequences and limits; prove their convergence independently."
+      }
+    ],
+    "limitations": [
+      "A bounded sequence need not be convergent.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "limit-multiplication",
+      "limit-continuous-composition",
+      "limit-uniqueness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Topology.Instances.Real.Lemmas",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Instances/Real/Lemmas.lean"
+      }
+    ]
+  },
+  {
+    "id": "limit-multiplication",
+    "title": "Combine limits of two real sequences by multiplication",
+    "domain": "Limits & continuity",
+    "level": "Building block",
+    "summary": "Provide the two convergence statements as analytic input. Apply the product limit theorem.",
+    "goals": [
+      "combine limits of two real sequences by multiplication"
+    ],
+    "keywords": [
+      "limit",
+      "product",
+      "multiplication",
+      "limits & continuity"
+    ],
+    "prefixes": [
+      "lean-limit-multiplication"
+    ],
+    "prerequisites": [
+      "Finite real limits of both factors."
+    ],
+    "strategy": "Provide the two convergence statements as analytic input. Apply the product limit theorem.",
+    "steps": [
+      "Provide the two convergence statements as analytic input.",
+      "Apply the product limit theorem."
+    ],
+    "imports": [
+      "Mathlib.Topology.Instances.Real.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "linarith",
+        "why": "Derive a linear arithmetic consequence of the available inequalities."
+      }
+    ],
+    "example": "-- Combine limits of two real sequences by multiplication.\n-- Provide the two convergence statements as analytic input.\ntheorem recipe_limit_multiplication (u v : ℕ → ℝ) (a b : ℝ) (hu : Filter.Tendsto u Filter.atTop (nhds a)) (hv : Filter.Tendsto v Filter.atTop (nhds b)) : Filter.Tendsto (fun n => u n * v n) Filter.atTop (nhds (a * b)) := by\n  -- A product limit uses continuity of multiplication, not linarith.\n  exact hu.mul hv\n",
+    "template": "-- Combine limits of two real sequences by multiplication.\n-- Provide the two convergence statements as analytic input.\ntheorem ${1:recipe_limit_multiplication} (${2:u} ${3:v} : ℕ → ℝ) (${4:a} ${5:b} : ℝ) (hu : Filter.Tendsto $2 Filter.atTop (nhds $4)) (hv : Filter.Tendsto $3 Filter.atTop (nhds $5)) : Filter.Tendsto (fun n => $2 n * $3 n) Filter.atTop (nhds ($4 * $5)) := by\n  -- A product limit uses continuity of multiplication, not linarith.\n  exact hu.mul hv\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · u, v, a, b",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Infinite-limit products have different hypotheses and need another theorem."
+      }
+    ],
+    "limitations": [
+      "Expressions such as zero times an unbounded sequence are not covered.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "limit-addition",
+      "limit-continuous-composition",
+      "limit-uniqueness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Topology.Instances.Real.Lemmas",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Instances/Real/Lemmas.lean"
+      }
+    ]
+  },
+  {
+    "id": "limit-continuous-composition",
+    "title": "Pass a sequence limit through a continuous function",
+    "domain": "Limits & continuity",
+    "level": "Building block",
+    "summary": "Prove convergence of the inner sequence. Compose it with continuity of the outer function at the limit.",
+    "goals": [
+      "pass a sequence limit through a continuous function"
+    ],
+    "keywords": [
+      "limit",
+      "compose",
+      "continuous",
+      "limits & continuity"
+    ],
+    "prefixes": [
+      "lean-limit-continuous-composition"
+    ],
+    "prerequisites": [
+      "Continuity at the actual limit point."
+    ],
+    "strategy": "Prove convergence of the inner sequence. Compose it with continuity of the outer function at the limit.",
+    "steps": [
+      "Prove convergence of the inner sequence.",
+      "Compose it with continuity of the outer function at the limit."
+    ],
+    "imports": [
+      "Mathlib.Topology.Instances.Real.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Pass a sequence limit through a continuous function.\n-- Prove convergence of the inner sequence.\ntheorem recipe_limit_continuous_composition (u : ℕ → ℝ) (f : ℝ → ℝ) (a : ℝ) (hu : Filter.Tendsto u Filter.atTop (nhds a)) (hf : ContinuousAt f a) : Filter.Tendsto (fun n => f (u n)) Filter.atTop (nhds (f a)) := by\n  -- Continuity is needed at the limiting value.\n  exact hf.tendsto.comp hu\n",
+    "template": "-- Pass ${4:a} sequence limit through $4 continuous function.\n-- Prove convergence of the inner sequence.\ntheorem ${1:recipe_limit_continuous_composition} (${2:u} : ℕ → ℝ) (${3:f} : ℝ → ℝ) ($4 : ℝ) (hu : Filter.Tendsto $2 Filter.atTop (nhds $4)) (hf : ContinuousAt $3 $4) : Filter.Tendsto (fun n => $3 ($2 n)) Filter.atTop (nhds ($3 $4)) := by\n  -- Continuity is needed at the limiting value.\n  exact hf.tendsto.comp hu\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · u, f, a",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For reciprocal or logarithmic functions, discharge their domain restrictions first."
+      }
+    ],
+    "limitations": [
+      "Continuity away from the limit point is insufficient.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "limit-addition",
+      "limit-multiplication",
+      "limit-uniqueness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Topology.Instances.Real.Lemmas",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Instances/Real/Lemmas.lean"
+      }
+    ]
+  },
+  {
+    "id": "limit-uniqueness",
+    "title": "Identify two claimed limits of one real sequence",
+    "domain": "Limits & continuity",
+    "level": "Building block",
+    "summary": "Establish both convergence statements for the same sequence and filter. Invoke uniqueness in a Hausdorff target.",
+    "goals": [
+      "identify two claimed limits of one real sequence"
+    ],
+    "keywords": [
+      "limit",
+      "unique",
+      "identify",
+      "limits & continuity"
+    ],
+    "prefixes": [
+      "lean-limit-uniqueness"
+    ],
+    "prerequisites": [
+      "A nontrivial source filter, supplied here by natural atTop."
+    ],
+    "strategy": "Establish both convergence statements for the same sequence and filter. Invoke uniqueness in a Hausdorff target.",
+    "steps": [
+      "Establish both convergence statements for the same sequence and filter.",
+      "Invoke uniqueness in a Hausdorff target."
+    ],
+    "imports": [
+      "Mathlib.Topology.Instances.Real.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Identify two claimed limits of one real sequence.\n-- Establish both convergence statements for the same sequence and filter.\ntheorem recipe_limit_uniqueness (u : ℕ → ℝ) (a b : ℝ) (ha : Filter.Tendsto u Filter.atTop (nhds a)) (hb : Filter.Tendsto u Filter.atTop (nhds b)) : a = b := by\n  -- The natural atTop filter is nontrivial, and ℝ is Hausdorff.\n  exact tendsto_nhds_unique ha hb\n",
+    "template": "-- Identify two claimed limits of one real sequence.\n-- Establish both convergence statements for the same sequence and filter.\ntheorem ${1:recipe_limit_uniqueness} (${2:u} : ℕ → ℝ) (${3:a} ${4:b} : ℝ) (ha : Filter.Tendsto $2 Filter.atTop (nhds $3)) (hb : Filter.Tendsto $2 Filter.atTop (nhds $4)) : $3 = $4 := by\n  -- The natural atTop filter is nontrivial, and ℝ is Hausdorff.\n  exact tendsto_nhds_unique ha hb\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · u, a, b",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "When changing the source filter, ensure its NeBot instance exists."
+      }
+    ],
+    "limitations": [
+      "The bottom filter would make a naive uniqueness assertion false.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "limit-addition",
+      "limit-multiplication",
+      "limit-continuous-composition"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Topology.Instances.Real.Lemmas",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Instances/Real/Lemmas.lean"
+      }
+    ]
+  },
+  {
+    "id": "squeeze-sequence-zero",
+    "title": "Squeeze a nonnegative sequence to zero",
+    "domain": "Limits & continuity",
+    "level": "Workflow",
+    "summary": "Find a nonnegative lower bound and a convergent upper envelope. Apply the squeeze theorem to transfer convergence.",
+    "goals": [
+      "squeeze a nonnegative sequence to zero"
+    ],
+    "keywords": [
+      "squeeze",
+      "sandwich",
+      "limit",
+      "zero",
+      "limits & continuity"
+    ],
+    "prefixes": [
+      "lean-squeeze-sequence-zero"
+    ],
+    "prerequisites": [
+      "Pointwise bounds and convergence of the envelope to zero."
+    ],
+    "strategy": "Find a nonnegative lower bound and a convergent upper envelope. Apply the squeeze theorem to transfer convergence.",
+    "steps": [
+      "Find a nonnegative lower bound and a convergent upper envelope.",
+      "Apply the squeeze theorem to transfer convergence."
+    ],
+    "imports": [
+      "Mathlib.Topology.Instances.Real.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Squeeze a nonnegative sequence to zero.\n-- Find a nonnegative lower bound and a convergent upper envelope.\ntheorem recipe_squeeze_sequence_zero (u v : ℕ → ℝ) (hzero : ∀ n, 0 ≤ u n) (hle : ∀ n, u n ≤ v n) (hv : Filter.Tendsto v Filter.atTop (nhds 0)) : Filter.Tendsto u Filter.atTop (nhds 0) := by\n  -- The pointwise bounds connect u to a convergent envelope.\n  exact squeeze_zero hzero hle hv\n",
+    "template": "-- Squeeze a nonnegative sequence to zero.\n-- Find a nonnegative lower bound and a convergent upper envelope.\ntheorem ${1:recipe_squeeze_sequence_zero} (${2:u} ${3:v} : ℕ → ℝ) (hzero : ∀ n, 0 ≤ $2 n) (hle : ∀ n, $2 n ≤ $3 n) (hv : Filter.Tendsto $3 Filter.atTop (nhds 0)) : Filter.Tendsto $2 Filter.atTop (nhds 0) := by\n  -- The pointwise bounds connect $2 to a convergent envelope.\n  exact squeeze_zero hzero hle hv\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · u, v",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For bounds that hold only eventually, use the eventual version of the theorem."
+      }
+    ],
+    "limitations": [
+      "An envelope that is merely bounded does not force convergence to zero.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "limit-addition",
+      "limit-multiplication",
+      "limit-continuous-composition"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Topology.Instances.Real.Lemmas",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Instances/Real/Lemmas.lean"
+      }
+    ]
+  },
+  {
+    "id": "continuous-addition",
+    "title": "Assemble continuity of an additive expression",
+    "domain": "Limits & continuity",
+    "level": "Building block",
+    "summary": "Prove continuity of the component functions. Combine them through the Continuous API.",
+    "goals": [
+      "assemble continuity of an additive expression"
+    ],
+    "keywords": [
+      "continuous",
+      "addition",
+      "limits & continuity"
+    ],
+    "prefixes": [
+      "lean-continuous-addition"
+    ],
+    "prerequisites": [
+      "Global continuity of both functions."
+    ],
+    "strategy": "Prove continuity of the component functions. Combine them through the Continuous API.",
+    "steps": [
+      "Prove continuity of the component functions.",
+      "Combine them through the Continuous API."
+    ],
+    "imports": [
+      "Mathlib.Topology.Instances.Real.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Assemble continuity of an additive expression.\n-- Prove continuity of the component functions.\ntheorem recipe_continuous_addition (f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) : Continuous (fun x => f x + g x) := by\n  -- Global continuity is composed from the two established pieces.\n  exact hf.add hg\n",
+    "template": "-- Assemble continuity of an additive expression.\n-- Prove continuity of the component functions.\ntheorem ${1:recipe_continuous_addition} (${2:f} ${3:g} : ℝ → ℝ) (hf : Continuous $2) (hg : Continuous $3) : Continuous (fun x => $2 x + $3 x) := by\n  -- Global continuity is composed from the two established pieces.\n  exact hf.add hg\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, g",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For pointwise or restricted continuity, use the corresponding API instead."
+      }
+    ],
+    "limitations": [
+      "A function continuous only on a subset does not provide this global hypothesis.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "limit-addition",
+      "limit-multiplication",
+      "limit-continuous-composition"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Topology.Instances.Real.Lemmas",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Instances/Real/Lemmas.lean"
+      }
+    ]
+  },
+  {
+    "id": "continuous-composition",
+    "title": "Compose two continuous real functions",
+    "domain": "Limits & continuity",
+    "level": "Building block",
+    "summary": "Identify the outer and inner functions separately. Compose their global continuity proofs in the correct order.",
+    "goals": [
+      "compose two continuous real functions"
+    ],
+    "keywords": [
+      "continuous",
+      "composition",
+      "domain",
+      "limits & continuity"
+    ],
+    "prefixes": [
+      "lean-continuous-composition"
+    ],
+    "prerequisites": [
+      "Continuity of both component functions."
+    ],
+    "strategy": "Identify the outer and inner functions separately. Compose their global continuity proofs in the correct order.",
+    "steps": [
+      "Identify the outer and inner functions separately.",
+      "Compose their global continuity proofs in the correct order."
+    ],
+    "imports": [
+      "Mathlib.Topology.Instances.Real.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Compose two continuous real functions.\n-- Identify the outer and inner functions separately.\ntheorem recipe_continuous_composition (f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) : Continuous (fun x => f (g x)) := by\n  -- The order is outer function first, then inner function.\n  exact hf.comp hg\n",
+    "template": "-- Compose two continuous real functions.\n-- Identify the outer and inner functions separately.\ntheorem ${1:recipe_continuous_composition} (${2:f} ${3:g} : ℝ → ℝ) (hf : Continuous $2) (hg : Continuous $3) : Continuous (fun x => $2 ($3 x)) := by\n  -- The order is outer function first, then inner function.\n  exact hf.comp hg\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, g",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For restricted domains, verify the inner function maps into the outer function domain."
+      }
+    ],
+    "limitations": [
+      "Domain compatibility becomes essential for ContinuousOn versions.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "limit-addition",
+      "limit-multiplication",
+      "limit-continuous-composition"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Topology.Instances.Real.Lemmas",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Instances/Real/Lemmas.lean"
+      }
+    ]
+  },
+  {
+    "id": "continuous-reciprocal",
+    "title": "Prove continuity of a reciprocal at a nonzero point",
+    "domain": "Limits & continuity",
+    "level": "Building block",
+    "summary": "Isolate continuity of the denominator and its nonzero value. Apply continuity of inversion at that point.",
+    "goals": [
+      "prove continuity of a reciprocal at a nonzero point"
+    ],
+    "keywords": [
+      "continuous",
+      "inverse",
+      "reciprocal",
+      "nonzero",
+      "limits & continuity"
+    ],
+    "prefixes": [
+      "lean-continuous-reciprocal"
+    ],
+    "prerequisites": [
+      "Continuity at x and a proof f x ≠ 0."
+    ],
+    "strategy": "Isolate continuity of the denominator and its nonzero value. Apply continuity of inversion at that point.",
+    "steps": [
+      "Isolate continuity of the denominator and its nonzero value.",
+      "Apply continuity of inversion at that point."
+    ],
+    "imports": [
+      "Mathlib.Topology.Instances.Real.Lemmas",
+      "Mathlib.Topology.MetricSpace.Pseudo.Lemmas",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Prove continuity of a reciprocal at a nonzero point.\n-- Isolate continuity of the denominator and its nonzero value.\ntheorem recipe_continuous_reciprocal (f : ℝ → ℝ) (x : ℝ) (hf : ContinuousAt f x) (hne : f x ≠ 0) : ContinuousAt (fun y => (f y)⁻¹) x := by\n  -- Nonvanishing is required at the point under consideration.\n  exact hf.inv₀ hne\n",
+    "template": "-- Prove continuity of a reciprocal at a nonzero point.\n-- Isolate continuity of the denominator and its nonzero value.\ntheorem ${1:recipe_continuous_reciprocal} (${2:f} : ℝ → ℝ) (${3:x} : ℝ) (hf : ContinuousAt $2 $3) (hne : $2 $3 ≠ 0) : ContinuousAt (fun y => ($2 y)⁻¹) $3 := by\n  -- Nonvanishing is required at the point under consideration.\n  exact hf.inv₀ hne\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, x",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Prove hne from a strict sign or other domain estimate."
+      }
+    ],
+    "limitations": [
+      "No reciprocal continuity claim is made at a zero.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "limit-addition",
+      "limit-multiplication",
+      "limit-continuous-composition"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Topology.Instances.Real.Lemmas",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Topology/Instances/Real/Lemmas.lean"
+      }
+    ]
+  }
+]

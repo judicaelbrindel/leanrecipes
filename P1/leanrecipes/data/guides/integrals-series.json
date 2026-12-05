@@ -1,0 +1,573 @@
+[
+  {
+    "id": "analytic-bound-library-transfer",
+    "title": "Build an exponential bound from a library inequality",
+    "domain": "Integrals & series",
+    "summary": "Combine a global analytic theorem with an application-specific linear hypothesis, rather than asking polynomial automation to reason about exp.",
+    "goals": [
+      "prove an analytic bound using Mathlib",
+      "lower bound an exponential",
+      "combine an analytic theorem with arithmetic"
+    ],
+    "keywords": [
+      "analysis",
+      "analytic",
+      "exponential",
+      "exp",
+      "estimate",
+      "tangent",
+      "bound",
+      "library theorem",
+      "linarith"
+    ],
+    "prefixes": [
+      "lean-exp-bound"
+    ],
+    "prerequisites": [
+      "A real variable and an explicit hypothesis, here 3 ≤ x.",
+      "An applicable analytic theorem, here Real.add_one_le_exp."
+    ],
+    "strategy": "Separate the analytic fact from the arithmetic consequence. Mathlib supplies x + 1 ≤ exp x; linarith combines this inequality with 3 ≤ x to prove 4 ≤ exp x. Polynomial automation does not derive the exponential theorem.",
+    "steps": [
+      "Import the file providing the exponential inequality and the arithmetic tactic.",
+      "Instantiate Real.add_one_le_exp at the actual real argument.",
+      "Pass the resulting inequality and the application hypothesis to linarith.",
+      "For a different special function, locate and verify a matching theorem, including its domain restrictions."
+    ],
+    "imports": [
+      "Mathlib.Analysis.Complex.Exponential",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "tactics": [
+      {
+        "name": "have hanalytic := Real.add_one_le_exp x",
+        "why": "Introduces the proven analytic lower estimate."
+      },
+      {
+        "name": "linarith",
+        "why": "Solves the remaining linear consequence, treating exp x as an expression constrained by hanalytic."
+      }
+    ],
+    "example": "-- Separate the analytic theorem from the application-specific arithmetic.\ntheorem exponential_lower_bound (x : ℝ) (hx : 3 ≤ x) : 4 ≤ Real.exp x := by\n  -- The analytic content comes from Mathlib, not from linarith.\n  have hanalytic : x + 1 ≤ Real.exp x := Real.add_one_le_exp x\n  -- Combine x ≥ 3 with exp x ≥ x + 1.\n  linarith\n",
+    "template": "-- Separate the analytic theorem from the application-specific arithmetic.\ntheorem ${1:exponential_lower_bound} (${2:x} : ℝ) (hx : ${3:3} ≤ $2) : ${4:4} ≤ Real.exp $2 := by\n  -- The analytic content comes from Mathlib, not from linarith.\n  have hanalytic : $2 + 1 ≤ Real.exp $2 := Real.add_one_le_exp $2\n  -- Combine x ≥ 3 with exp x ≥ x + 1.\n  linarith\n",
+    "adaptations": [
+      {
+        "parameter": "1–2 · names",
+        "instruction": "Choose a theorem name and argument name."
+      },
+      {
+        "parameter": "3–4 · thresholds",
+        "instruction": "Set an input lower bound A and a desired output bound B with B ≤ A + 1. Update the explanatory comment. Larger B may be mathematically valid but require a stronger analytic theorem."
+      },
+      {
+        "parameter": "Analytic estimate",
+        "instruction": "For a different function or sharper bound, replace hanalytic by an established theorem with all its side conditions proved."
+      }
+    ],
+    "limitations": [
+      "This is a theorem-composition workflow, not automatic discovery of sharp analytic bounds.",
+      "The template does not supply interval arithmetic or numerical error control for arbitrary transcendental computations."
+    ],
+    "related": [
+      "rational-bound-positive-denominator",
+      "integral-additivity",
+      "integral-constant"
+    ],
+    "references": [
+      {
+        "label": "Mathlib exponential inequalities",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/Complex/Exponential.lean"
+      }
+    ],
+    "level": "Building block"
+  },
+  {
+    "id": "integral-additivity",
+    "title": "Split an interval integral of a sum",
+    "domain": "Integrals & series",
+    "level": "Building block",
+    "summary": "Prove interval integrability of each summand. Apply linearity only after those obligations are available.",
+    "goals": [
+      "split an interval integral of a sum"
+    ],
+    "keywords": [
+      "integral",
+      "additivity",
+      "integrable",
+      "integrals & series"
+    ],
+    "prefixes": [
+      "lean-integral-additivity"
+    ],
+    "prerequisites": [
+      "IntervalIntegrable witnesses for both real functions."
+    ],
+    "strategy": "Prove interval integrability of each summand. Apply linearity only after those obligations are available.",
+    "steps": [
+      "Prove interval integrability of each summand.",
+      "Apply linearity only after those obligations are available."
+    ],
+    "imports": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Split an interval integral of a sum.\n-- Prove interval integrability of each summand.\ntheorem recipe_integral_additivity (f g : ℝ → ℝ) (a b : ℝ) (hf : IntervalIntegrable f MeasureTheory.volume a b) (hg : IntervalIntegrable g MeasureTheory.volume a b) : (∫ x in a..b, (f x + g x)) = (∫ x in a..b, f x) + ∫ x in a..b, g x := by\n  -- Integrability of both terms is required by additivity.\n  exact intervalIntegral.integral_add hf hg\n",
+    "template": "-- Split an interval integral of ${4:a} sum.\n-- Prove interval integrability of each summand.\ntheorem ${1:recipe_integral_additivity} (${2:f} ${3:g} : ℝ → ℝ) ($4 ${5:b} : ℝ) (hf : IntervalIntegrable $2 MeasureTheory.volume $4 $5) (hg : IntervalIntegrable $3 MeasureTheory.volume $4 $5) : (∫ x in $4..$5, ($2 x + $3 x)) = (∫ x in $4..$5, $2 x) + ∫ x in $4..$5, $3 x := by\n  -- Integrability of both terms is required by additivity.\n  exact intervalIntegral.integral_add hf hg\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, g, a, b",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Construct the witnesses from continuity or an appropriate integrability theorem."
+      }
+    ],
+    "limitations": [
+      "The totalized integral notation does not make linearity unconditional.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "analytic-bound-library-transfer",
+      "integral-constant",
+      "integral-nonnegative"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "integral-constant",
+    "title": "Evaluate a constant interval integral",
+    "domain": "Integrals & series",
+    "level": "Building block",
+    "summary": "Use the constant-integral theorem instead of numerical quadrature. Interpret the interval orientation through the signed length b - a.",
+    "goals": [
+      "evaluate a constant interval integral"
+    ],
+    "keywords": [
+      "integral",
+      "constant",
+      "interval",
+      "integrals & series"
+    ],
+    "prefixes": [
+      "lean-integral-constant"
+    ],
+    "prerequisites": [
+      "A constant real integrand."
+    ],
+    "strategy": "Use the constant-integral theorem instead of numerical quadrature. Interpret the interval orientation through the signed length b - a.",
+    "steps": [
+      "Use the constant-integral theorem instead of numerical quadrature.",
+      "Interpret the interval orientation through the signed length b - a."
+    ],
+    "imports": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "simpa",
+        "why": "Normalize both the available theorem and target before matching them."
+      }
+    ],
+    "example": "-- Evaluate a constant interval integral.\n-- Use the constant-integral theorem instead of numerical quadrature.\ntheorem recipe_integral_constant (a b c : ℝ) : (∫ _x in a..b, c) = (b - a) * c := by\n  -- The interval orientation is encoded by b-a.\n  simpa using (intervalIntegral.integral_const c (a := a) (b := b))\n",
+    "template": "-- Evaluate ${2:a} constant interval integral.\n-- Use the constant-integral theorem instead of numerical quadrature.\ntheorem ${1:recipe_integral_constant} ($2 ${3:b} ${4:c} : ℝ) : (∫ _x in $2..$3, $4) = ($3 - $2) * $4 := by\n  -- The interval orientation is encoded by $3-$2.\n  simpa using (intervalIntegral.integral_const $4 ($2 := $2) ($3 := $3))\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · a, b, c",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For a variable integrand, first establish a genuine identity or comparison with a constant."
+      }
+    ],
+    "limitations": [
+      "A reversed interval produces the corresponding sign change.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "analytic-bound-library-transfer",
+      "integral-additivity",
+      "integral-nonnegative"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "integral-nonnegative",
+    "title": "Transfer pointwise nonnegativity to an interval integral",
+    "domain": "Integrals & series",
+    "level": "Building block",
+    "summary": "Fix the interval orientation before applying a sign theorem. Supply pointwise nonnegativity of the integrand.",
+    "goals": [
+      "transfer pointwise nonnegativity to an interval integral"
+    ],
+    "keywords": [
+      "integral",
+      "nonnegative",
+      "sign",
+      "integrals & series"
+    ],
+    "prefixes": [
+      "lean-integral-nonnegative"
+    ],
+    "prerequisites": [
+      "Ordered endpoints and a nonnegative real integrand."
+    ],
+    "strategy": "Fix the interval orientation before applying a sign theorem. Supply pointwise nonnegativity of the integrand.",
+    "steps": [
+      "Fix the interval orientation before applying a sign theorem.",
+      "Supply pointwise nonnegativity of the integrand."
+    ],
+    "imports": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Transfer pointwise nonnegativity to an interval integral.\n-- Fix the interval orientation before applying a sign theorem.\ntheorem recipe_integral_nonnegative (f : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : ∀ x, 0 ≤ f x) : 0 ≤ ∫ x in a..b, f x := by\n  -- The endpoint order controls the orientation of the interval integral.\n  exact intervalIntegral.integral_nonneg_of_forall hab hf\n",
+    "template": "-- Transfer pointwise nonnegativity to an interval integral.\n-- Fix the interval orientation before applying ${3:a} sign theorem.\ntheorem ${1:recipe_integral_nonnegative} (${2:f} : ℝ → ℝ) ($3 ${4:b} : ℝ) (hab : $3 ≤ $4) (hf : ∀ x, 0 ≤ $2 x) : 0 ≤ ∫ x in $3..$4, $2 x := by\n  -- The endpoint order controls the orientation of the interval integral.\n  exact intervalIntegral.integral_nonneg_of_forall hab hf\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, a, b",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "If the sign proof holds only on the interval, use the interval-restricted variant."
+      }
+    ],
+    "limitations": [
+      "For a finite-valued quantitative estimate, also establish the integrability appropriate to your application.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "analytic-bound-library-transfer",
+      "integral-additivity",
+      "integral-constant"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "integral-comparison",
+    "title": "Compare interval integrals of ordered functions",
+    "domain": "Integrals & series",
+    "level": "Workflow",
+    "summary": "Prove both integrability statements and the pointwise comparison. Transfer the comparison through the correctly oriented interval integral.",
+    "goals": [
+      "compare interval integrals of ordered functions"
+    ],
+    "keywords": [
+      "integral",
+      "comparison",
+      "estimate",
+      "integrals & series"
+    ],
+    "prefixes": [
+      "lean-integral-comparison"
+    ],
+    "prerequisites": [
+      "Ordered endpoints, integrable functions and a comparison."
+    ],
+    "strategy": "Prove both integrability statements and the pointwise comparison. Transfer the comparison through the correctly oriented interval integral.",
+    "steps": [
+      "Prove both integrability statements and the pointwise comparison.",
+      "Transfer the comparison through the correctly oriented interval integral."
+    ],
+    "imports": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Compare interval integrals of ordered functions.\n-- Prove both integrability statements and the pointwise comparison.\ntheorem recipe_integral_comparison (f g : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (hf : IntervalIntegrable f MeasureTheory.volume a b) (hg : IntervalIntegrable g MeasureTheory.volume a b) (hle : ∀ x, f x ≤ g x) : (∫ x in a..b, f x) ≤ ∫ x in a..b, g x := by\n  -- Comparison requires both orientation and integrability inputs.\n  exact intervalIntegral.integral_mono hab hf hg hle\n",
+    "template": "-- Compare interval integrals of ordered functions.\n-- Prove both integrability statements and the pointwise comparison.\ntheorem ${1:recipe_integral_comparison} (${2:f} ${3:g} : ℝ → ℝ) (${4:a} ${5:b} : ℝ) (hab : $4 ≤ $5) (hf : IntervalIntegrable $2 MeasureTheory.volume $4 $5) (hg : IntervalIntegrable $3 MeasureTheory.volume $4 $5) (hle : ∀ x, $2 x ≤ $3 x) : (∫ x in $4..$5, $2 x) ≤ ∫ x in $4..$5, $3 x := by\n  -- Comparison requires both orientation and integrability inputs.\n  exact intervalIntegral.integral_mono hab hf hg hle\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, g, a, b",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the upper function with an explicitly integrable envelope."
+      }
+    ],
+    "limitations": [
+      "Without integrability, totalized integrals do not support this naive comparison rule.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "analytic-bound-library-transfer",
+      "integral-additivity",
+      "integral-constant"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "geometric-series-sum",
+    "title": "Evaluate a real geometric series inside its convergence domain",
+    "domain": "Integrals & series",
+    "level": "Building block",
+    "summary": "Establish the convergence-domain inequalities for the ratio. Apply the geometric-series identity with those hypotheses.",
+    "goals": [
+      "evaluate a real geometric series inside its convergence domain"
+    ],
+    "keywords": [
+      "series",
+      "geometric",
+      "tsum",
+      "convergence",
+      "integrals & series"
+    ],
+    "prefixes": [
+      "lean-geometric-series-sum"
+    ],
+    "prerequisites": [
+      "A real ratio in [0,1)."
+    ],
+    "strategy": "Establish the convergence-domain inequalities for the ratio. Apply the geometric-series identity with those hypotheses.",
+    "steps": [
+      "Establish the convergence-domain inequalities for the ratio.",
+      "Apply the geometric-series identity with those hypotheses."
+    ],
+    "imports": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Evaluate a real geometric series inside its convergence domain.\n-- Establish the convergence-domain inequalities for the ratio.\ntheorem recipe_geometric_series_sum (r : ℝ) (hr₀ : 0 ≤ r) (hr₁ : r < 1) : (∑' n : ℕ, r ^ n) = (1 - r)⁻¹ := by\n  -- Convergence is ensured by the explicit ratio constraints.\n  exact tsum_geometric_of_lt_one hr₀ hr₁\n",
+    "template": "-- Evaluate a real geometric series inside its convergence domain.\n-- Establish the convergence-domain inequalities for the ratio.\ntheorem ${1:recipe_geometric_series_sum} (${2:r} : ℝ) (hr₀ : 0 ≤ $2) (hr₁ : $2 < 1) : (∑' n : ℕ, $2 ^ n) = (1 - $2)⁻¹ := by\n  -- Convergence is ensured by the explicit ratio constraints.\n  exact tsum_geometric_of_lt_one hr₀ hr₁\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · r",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For negative ratios, use the absolute-value convergence formulation instead."
+      }
+    ],
+    "limitations": [
+      "The denominator formula cannot be used for a divergent series.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "analytic-bound-library-transfer",
+      "integral-additivity",
+      "integral-constant"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "series-nonnegative",
+    "title": "Prove nonnegativity of a real infinite sum",
+    "domain": "Integrals & series",
+    "level": "Building block",
+    "summary": "Provide nonnegativity of every term. Apply the sign theorem for the real tsum operator.",
+    "goals": [
+      "prove nonnegativity of a real infinite sum"
+    ],
+    "keywords": [
+      "series",
+      "nonnegative",
+      "tsum",
+      "integrals & series"
+    ],
+    "prefixes": [
+      "lean-series-nonnegative"
+    ],
+    "prerequisites": [
+      "A pointwise nonnegative real sequence."
+    ],
+    "strategy": "Provide nonnegativity of every term. Apply the sign theorem for the real tsum operator.",
+    "steps": [
+      "Provide nonnegativity of every term.",
+      "Apply the sign theorem for the real tsum operator."
+    ],
+    "imports": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Prove nonnegativity of a real infinite sum.\n-- Provide nonnegativity of every term.\ntheorem recipe_series_nonnegative (f : ℕ → ℝ) (hf : ∀ n, 0 ≤ f n) : 0 ≤ ∑' n : ℕ, f n := by\n  -- This is a sign theorem for Lean's totalized tsum.\n  exact tsum_nonneg hf\n",
+    "template": "-- Prove nonnegativity of a real infinite sum.\n-- Provide nonnegativity of every term.\ntheorem ${1:recipe_series_nonnegative} (${2:f} : ℕ → ℝ) (hf : ∀ n, 0 ≤ $2 n) : 0 ≤ ∑' n : ℕ, $2 n := by\n  -- This is a sign theorem for Lean's totalized tsum.\n  exact tsum_nonneg hf\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Prove Summable f separately whenever the claim is meant as a convergent-series value."
+      }
+    ],
+    "limitations": [
+      "Lean's tsum is totalized; this sign theorem alone is not a convergence proof.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "analytic-bound-library-transfer",
+      "integral-additivity",
+      "integral-constant"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "series-comparison-summability",
+    "title": "Prove summability by a nonnegative majorant",
+    "domain": "Integrals & series",
+    "level": "Workflow",
+    "summary": "Find a summable upper envelope and prove the termwise sign bounds. Use the comparison test to establish summability of the smaller sequence.",
+    "goals": [
+      "prove summability by a nonnegative majorant"
+    ],
+    "keywords": [
+      "series",
+      "comparison",
+      "summable",
+      "majorant",
+      "integrals & series"
+    ],
+    "prefixes": [
+      "lean-series-comparison-summability"
+    ],
+    "prerequisites": [
+      "Nonnegative target terms and a proved summable majorant."
+    ],
+    "strategy": "Find a summable upper envelope and prove the termwise sign bounds. Use the comparison test to establish summability of the smaller sequence.",
+    "steps": [
+      "Find a summable upper envelope and prove the termwise sign bounds.",
+      "Use the comparison test to establish summability of the smaller sequence."
+    ],
+    "imports": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "have",
+        "why": "Name an intermediate fact so the mathematical dependency is visible."
+      }
+    ],
+    "example": "-- Prove summability by a nonnegative majorant.\n-- Find a summable upper envelope and prove the termwise sign bounds.\ntheorem recipe_series_comparison_summability (f g : ℕ → ℝ) (hf : ∀ n, 0 ≤ f n) (hfg : ∀ n, f n ≤ g n) (hg : Summable g) : Summable f := by\n  -- The majorant must already have a summability proof.\n  exact Summable.of_nonneg_of_le hf hfg hg\n",
+    "template": "-- Prove summability by a nonnegative majorant.\n-- Find a summable upper envelope and prove the termwise sign bounds.\ntheorem ${1:recipe_series_comparison_summability} (${2:f} ${3:g} : ℕ → ℝ) (hf : ∀ n, 0 ≤ $2 n) (hfg : ∀ n, $2 n ≤ $3 n) (hg : Summable $3) : Summable $2 := by\n  -- The majorant must already have a summability proof.\n  exact Summable.of_nonneg_of_le hf hfg hg\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, g",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Choose a geometric or other established majorant and prove the actual inequalities."
+      }
+    ],
+    "limitations": [
+      "A bound by a nonsummable sequence does not establish convergence.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "analytic-bound-library-transfer",
+      "integral-additivity",
+      "integral-constant"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean"
+      }
+    ]
+  }
+]

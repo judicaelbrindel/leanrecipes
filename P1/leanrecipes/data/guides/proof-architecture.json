@@ -1,0 +1,433 @@
+[
+  {
+    "id": "equivalence-two-directions",
+    "title": "Organize a characterization as two implications",
+    "domain": "Proof architecture",
+    "level": "Building block",
+    "summary": "Separate necessity from sufficiency before composing an equivalence. Keep each direction available as its own lemma.",
+    "goals": [
+      "organize a characterization as two implications"
+    ],
+    "keywords": [
+      "iff",
+      "equivalence",
+      "characterization",
+      "proof architecture"
+    ],
+    "prefixes": [
+      "lean-equivalence-two-directions"
+    ],
+    "prerequisites": [
+      "Proofs of both directions."
+    ],
+    "strategy": "Separate necessity from sufficiency before composing an equivalence. Keep each direction available as its own lemma.",
+    "steps": [
+      "Separate necessity from sufficiency before composing an equivalence.",
+      "Keep each direction available as its own lemma."
+    ],
+    "imports": [
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "constructor",
+        "why": "Split a conjunction or equivalence into its component obligations."
+      }
+    ],
+    "example": "-- Organize a characterization as two implications.\n-- Separate necessity from sufficiency before composing an equivalence.\ntheorem recipe_equivalence_two_directions (P Q : Prop) (forward : P → Q) (backward : Q → P) : P ↔ Q := by\n  -- Each implication is a separate mathematical obligation.\n  constructor\n  · exact forward\n  · exact backward\n",
+    "template": "-- Organize a characterization as two implications.\n-- Separate necessity from sufficiency before composing an equivalence.\ntheorem ${1:recipe_equivalence_two_directions} (${2:P} ${3:Q} : Prop) (forward : $2 → $3) (backward : $3 → $2) : $2 ↔ $3 := by\n  -- Each implication is a separate mathematical obligation.\n  constructor\n  · exact forward\n  · exact backward\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · P, Q",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace P and Q with your characterization and supply the two implications."
+      }
+    ],
+    "limitations": [
+      "Proving only the forward implication does not establish equivalence.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "existential-witness-bound",
+      "extract-existential-witness",
+      "contrapositive-structure"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Tactic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic.lean"
+      }
+    ]
+  },
+  {
+    "id": "existential-witness-bound",
+    "title": "Package a constructed witness with its properties",
+    "domain": "Proof architecture",
+    "level": "Building block",
+    "summary": "Choose the candidate witness explicitly. Package its defining property and range estimates into one existence statement.",
+    "goals": [
+      "package a constructed witness with its properties"
+    ],
+    "keywords": [
+      "exists",
+      "witness",
+      "construction",
+      "bound",
+      "proof architecture"
+    ],
+    "prefixes": [
+      "lean-existential-witness-bound"
+    ],
+    "prerequisites": [
+      "A constructed candidate with all required proofs."
+    ],
+    "strategy": "Choose the candidate witness explicitly. Package its defining property and range estimates into one existence statement.",
+    "steps": [
+      "Choose the candidate witness explicitly.",
+      "Package its defining property and range estimates into one existence statement."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Package a constructed witness with its properties.\n-- Choose the candidate witness explicitly.\ntheorem recipe_existential_witness_bound (P : ℝ → Prop) (a b w : ℝ) (hw : P w) (hl : a ≤ w) (hu : w ≤ b) : ∃ x, P x ∧ a ≤ x ∧ x ≤ b := by\n  -- The same witness must satisfy all three obligations.\n  exact ⟨w, hw, hl, hu⟩\n",
+    "template": "-- Package ${3:a} constructed witness with its properties.\n-- Choose the candidate witness explicitly.\ntheorem ${1:recipe_existential_witness_bound} (${2:P} : ℝ → Prop) ($3 ${4:b} ${5:w} : ℝ) (hw : $2 $5) (hl : $3 ≤ $5) (hu : $5 ≤ $4) : ∃ x, $2 x ∧ $3 ≤ x ∧ x ≤ $4 := by\n  -- The same witness must satisfy all three obligations.\n  exact ⟨$5, hw, hl, hu⟩\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · P, a, b, w",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the witness and prove every conjunct for that same object."
+      }
+    ],
+    "limitations": [
+      "Separate existence proofs for different objects cannot be combined into this one witness.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "equivalence-two-directions",
+      "extract-existential-witness",
+      "contrapositive-structure"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "extract-existential-witness",
+    "title": "Use an existence theorem without losing its hypothesis",
+    "domain": "Proof architecture",
+    "level": "Building block",
+    "summary": "Unpack the existential statement into a named object and proof. Transform its property while preserving the witness.",
+    "goals": [
+      "use an existence theorem without losing its hypothesis"
+    ],
+    "keywords": [
+      "exists",
+      "obtain",
+      "rcases",
+      "witness",
+      "proof architecture"
+    ],
+    "prefixes": [
+      "lean-extract-existential-witness"
+    ],
+    "prerequisites": [
+      "An existence theorem and a property-transfer lemma."
+    ],
+    "strategy": "Unpack the existential statement into a named object and proof. Transform its property while preserving the witness.",
+    "steps": [
+      "Unpack the existential statement into a named object and proof.",
+      "Transform its property while preserving the witness."
+    ],
+    "imports": [
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "rcases",
+        "why": "Extract witnesses or split an explicit disjunction."
+      }
+    ],
+    "example": "-- Use an existence theorem without losing its hypothesis.\n-- Unpack the existential statement into a named object and proof.\ntheorem recipe_extract_existential_witness (P Q : ℕ → Prop) (hex : ∃ n, P n) (hstep : ∀ n, P n → Q n) : ∃ n, Q n := by\n  -- Obtain a witness and its attached property together.\n  rcases hex with ⟨n, hn⟩\n  exact ⟨n, hstep n hn⟩\n",
+    "template": "-- Use an existence theorem without losing its hypothesis.\n-- Unpack the existential statement into a named object and proof.\ntheorem ${1:recipe_extract_existential_witness} (${2:P} ${3:Q} : ℕ → Prop) (hex : ∃ n, $2 n) (hstep : ∀ n, $2 n → $3 n) : ∃ n, $3 n := by\n  -- Obtain a witness and its attached property together.\n  rcases hex with ⟨n, hn⟩\n  exact ⟨n, hstep n hn⟩\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · P, Q",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Keep the extracted hypothesis in scope when calling the transfer lemma."
+      }
+    ],
+    "limitations": [
+      "The witness is not an arbitrary variable; it comes with a specific proof.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "equivalence-two-directions",
+      "existential-witness-bound",
+      "contrapositive-structure"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Tactic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic.lean"
+      }
+    ]
+  },
+  {
+    "id": "contrapositive-structure",
+    "title": "Transport a proof by contraposition",
+    "domain": "Proof architecture",
+    "level": "Building block",
+    "summary": "Assume the source proposition and the negation of the desired conclusion. Use the contrapositive hypothesis to contradict the source.",
+    "goals": [
+      "transport a proof by contraposition"
+    ],
+    "keywords": [
+      "contrapositive",
+      "contradiction",
+      "classical",
+      "proof architecture"
+    ],
+    "prefixes": [
+      "lean-contrapositive-structure"
+    ],
+    "prerequisites": [
+      "A proof of not Q implies not P."
+    ],
+    "strategy": "Assume the source proposition and the negation of the desired conclusion. Use the contrapositive hypothesis to contradict the source.",
+    "steps": [
+      "Assume the source proposition and the negation of the desired conclusion.",
+      "Use the contrapositive hypothesis to contradict the source."
+    ],
+    "imports": [
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "intro",
+        "why": "Introduce the quantified variables or hypotheses required by the goal."
+      },
+      {
+        "name": "by_contra",
+        "why": "Assume the negation of the goal and derive False."
+      }
+    ],
+    "example": "-- Transport a proof by contraposition.\n-- Assume the source proposition and the negation of the desired conclusion.\ntheorem recipe_contrapositive_structure (P Q : Prop) (h : ¬ Q → ¬ P) : P → Q := by\n  intro hp\n  -- Classical contradiction is explicit at the point where it is used.\n  by_contra hnq\n  exact h hnq hp\n",
+    "template": "-- Transport a proof by contraposition.\n-- Assume the source proposition and the negation of the desired conclusion.\ntheorem ${1:recipe_contrapositive_structure} (${2:P} ${3:Q} : Prop) (h : ¬ $3 → ¬ $2) : $2 → $3 := by\n  intro hp\n  -- Classical contradiction is explicit at the point where it is used.\n  by_contra hnq\n  exact h hnq hp\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · P, Q",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Supply the actual obstruction argument as h; the tactic does not discover it."
+      }
+    ],
+    "limitations": [
+      "This classical formulation may use classical logic rather than a constructive implication.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "equivalence-two-directions",
+      "existential-witness-bound",
+      "extract-existential-witness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Tactic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic.lean"
+      }
+    ]
+  },
+  {
+    "id": "case-split-interface",
+    "title": "Prove a result by an exhaustive proposition split",
+    "domain": "Proof architecture",
+    "level": "Building block",
+    "summary": "Choose a proposition that divides the argument into exhaustive cases. Prove the same target under each branch assumption.",
+    "goals": [
+      "prove a result by an exhaustive proposition split"
+    ],
+    "keywords": [
+      "cases",
+      "by_cases",
+      "exhaustive",
+      "proof architecture"
+    ],
+    "prefixes": [
+      "lean-case-split-interface"
+    ],
+    "prerequisites": [
+      "Proofs covering both the proposition and its negation."
+    ],
+    "strategy": "Choose a proposition that divides the argument into exhaustive cases. Prove the same target under each branch assumption.",
+    "steps": [
+      "Choose a proposition that divides the argument into exhaustive cases.",
+      "Prove the same target under each branch assumption."
+    ],
+    "imports": [
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "by_cases",
+        "why": "Split on a proposition and retain the corresponding hypothesis in each branch."
+      }
+    ],
+    "example": "-- Prove a result by an exhaustive proposition split.\n-- Choose a proposition that divides the argument into exhaustive cases.\ntheorem recipe_case_split_interface (P Q : Prop) (hyes : P → Q) (hno : ¬ P → Q) : Q := by\n  -- Both branches must prove the same final proposition.\n  by_cases hp : P\n  · exact hyes hp\n  · exact hno hp\n",
+    "template": "-- Prove a result by an exhaustive proposition split.\n-- Choose a proposition that divides the argument into exhaustive cases.\ntheorem ${1:recipe_case_split_interface} (${2:P} ${3:Q} : Prop) (hyes : $2 → $3) (hno : ¬ $2 → $3) : $3 := by\n  -- Both branches must prove the same final proposition.\n  by_cases hp : $2\n  · exact hyes hp\n  · exact hno hp\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · P, Q",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Choose a split that gives useful mathematical information; add further local cases only where needed."
+      }
+    ],
+    "limitations": [
+      "A case split alone provides no mathematical solution in either branch.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "equivalence-two-directions",
+      "existential-witness-bound",
+      "extract-existential-witness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Tactic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic.lean"
+      }
+    ]
+  },
+  {
+    "id": "function-extensionality",
+    "title": "Prove equality of functions pointwise",
+    "domain": "Proof architecture",
+    "level": "Building block",
+    "summary": "Replace function equality by equality at each input. Apply the supplied pointwise identity.",
+    "goals": [
+      "prove equality of functions pointwise"
+    ],
+    "keywords": [
+      "function",
+      "equality",
+      "extensionality",
+      "funext",
+      "proof architecture"
+    ],
+    "prefixes": [
+      "lean-function-extensionality"
+    ],
+    "prerequisites": [
+      "A proof of equality for every input in the domain."
+    ],
+    "strategy": "Replace function equality by equality at each input. Apply the supplied pointwise identity.",
+    "steps": [
+      "Replace function equality by equality at each input.",
+      "Apply the supplied pointwise identity."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "funext",
+        "why": "Reduce function equality to equality at each argument."
+      }
+    ],
+    "example": "-- Prove equality of functions pointwise.\n-- Replace function equality by equality at each input.\ntheorem recipe_function_extensionality (f g : ℝ → ℝ) (h : ∀ x, f x = g x) : f = g := by\n  -- Reduce an object-level equality to its value at an arbitrary argument.\n  funext x\n  exact h x\n",
+    "template": "-- Prove equality of functions pointwise.\n-- Replace function equality by equality at each input.\ntheorem ${1:recipe_function_extensionality} (${2:f} ${3:g} : ℝ → ℝ) (h : ∀ x, $2 x = $3 x) : $2 = $3 := by\n  -- Reduce an object-level equality to its value at an arbitrary argument.\n  funext x\n  exact h x\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, g",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For functions on a subtype, retain the domain proof carried by the input."
+      }
+    ],
+    "limitations": [
+      "Equality on a finite sample is not equality of arbitrary functions.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "equivalence-two-directions",
+      "existential-witness-bound",
+      "extract-existential-witness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  }
+]

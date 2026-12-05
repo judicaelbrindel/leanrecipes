@@ -1,0 +1,555 @@
+[
+  {
+    "id": "nat-int-order",
+    "title": "Transfer a natural inequality to integers",
+    "domain": "Numeric types",
+    "level": "Building block",
+    "summary": "State the destination type explicitly. Transfer the compatible inequality with exact_mod_cast.",
+    "goals": [
+      "transfer a natural inequality to integers"
+    ],
+    "keywords": [
+      "cast",
+      "natural",
+      "integer",
+      "coercion",
+      "numeric types"
+    ],
+    "prefixes": [
+      "lean-nat-int-order"
+    ],
+    "prerequisites": [
+      "A natural inequality with no incompatible division/subtraction."
+    ],
+    "strategy": "State the destination type explicitly. Transfer the compatible inequality with exact_mod_cast.",
+    "steps": [
+      "State the destination type explicitly.",
+      "Transfer the compatible inequality with exact_mod_cast."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact_mod_cast",
+        "why": "Transfer a supported statement across compatible numerical casts."
+      }
+    ],
+    "example": "-- Transfer a natural inequality to integers.\n-- State the destination type explicitly.\ntheorem recipe_nat_int_order (m n : ℕ) (h : m ≤ n) : (m : ℤ) ≤ (n : ℤ) := by\n  -- The natural-to-integer map preserves and reflects this order.\n  exact_mod_cast h\n",
+    "template": "-- Transfer a natural inequality to integers.\n-- State the destination type explicitly.\ntheorem ${1:recipe_nat_int_order} (${2:m} ${3:n} : ℕ) (h : $2 ≤ $3) : ($2 : ℤ) ≤ ($3 : ℤ) := by\n  -- The natural-to-integer map preserves and reflects this order.\n  exact_mod_cast h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · m, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Choose the destination type and establish the source proposition first."
+      }
+    ],
+    "limitations": [
+      "Casting a truncated subtraction requires its own side conditions.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "nat-real-add",
+      "int-real-order",
+      "cast-natural-subtraction"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "nat-real-add",
+    "title": "Normalize a natural sum cast into the reals",
+    "domain": "Numeric types",
+    "level": "Building block",
+    "summary": "Separate the natural expression from its real interpretation. Normalize the cast of addition.",
+    "goals": [
+      "normalize a natural sum cast into the reals"
+    ],
+    "keywords": [
+      "cast",
+      "real",
+      "natural",
+      "addition",
+      "numeric types"
+    ],
+    "prefixes": [
+      "lean-nat-real-add"
+    ],
+    "prerequisites": [
+      "An expression built from cast-compatible operations."
+    ],
+    "strategy": "Separate the natural expression from its real interpretation. Normalize the cast of addition.",
+    "steps": [
+      "Separate the natural expression from its real interpretation.",
+      "Normalize the cast of addition."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "norm_cast",
+        "why": "Normalize compatible cast expressions; subtraction/division require care."
+      }
+    ],
+    "example": "-- Normalize a natural sum cast into the reals.\n-- Separate the natural expression from its real interpretation.\ntheorem recipe_nat_real_add (m n : ℕ) : ((m + n : ℕ) : ℝ) = (m : ℝ) + (n : ℝ) := by\n  -- Ring-homomorphic operations commute with this cast.\n  norm_cast\n",
+    "template": "-- Normalize a natural sum cast into the reals.\n-- Separate the natural expression from its real interpretation.\ntheorem ${1:recipe_nat_real_add} (${2:m} ${3:n} : ℕ) : (($2 + $3 : ℕ) : ℝ) = ($2 : ℝ) + ($3 : ℝ) := by\n  -- Ring-homomorphic operations commute with this cast.\n  norm_cast\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · m, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Apply the same pattern to additions inside larger real formulas."
+      }
+    ],
+    "limitations": [
+      "Natural division is not preserved by the cast.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "nat-int-order",
+      "int-real-order",
+      "cast-natural-subtraction"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "int-real-order",
+    "title": "Transfer a signed integer bound to the reals",
+    "domain": "Numeric types",
+    "level": "Building block",
+    "summary": "Prove the discrete signed estimate before moving to real arithmetic. Transfer the order statement through the integer cast.",
+    "goals": [
+      "transfer a signed integer bound to the reals"
+    ],
+    "keywords": [
+      "integer",
+      "real",
+      "signed",
+      "cast",
+      "numeric types"
+    ],
+    "prefixes": [
+      "lean-int-real-order"
+    ],
+    "prerequisites": [
+      "A proved integer inequality."
+    ],
+    "strategy": "Prove the discrete signed estimate before moving to real arithmetic. Transfer the order statement through the integer cast.",
+    "steps": [
+      "Prove the discrete signed estimate before moving to real arithmetic.",
+      "Transfer the order statement through the integer cast."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact_mod_cast",
+        "why": "Transfer a supported statement across compatible numerical casts."
+      }
+    ],
+    "example": "-- Transfer a signed integer bound to the reals.\n-- Prove the discrete signed estimate before moving to real arithmetic.\ntheorem recipe_int_real_order (z : ℤ) (h : -3 ≤ z) : (-3 : ℝ) ≤ (z : ℝ) := by\n  -- Keep the negative constant and source variable in explicit types.\n  exact_mod_cast h\n",
+    "template": "-- Transfer a signed integer bound to the reals.\n-- Prove the discrete signed estimate before moving to real arithmetic.\ntheorem ${1:recipe_int_real_order} (${2:z} : ℤ) (h : -3 ≤ $2) : (-3 : ℝ) ≤ ($2 : ℝ) := by\n  -- Keep the negative constant and source variable in explicit types.\n  exact_mod_cast h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · z",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the integer threshold and target ordered field as supported."
+      }
+    ],
+    "limitations": [
+      "Rounding a real estimate back to an integer needs a separate argument.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "nat-int-order",
+      "nat-real-add",
+      "cast-natural-subtraction"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "cast-natural-subtraction",
+    "title": "Cast natural subtraction only after proving its range",
+    "domain": "Numeric types",
+    "level": "Building block",
+    "summary": "Prove that the subtrahend is no larger than the minuend. Use Nat.cast_sub with that hypothesis.",
+    "goals": [
+      "cast natural subtraction only after proving its range"
+    ],
+    "keywords": [
+      "cast",
+      "subtraction",
+      "truncated",
+      "natural",
+      "numeric types"
+    ],
+    "prefixes": [
+      "lean-cast-natural-subtraction"
+    ],
+    "prerequisites": [
+      "A proof n ≤ m."
+    ],
+    "strategy": "Prove that the subtrahend is no larger than the minuend. Use Nat.cast_sub with that hypothesis.",
+    "steps": [
+      "Prove that the subtrahend is no larger than the minuend.",
+      "Use Nat.cast_sub with that hypothesis."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Cast natural subtraction only after proving its range.\n-- Prove that the subtrahend is no larger than the minuend.\ntheorem recipe_cast_natural_subtraction (m n : ℕ) (h : n ≤ m) : ((m - n : ℕ) : ℝ) = (m : ℝ) - (n : ℝ) := by\n  -- The range condition is essential because subtraction in ℕ truncates.\n  exact Nat.cast_sub h\n",
+    "template": "-- Cast natural subtraction only after proving its range.\n-- Prove that the subtrahend is no larger than the minuend.\ntheorem ${1:recipe_cast_natural_subtraction} (${2:m} ${3:n} : ℕ) (h : $3 ≤ $2) : (($2 - $3 : ℕ) : ℝ) = ($2 : ℝ) - ($3 : ℝ) := by\n  -- The range condition is essential because subtraction in ℕ truncates.\n  exact Nat.cast_sub h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · m, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Carry the range hypothesis from your application instead of assuming all subtraction casts commute."
+      }
+    ],
+    "limitations": [
+      "Without n ≤ m this identity can fail.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "nat-int-order",
+      "nat-real-add",
+      "int-real-order"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "natural-division-semantics",
+    "title": "Distinguish natural division from real division",
+    "domain": "Numeric types",
+    "level": "Building block",
+    "summary": "Use an explicit counterexample to expose the two meanings of division. Choose the intended domain before formalizing a quotient.",
+    "goals": [
+      "distinguish natural division from real division"
+    ],
+    "keywords": [
+      "division",
+      "natural",
+      "real",
+      "type mismatch",
+      "numeric types"
+    ],
+    "prefixes": [
+      "lean-natural-division-semantics"
+    ],
+    "prerequisites": [
+      "Concrete arithmetic used as a diagnostic example."
+    ],
+    "strategy": "Use an explicit counterexample to expose the two meanings of division. Choose the intended domain before formalizing a quotient.",
+    "steps": [
+      "Use an explicit counterexample to expose the two meanings of division.",
+      "Choose the intended domain before formalizing a quotient."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "norm_num",
+        "why": "Certify closed numerical arithmetic; it does not prove a symbolic generalization."
+      }
+    ],
+    "example": "-- Distinguish natural division from real division.\n-- Use an explicit counterexample to expose the two meanings of division.\ntheorem recipe_natural_division_semantics : ((5 / 2 : ℕ) : ℝ) ≠ (5 : ℝ) / 2 := by\n  -- The left side is floor division before casting; the right is field division.\n  norm_num\n",
+    "template": "-- Distinguish natural division from real division.\n-- Use an explicit counterexample to expose the two meanings of division.\ntheorem ${1:recipe_natural_division_semantics} : ((5 / 2 : ℕ) : ℝ) ≠ (5 : ℝ) / 2 := by\n  -- The left side is floor division before casting; the right is field division.\n  norm_num\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For exact division transfer, add and use an appropriate divisibility hypothesis; do not copy this inequality as a general theorem."
+      }
+    ],
+    "limitations": [
+      "This is a semantics diagnostic, not an automatic conversion recipe.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "nat-int-order",
+      "nat-real-add",
+      "int-real-order"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "cast-finite-sum",
+    "title": "Move a natural finite sum into real arithmetic",
+    "domain": "Numeric types",
+    "level": "Building block",
+    "summary": "View a finite sum cast as repeated preservation of addition. Let simp apply the cast lemmas over the finite index set.",
+    "goals": [
+      "move a natural finite sum into real arithmetic"
+    ],
+    "keywords": [
+      "cast",
+      "sum",
+      "finite",
+      "real",
+      "numeric types"
+    ],
+    "prefixes": [
+      "lean-cast-finite-sum"
+    ],
+    "prerequisites": [
+      "A finite sum of natural terms."
+    ],
+    "strategy": "View a finite sum cast as repeated preservation of addition. Let simp apply the cast lemmas over the finite index set.",
+    "steps": [
+      "View a finite sum cast as repeated preservation of addition.",
+      "Let simp apply the cast lemmas over the finite index set."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "simp",
+        "why": "Normalize using the explicitly named definitions and standard simplification rules."
+      }
+    ],
+    "example": "-- Move a natural finite sum into real arithmetic.\n-- View a finite sum cast as repeated preservation of addition.\ntheorem recipe_cast_finite_sum (s : Finset ℕ) (f : ℕ → ℕ) : ((∑ i ∈ s, f i : ℕ) : ℝ) = ∑ i ∈ s, (f i : ℝ) := by\n  -- Normalize the cast across each finite addition.\n  simp\n",
+    "template": "-- Move a natural finite sum into real arithmetic.\n-- View a finite sum cast as repeated preservation of addition.\ntheorem ${1:recipe_cast_finite_sum} (${2:s} : Finset ℕ) (${3:f} : ℕ → ℕ) : ((∑ i ∈ $2, $3 i : ℕ) : ℝ) = ∑ i ∈ $2, ($3 i : ℝ) := by\n  -- Normalize the cast across each finite addition.\n  simp\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, f",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Keep the finite index domain fixed and change the summand with its explicit destination cast."
+      }
+    ],
+    "limitations": [
+      "This does not justify exchanging an infinite sum with an arbitrary map.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "nat-int-order",
+      "nat-real-add",
+      "int-real-order"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "cast-powers",
+    "title": "Normalize a cast through natural powers",
+    "domain": "Numeric types",
+    "level": "Building block",
+    "summary": "Distinguish casting the base from changing the exponent type. Apply preservation of natural powers.",
+    "goals": [
+      "normalize a cast through natural powers"
+    ],
+    "keywords": [
+      "cast",
+      "power",
+      "exponent",
+      "numeric types"
+    ],
+    "prefixes": [
+      "lean-cast-powers"
+    ],
+    "prerequisites": [
+      "A natural exponent and a compatible numerical cast."
+    ],
+    "strategy": "Distinguish casting the base from changing the exponent type. Apply preservation of natural powers.",
+    "steps": [
+      "Distinguish casting the base from changing the exponent type.",
+      "Apply preservation of natural powers."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "norm_cast",
+        "why": "Normalize compatible cast expressions; subtraction/division require care."
+      }
+    ],
+    "example": "-- Normalize a cast through natural powers.\n-- Distinguish casting the base from changing the exponent type.\ntheorem recipe_cast_powers (n k : ℕ) : ((n ^ k : ℕ) : ℝ) = (n : ℝ) ^ k := by\n  -- Natural powers use multiplication, which the cast preserves.\n  norm_cast\n",
+    "template": "-- Normalize a cast through natural powers.\n-- Distinguish casting the base from changing the exponent type.\ntheorem ${1:recipe_cast_powers} (${2:n} ${3:k} : ℕ) : (($2 ^ $3 : ℕ) : ℝ) = ($2 : ℝ) ^ $3 := by\n  -- Natural powers use multiplication, which the cast preserves.\n  norm_cast\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · n, k",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Keep k natural even when the base is real; real exponentiation is a different operation."
+      }
+    ],
+    "limitations": [
+      "This recipe does not concern real powers with real exponents.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "nat-int-order",
+      "nat-real-add",
+      "int-real-order"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "cast-positive-natural",
+    "title": "Use positivity of a natural parameter in real arithmetic",
+    "domain": "Numeric types",
+    "level": "Building block",
+    "summary": "Establish positivity in the original discrete domain. Transfer it before using real division or logarithmic side conditions.",
+    "goals": [
+      "use positivity of a natural parameter in real arithmetic"
+    ],
+    "keywords": [
+      "cast",
+      "positive",
+      "natural",
+      "real",
+      "numeric types"
+    ],
+    "prefixes": [
+      "lean-cast-positive-natural"
+    ],
+    "prerequisites": [
+      "A positive natural parameter."
+    ],
+    "strategy": "Establish positivity in the original discrete domain. Transfer it before using real division or logarithmic side conditions.",
+    "steps": [
+      "Establish positivity in the original discrete domain.",
+      "Transfer it before using real division or logarithmic side conditions."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact_mod_cast",
+        "why": "Transfer a supported statement across compatible numerical casts."
+      }
+    ],
+    "example": "-- Use positivity of a natural parameter in real arithmetic.\n-- Establish positivity in the original discrete domain.\ntheorem recipe_cast_positive_natural (n : ℕ) (hn : 0 < n) : (0 : ℝ) < (n : ℝ) := by\n  -- A nonzero natural parameter becomes a strictly positive real.\n  exact_mod_cast hn\n",
+    "template": "-- Use positivity of a natural parameter in real arithmetic.\n-- Establish positivity in the original discrete domain.\ntheorem ${1:recipe_cast_positive_natural} (${2:n} : ℕ) (hn : 0 < $2) : (0 : ℝ) < ($2 : ℝ) := by\n  -- A nonzero natural parameter becomes a strictly positive real.\n  exact_mod_cast hn\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Prove hn from your range assumptions, then reuse the resulting real sign fact."
+      }
+    ],
+    "limitations": [
+      "A natural variable without hn may be zero.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "nat-int-order",
+      "nat-real-add",
+      "int-real-order"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  }
+]

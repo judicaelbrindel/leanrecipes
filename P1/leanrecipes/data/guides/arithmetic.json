@@ -1,0 +1,847 @@
+[
+  {
+    "id": "lucas-primality-certificate",
+    "title": "Verify a Lucas primality certificate",
+    "domain": "Arithmetic",
+    "summary": "Certify 65537 using an explicit primitive-root witness and the prime factors of n − 1, rather than trusting an external primality verdict.",
+    "goals": [
+      "verify a primality certificate",
+      "certify a large prime",
+      "check a Pratt-style Lucas certificate"
+    ],
+    "keywords": [
+      "prime",
+      "primality",
+      "certificate",
+      "Lucas",
+      "Pratt",
+      "factorization",
+      "primitive root",
+      "number theory",
+      "nombre premier",
+      "primalité"
+    ],
+    "prefixes": [
+      "lean-lucas-certificate"
+    ],
+    "prerequisites": [
+      "A concrete natural number n; this recipe uses the Lucas n − 1 criterion, not every certificate format.",
+      "The complete distinct prime-factor list of n − 1 and a suitable root, with recursive witnesses when required.",
+      "Mathlib at the pinned revision; the primality tactic may be absent in older projects."
+    ],
+    "strategy": "Separate witness discovery from formal verification. Supply a Lucas witness; Mathlib reconstructs the factorization of n − 1, checks modular-power conditions and builds a proof of Nat.Prime n. The extension itself neither factors n − 1 nor discovers primitive roots.",
+    "steps": [
+      "Obtain the factorization n − 1 and candidate root outside this template. The example has 65536 = 2^16 and root 3.",
+      "State Nat.Prime n and pass a .lucas witness to primality. primeFactors lists distinct primes, not pairs (prime, exponent).",
+      "Provide additional .lucas witnesses for large factors that cannot be discharged by the tactic’s small-prime base case.",
+      "Let Lean check the resulting proof. A probable-prime result or a Fermat congruence alone is not this certificate."
+    ],
+    "imports": [
+      "Mathlib.Tactic.Primality"
+    ],
+    "tactics": [
+      {
+        "name": "primality",
+        "why": "Builds a proof from supplied Lucas witnesses, including factor coverage and modular checks; it is not a general witness-search command."
+      }
+    ],
+    "example": "-- Insert the required import at the top of your file.\n-- Here 65537 - 1 = 2^16, so the distinct prime-factor list is [2].\ntheorem certified_prime : Nat.Prime 65537 := by\n  -- The witness 3 must satisfy the Lucas modular-order checks.\n  primality (cert := .witnesses [\n    .lucas { root := 3, primeFactors := [2] }])\n",
+    "template": "-- Insert the required import at the top of your file.\n-- Here 65537 - 1 = 2^16, so the distinct prime-factor list is [2].\ntheorem ${1:certified_prime} : Nat.Prime ${2:65537} := by\n  -- The witness 3 must satisfy the Lucas modular-order checks.\n  primality (cert := .witnesses [\n    .lucas { root := ${3:3}, primeFactors := [${4:2}] }])\n",
+    "adaptations": [
+      {
+        "parameter": "1 · theorem name",
+        "instruction": "Choose a fresh declaration name or place the template inside a namespace."
+      },
+      {
+        "parameter": "2 · candidate number",
+        "instruction": "Replace 65537 by the concrete candidate; update the numerical explanatory comment too."
+      },
+      {
+        "parameter": "3 · root",
+        "instruction": "Supply a root for the new candidate. Changing only the candidate is not enough."
+      },
+      {
+        "parameter": "4 · distinct prime factors",
+        "instruction": "Replace 2 by a comma-separated list covering n − 1. Add recursive .lucas witness records to the list if required; update the factorization comment."
+      }
+    ],
+    "limitations": [
+      "This recipe is specifically for Lucas witnesses. ECPP, arbitrary Pocklington files and external certificate parsing are not implemented.",
+      "Large examples can require significant elaboration time and memory. No scalability bound is claimed.",
+      "Editing the candidate, root or factors can invalidate the certificate; failure is expected for an incorrect witness."
+    ],
+    "related": [
+      "finite-computation-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Mathlib primality frontend and syntax",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Tactic/Primality.lean"
+      },
+      {
+        "label": "Mathlib Lucas criterion",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/LucasPrimality.lean"
+      }
+    ],
+    "level": "Workflow"
+  },
+  {
+    "id": "concrete-primality",
+    "title": "Prove primality of a concrete small integer",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Use numerical certification for a small closed primality goal. Keep witness-based certification for larger structured certificates.",
+    "goals": [
+      "prove primality of a concrete small integer"
+    ],
+    "keywords": [
+      "prime",
+      "primality",
+      "number premier",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-concrete-primality"
+    ],
+    "prerequisites": [
+      "A concrete natural numeral supported within practical tactic limits."
+    ],
+    "strategy": "Use numerical certification for a small closed primality goal. Keep witness-based certification for larger structured certificates.",
+    "steps": [
+      "Use numerical certification for a small closed primality goal.",
+      "Keep witness-based certification for larger structured certificates."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "norm_num",
+        "why": "Certify closed numerical arithmetic; it does not prove a symbolic generalization."
+      }
+    ],
+    "example": "-- Prove primality of a concrete small integer.\n-- Use numerical certification for a small closed primality goal.\ntheorem recipe_concrete_primality : Nat.Prime 101 := by\n  -- Closed numerical primality, not an arbitrary prime search.\n  norm_num\n",
+    "template": "-- Prove primality of a concrete small integer.\n-- Use numerical certification for a small closed primality goal.\ntheorem ${1:recipe_concrete_primality} : Nat.Prime 101 := by\n  -- Closed numerical primality, not an arbitrary prime search.\n  norm_num\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace 101 by a candidate; expect failure for composites. Use the Lucas guide when an explicit witness is available."
+      }
+    ],
+    "limitations": [
+      "This does not discover a general family of primes.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "composite-factor",
+      "divisibility-witness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "composite-factor",
+    "title": "Disprove primality using a proper factor",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Give an explicit proper divisor instead of testing every possible divisor. Apply the divisor characterization of a prime to force a contradiction.",
+    "goals": [
+      "disprove primality using a proper factor"
+    ],
+    "keywords": [
+      "composite",
+      "factor",
+      "not prime",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-composite-factor"
+    ],
+    "prerequisites": [
+      "A proved divisor d with 1 < d < n."
+    ],
+    "strategy": "Give an explicit proper divisor instead of testing every possible divisor. Apply the divisor characterization of a prime to force a contradiction.",
+    "steps": [
+      "Give an explicit proper divisor instead of testing every possible divisor.",
+      "Apply the divisor characterization of a prime to force a contradiction."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "intro",
+        "why": "Introduce the quantified variables or hypotheses required by the goal."
+      },
+      {
+        "name": "rcases",
+        "why": "Extract witnesses or split an explicit disjunction."
+      },
+      {
+        "name": "omega",
+        "why": "Solve Presburger arithmetic over naturals/integers, including supported subtraction and remainder constraints."
+      }
+    ],
+    "example": "-- Disprove primality using a proper factor.\n-- Give an explicit proper divisor instead of testing every possible divisor.\ntheorem recipe_composite_factor (n d : ℕ) (hd : d ∣ n) (hsmall : 1 < d) (hproper : d < n) : ¬ Nat.Prime n := by\n  intro hp\n  -- A prime has no divisor strictly between one and itself.\n  rcases (Nat.dvd_prime hp).mp hd with h | h\n  · omega\n  · omega\n",
+    "template": "-- Disprove primality using a proper factor.\n-- Give an explicit proper divisor instead of testing every possible divisor.\ntheorem ${1:recipe_composite_factor} (${2:n} ${3:d} : ℕ) (hd : $3 ∣ $2) (hsmall : 1 < $3) (hproper : $3 < $2) : ¬ Nat.Prime $2 := by\n  intro hp\n  -- A prime has no divisor strictly between one and itself.\n  rcases (Nat.dvd_prime hp).mp hd with h | h\n  · omega\n  · omega\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · n, d",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Produce d and hd for your integer; n and d remain symbolic in this reusable theorem."
+      }
+    ],
+    "limitations": [
+      "Finding a factor is outside this proof.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "divisibility-witness"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "divisibility-witness",
+    "title": "Establish divisibility with an explicit quotient",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Construct the quotient witness required by divisibility. Verify the multiplication identity in the orientation Lean expects.",
+    "goals": [
+      "establish divisibility with an explicit quotient"
+    ],
+    "keywords": [
+      "divides",
+      "quotient",
+      "factor",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-divisibility-witness"
+    ],
+    "prerequisites": [
+      "A factorization of the proposed multiple."
+    ],
+    "strategy": "Construct the quotient witness required by divisibility. Verify the multiplication identity in the orientation Lean expects.",
+    "steps": [
+      "Construct the quotient witness required by divisibility.",
+      "Verify the multiplication identity in the orientation Lean expects."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Establish divisibility with an explicit quotient.\n-- Construct the quotient witness required by divisibility.\ntheorem recipe_divisibility_witness (a k : ℕ) : a ∣ a * k := by\n  -- The existential witness is the quotient k.\n  exact ⟨k, rfl⟩\n",
+    "template": "-- Establish divisibility with an explicit quotient.\n-- Construct the quotient witness required by divisibility.\ntheorem ${1:recipe_divisibility_witness} (${2:a} ${3:k} : ℕ) : $2 ∣ $2 * $3 := by\n  -- The existential witness is the quotient $3.\n  exact ⟨$3, rfl⟩\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · a, k",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the target expression and prove it equals a times your chosen quotient."
+      }
+    ],
+    "limitations": [
+      "This is not a divisibility decision procedure.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "divisibility-transitivity",
+    "title": "Chain divisibility through an intermediate integer",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Separate a long divisibility argument into two checked links. Compose the links with dvd_trans.",
+    "goals": [
+      "chain divisibility through an intermediate integer"
+    ],
+    "keywords": [
+      "divides",
+      "transitivity",
+      "integer",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-divisibility-transitivity"
+    ],
+    "prerequisites": [
+      "Two divisibility hypotheses over the same type."
+    ],
+    "strategy": "Separate a long divisibility argument into two checked links. Compose the links with dvd_trans.",
+    "steps": [
+      "Separate a long divisibility argument into two checked links.",
+      "Compose the links with dvd_trans."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Chain divisibility through an intermediate integer.\n-- Separate a long divisibility argument into two checked links.\ntheorem recipe_divisibility_transitivity (a b c : ℤ) (hab : a ∣ b) (hbc : b ∣ c) : a ∣ c := by\n  -- Keep the intermediate divisibility statement explicit.\n  exact dvd_trans hab hbc\n",
+    "template": "-- Chain divisibility through an intermediate integer.\n-- Separate ${2:a} long divisibility argument into two checked links.\ntheorem ${1:recipe_divisibility_transitivity} ($2 ${3:b} ${4:c} : ℤ) (hab : $2 ∣ $3) (hbc : $3 ∣ $4) : $2 ∣ $4 := by\n  -- Keep the intermediate divisibility statement explicit.\n  exact dvd_trans hab hbc\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · a, b, c",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the intermediate value b with the factorization bridge in your argument."
+      }
+    ],
+    "limitations": [
+      "Mixed natural and integer statements need an explicit cast argument.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "modular-remainder",
+    "title": "Prove a natural-number congruence by remainder arithmetic",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Express the congruence as equality of remainders. Use omega for this linear expression with a fixed modulus.",
+    "goals": [
+      "prove a natural-number congruence by remainder arithmetic"
+    ],
+    "keywords": [
+      "modulo",
+      "remainder",
+      "congruence",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-modular-remainder"
+    ],
+    "prerequisites": [
+      "Natural-number linear arithmetic and a fixed modulus."
+    ],
+    "strategy": "Express the congruence as equality of remainders. Use omega for this linear expression with a fixed modulus.",
+    "steps": [
+      "Express the congruence as equality of remainders.",
+      "Use omega for this linear expression with a fixed modulus."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "omega",
+        "why": "Solve Presburger arithmetic over naturals/integers, including supported subtraction and remainder constraints."
+      }
+    ],
+    "example": "-- Prove a natural-number congruence by remainder arithmetic.\n-- Express the congruence as equality of remainders.\ntheorem recipe_modular_remainder (n : ℕ) : (7 * n + 3) % 7 = 3 := by\n  -- The modulus is a positive concrete numeral.\n  omega\n",
+    "template": "-- Prove a natural-number congruence by remainder arithmetic.\n-- Express the congruence as equality of remainders.\ntheorem ${1:recipe_modular_remainder} (${2:n} : ℕ) : (7 * $2 + 3) % 7 = 3 := by\n  -- The modulus is a positive concrete numeral.\n  omega\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the affine expression and modulus; nonlinear variable products fall outside omega."
+      }
+    ],
+    "limitations": [
+      "Variable-modulus or nonlinear goals may require separate modular identities.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "zmod-polynomial",
+    "title": "Normalize a polynomial identity modulo an integer",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Move polynomial arithmetic to ZMod m. Use ring to certify the identity without choosing integer representatives.",
+    "goals": [
+      "normalize a polynomial identity modulo an integer"
+    ],
+    "keywords": [
+      "modular",
+      "congruence",
+      "ring",
+      "zmod",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-zmod-polynomial"
+    ],
+    "prerequisites": [
+      "A polynomial identity in a commutative modular ring."
+    ],
+    "strategy": "Move polynomial arithmetic to ZMod m. Use ring to certify the identity without choosing integer representatives.",
+    "steps": [
+      "Move polynomial arithmetic to ZMod m.",
+      "Use ring to certify the identity without choosing integer representatives."
+    ],
+    "imports": [
+      "Mathlib.Data.ZMod.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "ring",
+        "why": "Normalize commutative polynomial expressions, not arbitrary functions."
+      }
+    ],
+    "example": "-- Normalize a polynomial identity modulo an integer.\n-- Move polynomial arithmetic to ZMod m.\ntheorem recipe_zmod_polynomial (m : ℕ) (x y : ZMod m) : (x + y) ^ 2 = x ^ 2 + 2 * x * y + y ^ 2 := by\n  -- ZMod m is a commutative ring, even for a composite modulus.\n  ring\n",
+    "template": "-- Normalize a polynomial identity modulo an integer.\n-- Move polynomial arithmetic to ZMod ${2:m}.\ntheorem ${1:recipe_zmod_polynomial} ($2 : ℕ) (${3:x} ${4:y} : ZMod $2) : ($3 + $4) ^ 2 = $3 ^ 2 + 2 * $3 * $4 + $4 ^ 2 := by\n  -- ZMod $2 is a commutative ring, even for a composite modulus.\n  ring\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · m, x, y",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Change the polynomial; nonzero elements are not automatically invertible for composite m."
+      }
+    ],
+    "limitations": [
+      "Field-specific arguments need stronger hypotheses on the modulus.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.ZMod.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/ZMod/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "even-witness",
+    "title": "Prove evenness by exposing a doubling witness",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Provide the integer that is doubled. Normalize the resulting multiplication/addition identity.",
+    "goals": [
+      "prove evenness by exposing a doubling witness"
+    ],
+    "keywords": [
+      "even",
+      "parity",
+      "witness",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-even-witness"
+    ],
+    "prerequisites": [
+      "An expression known to be twice an integer."
+    ],
+    "strategy": "Provide the integer that is doubled. Normalize the resulting multiplication/addition identity.",
+    "steps": [
+      "Provide the integer that is doubled.",
+      "Normalize the resulting multiplication/addition identity."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "ring",
+        "why": "Normalize commutative polynomial expressions, not arbitrary functions."
+      }
+    ],
+    "example": "-- Prove evenness by exposing a doubling witness.\n-- Provide the integer that is doubled.\ntheorem recipe_even_witness (k : ℤ) : Even (2 * k) := by\n  -- Even is expressed with an additive doubling witness.\n  refine ⟨k, ?_⟩\n  ring\n",
+    "template": "-- Prove evenness by exposing a doubling witness.\n-- Provide the integer that is doubled.\ntheorem ${1:recipe_even_witness} (${2:k} : ℤ) : Even (2 * $2) := by\n  -- Even is expressed with an additive doubling witness.\n  refine ⟨$2, ?_⟩\n  ring\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · k",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Rewrite your expression as twice an integer before constructing the witness."
+      }
+    ],
+    "limitations": [
+      "Parity claims about division require additional divisibility facts.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "odd-witness",
+    "title": "Prove oddness with an explicit witness",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Write the odd integer in the form 2k + 1. Supply the witness expected by Odd.",
+    "goals": [
+      "prove oddness with an explicit witness"
+    ],
+    "keywords": [
+      "odd",
+      "parity",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-odd-witness"
+    ],
+    "prerequisites": [
+      "An integer expression in odd normal form."
+    ],
+    "strategy": "Write the odd integer in the form 2k + 1. Supply the witness expected by Odd.",
+    "steps": [
+      "Write the odd integer in the form 2k + 1.",
+      "Supply the witness expected by Odd."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Prove oddness with an explicit witness.\n-- Write the odd integer in the form 2k + 1.\ntheorem recipe_odd_witness (k : ℤ) : Odd (2 * k + 1) := by\n  -- The witness identifies the integer before doubling.\n  exact ⟨k, rfl⟩\n",
+    "template": "-- Prove oddness with an explicit witness.\n-- Write the odd integer in the form 2k + 1.\ntheorem ${1:recipe_odd_witness} (${2:k} : ℤ) : Odd (2 * $2 + 1) := by\n  -- The witness identifies the integer before doubling.\n  exact ⟨$2, rfl⟩\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · k",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Transform your expression to the required form and prove the identity if not definitional."
+      }
+    ],
+    "limitations": [
+      "Do not assume rational or real variables are integer parity witnesses.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "gcd-certificate",
+    "title": "Certify a concrete greatest common divisor",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "State the exact gcd equality as a proposition. Let numerical normalization certify the concrete calculation.",
+    "goals": [
+      "certify a concrete greatest common divisor"
+    ],
+    "keywords": [
+      "gcd",
+      "greatest common divisor",
+      "euclidean",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-gcd-certificate"
+    ],
+    "prerequisites": [
+      "Concrete natural inputs and a candidate gcd."
+    ],
+    "strategy": "State the exact gcd equality as a proposition. Let numerical normalization certify the concrete calculation.",
+    "steps": [
+      "State the exact gcd equality as a proposition.",
+      "Let numerical normalization certify the concrete calculation."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "norm_num",
+        "why": "Certify closed numerical arithmetic; it does not prove a symbolic generalization."
+      }
+    ],
+    "example": "-- Certify a concrete greatest common divisor.\n-- State the exact gcd equality as a proposition.\ntheorem recipe_gcd_certificate : Nat.gcd 252 198 = 18 := by\n  -- Lean checks the arithmetic rather than trusting an external gcd output.\n  norm_num\n",
+    "template": "-- Certify a concrete greatest common divisor.\n-- State the exact gcd equality as a proposition.\ntheorem ${1:recipe_gcd_certificate} : Nat.gcd 252 198 = 18 := by\n  -- Lean checks the arithmetic rather than trusting an external gcd output.\n  norm_num\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace both inputs and the proposed result; the equality must remain true."
+      }
+    ],
+    "limitations": [
+      "A numeric example does not prove a symbolic gcd formula.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "bezout-certificate",
+    "title": "Verify an explicit Bezout identity",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Separate coefficient discovery from identity verification. Check the signed linear combination in the integer type.",
+    "goals": [
+      "verify an explicit bezout identity"
+    ],
+    "keywords": [
+      "bezout",
+      "certificate",
+      "integer",
+      "linear combination",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-bezout-certificate"
+    ],
+    "prerequisites": [
+      "Concrete integer coefficients obtained by a separate calculation."
+    ],
+    "strategy": "Separate coefficient discovery from identity verification. Check the signed linear combination in the integer type.",
+    "steps": [
+      "Separate coefficient discovery from identity verification.",
+      "Check the signed linear combination in the integer type."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "norm_num",
+        "why": "Certify closed numerical arithmetic; it does not prove a symbolic generalization."
+      }
+    ],
+    "example": "-- Verify an explicit Bezout identity.\n-- Separate coefficient discovery from identity verification.\ntheorem recipe_bezout_certificate : (35 : ℤ) * (-2) + 15 * 5 = 5 := by\n  -- Signed integer coefficients must be interpreted in ℤ.\n  norm_num\n",
+    "template": "-- Verify an explicit Bezout identity.\n-- Separate coefficient discovery from identity verification.\ntheorem ${1:recipe_bezout_certificate} : (35 : ℤ) * (-2) + 15 * 5 = 5 := by\n  -- Signed integer coefficients must be interpreted in ℤ.\n  norm_num\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the four numbers with your coefficients and operands; prove any gcd consequence separately."
+      }
+    ],
+    "limitations": [
+      "The identity alone is not a complete proof that its right-hand side is the gcd.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "prime-divides-product",
+    "title": "Split a prime divisor of a product",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Use the prime-divisor property to split a multiplicative obstruction. Retain both resulting cases for the rest of the proof.",
+    "goals": [
+      "split a prime divisor of a product"
+    ],
+    "keywords": [
+      "prime",
+      "euclid",
+      "divides product",
+      "arithmetic"
+    ],
+    "prefixes": [
+      "lean-prime-divides-product"
+    ],
+    "prerequisites": [
+      "A proved primality hypothesis and a product divisibility fact."
+    ],
+    "strategy": "Use the prime-divisor property to split a multiplicative obstruction. Retain both resulting cases for the rest of the proof.",
+    "steps": [
+      "Use the prime-divisor property to split a multiplicative obstruction.",
+      "Retain both resulting cases for the rest of the proof."
+    ],
+    "imports": [
+      "Mathlib.Data.Nat.Prime.Basic",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Split a prime divisor of a product.\n-- Use the prime-divisor property to split a multiplicative obstruction.\ntheorem recipe_prime_divides_product (p a b : ℕ) (hp : Nat.Prime p) (h : p ∣ a * b) : p ∣ a ∨ p ∣ b := by\n  -- Primality is the essential hypothesis for this disjunction.\n  exact hp.dvd_mul.mp h\n",
+    "template": "-- Split ${3:a} prime divisor of $3 product.\n-- Use the prime-divisor property to split $3 multiplicative obstruction.\ntheorem ${1:recipe_prime_divides_product} (${2:p} $3 ${4:b} : ℕ) (hp : Nat.Prime $2) (h : $2 ∣ $3 * $4) : $2 ∣ $3 ∨ $2 ∣ $4 := by\n  -- Primality is the essential hypothesis for this disjunction.\n  exact hp.dvd_mul.mp h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · p, a, b",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Apply the result to your two factors, then handle each branch of the disjunction."
+      }
+    ],
+    "limitations": [
+      "The claim is false for an arbitrary composite divisor.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "lucas-primality-certificate",
+      "concrete-primality",
+      "composite-factor"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Nat.Prime.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Nat/Prime/Basic.lean"
+      }
+    ]
+  }
+]

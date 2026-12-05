@@ -1,0 +1,724 @@
+[
+  {
+    "id": "sum-add-distribute",
+    "title": "Split a sum of pointwise additions",
+    "domain": "Finite sums",
+    "level": "Building block",
+    "summary": "Expose the additive decomposition of each summand. Distribute the finite sum over that decomposition.",
+    "goals": [
+      "split a sum of pointwise additions"
+    ],
+    "keywords": [
+      "sum",
+      "distribute",
+      "addition",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-sum-add-distribute"
+    ],
+    "prerequisites": [
+      "A common finite domain for both summands."
+    ],
+    "strategy": "Expose the additive decomposition of each summand. Distribute the finite sum over that decomposition.",
+    "steps": [
+      "Expose the additive decomposition of each summand.",
+      "Distribute the finite sum over that decomposition."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Split a sum of pointwise additions.\n-- Expose the additive decomposition of each summand.\ntheorem recipe_sum_add_distribute (s : Finset ℕ) (f g : ℕ → ℝ) : (∑ i ∈ s, (f i + g i)) = (∑ i ∈ s, f i) + ∑ i ∈ s, g i := by\n  -- Both sums retain the same finite index set.\n  exact Finset.sum_add_distrib\n",
+    "template": "-- Split a sum of pointwise additions.\n-- Expose the additive decomposition of each summand.\ntheorem ${1:recipe_sum_add_distribute} (${2:s} : Finset ℕ) (${3:f} ${4:g} : ℕ → ℝ) : (∑ i ∈ $2, ($3 i + $4 i)) = (∑ i ∈ $2, $3 i) + ∑ i ∈ $2, $4 i := by\n  -- Both sums retain the same finite index set.\n  exact Finset.sum_add_distrib\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, f, g",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Reconcile differing index sets before applying the identity."
+      }
+    ],
+    "limitations": [
+      "No convergence assumptions are needed here, unlike infinite sums.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-pointwise-congruence",
+      "sum-pointwise-bound",
+      "sum-range-endpoint"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "sum-pointwise-congruence",
+    "title": "Rewrite a finite sum from equality on its domain",
+    "domain": "Finite sums",
+    "level": "Building block",
+    "summary": "Keep the index domain fixed. Prove equality of summands only on that domain and apply sum_congr.",
+    "goals": [
+      "rewrite a finite sum from equality on its domain"
+    ],
+    "keywords": [
+      "sum",
+      "rewrite",
+      "congruence",
+      "pointwise",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-sum-pointwise-congruence"
+    ],
+    "prerequisites": [
+      "Pointwise equality on the finite set."
+    ],
+    "strategy": "Keep the index domain fixed. Prove equality of summands only on that domain and apply sum_congr.",
+    "steps": [
+      "Keep the index domain fixed.",
+      "Prove equality of summands only on that domain and apply sum_congr."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Rewrite a finite sum from equality on its domain.\n-- Keep the index domain fixed.\ntheorem recipe_sum_pointwise_congruence (s : Finset ℕ) (f g : ℕ → ℝ) (h : ∀ i ∈ s, f i = g i) : (∑ i ∈ s, f i) = ∑ i ∈ s, g i := by\n  -- Equality is needed only at indices belonging to s.\n  exact Finset.sum_congr rfl h\n",
+    "template": "-- Rewrite a finite sum from equality on its domain.\n-- Keep the index domain fixed.\ntheorem ${1:recipe_sum_pointwise_congruence} (${2:s} : Finset ℕ) (${3:f} ${4:g} : ℕ → ℝ) (h : ∀ i ∈ $2, $3 i = $4 i) : (∑ i ∈ $2, $3 i) = ∑ i ∈ $2, $4 i := by\n  -- Equality is needed only at indices belonging to $2.\n  exact Finset.sum_congr rfl h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, f, g",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Use the membership hypothesis to discharge domain-dependent simplifications."
+      }
+    ],
+    "limitations": [
+      "Equality outside s is irrelevant and need not be proved.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-add-distribute",
+      "sum-pointwise-bound",
+      "sum-range-endpoint"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "sum-pointwise-bound",
+    "title": "Lift pointwise estimates to a finite-sum bound",
+    "domain": "Finite sums",
+    "level": "Building block",
+    "summary": "Prove a local comparison for each included index. Sum those inequalities over the same finite domain.",
+    "goals": [
+      "lift pointwise estimates to a finite-sum bound"
+    ],
+    "keywords": [
+      "sum",
+      "bound",
+      "pointwise",
+      "estimate",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-sum-pointwise-bound"
+    ],
+    "prerequisites": [
+      "A pointwise comparison on a fixed Finset."
+    ],
+    "strategy": "Prove a local comparison for each included index. Sum those inequalities over the same finite domain.",
+    "steps": [
+      "Prove a local comparison for each included index.",
+      "Sum those inequalities over the same finite domain."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Lift pointwise estimates to a finite-sum bound.\n-- Prove a local comparison for each included index.\ntheorem recipe_sum_pointwise_bound (s : Finset ℕ) (f g : ℕ → ℝ) (h : ∀ i ∈ s, f i ≤ g i) : (∑ i ∈ s, f i) ≤ ∑ i ∈ s, g i := by\n  -- The comparison is checked on the shared domain.\n  exact Finset.sum_le_sum h\n",
+    "template": "-- Lift pointwise estimates to a finite-sum bound.\n-- Prove a local comparison for each included index.\ntheorem ${1:recipe_sum_pointwise_bound} (${2:s} : Finset ℕ) (${3:f} ${4:g} : ℕ → ℝ) (h : ∀ i ∈ $2, $3 i ≤ $4 i) : (∑ i ∈ $2, $3 i) ≤ ∑ i ∈ $2, $4 i := by\n  -- The comparison is checked on the shared domain.\n  exact Finset.sum_le_sum h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, f, g",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For a constant envelope, choose g constant and simplify its sum separately."
+      }
+    ],
+    "limitations": [
+      "Changing the index set may require nonnegativity of extra terms.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-add-distribute",
+      "sum-pointwise-congruence",
+      "sum-range-endpoint"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "sum-range-endpoint",
+    "title": "Separate the endpoint of a partial sum",
+    "domain": "Finite sums",
+    "level": "Building block",
+    "summary": "Expose the final term of a half-open natural range. Use this identity to align a partial sum with a recurrence.",
+    "goals": [
+      "separate the endpoint of a partial sum"
+    ],
+    "keywords": [
+      "partial sum",
+      "endpoint",
+      "range",
+      "recurrence",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-sum-range-endpoint"
+    ],
+    "prerequisites": [
+      "A sum indexed from zero up to but excluding its bound."
+    ],
+    "strategy": "Expose the final term of a half-open natural range. Use this identity to align a partial sum with a recurrence.",
+    "steps": [
+      "Expose the final term of a half-open natural range.",
+      "Use this identity to align a partial sum with a recurrence."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Separate the endpoint of a partial sum.\n-- Expose the final term of a half-open natural range.\ntheorem recipe_sum_range_endpoint (f : ℕ → ℝ) (n : ℕ) : (∑ i ∈ Finset.range (n + 1), f i) = (∑ i ∈ Finset.range n, f i) + f n := by\n  -- range (n+1) adds the index n, not n+1.\n  exact Finset.sum_range_succ f n\n",
+    "template": "-- Separate the endpoint of a partial sum.\n-- Expose the final term of a half-open natural range.\ntheorem ${1:recipe_sum_range_endpoint} (${2:f} : ℕ → ℝ) (${3:n} : ℕ) : (∑ i ∈ Finset.range ($3 + 1), $2 i) = (∑ i ∈ Finset.range $3, $2 i) + $2 $3 := by\n  -- range ($3+1) adds the index $3, not $3+1.\n  exact Finset.sum_range_succ $2 $3\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · f, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Check your indexing convention before translating a paper formula starting at one."
+      }
+    ],
+    "limitations": [
+      "Off-by-one changes must be reflected in the summand and range.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-add-distribute",
+      "sum-pointwise-congruence",
+      "sum-pointwise-bound"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "sum-image-injective",
+    "title": "Reindex a finite sum along an injective map",
+    "domain": "Finite sums",
+    "level": "Workflow",
+    "summary": "Map the index set and compose the summand with the map. Prove injectivity so no duplicate contribution is lost.",
+    "goals": [
+      "reindex a finite sum along an injective map"
+    ],
+    "keywords": [
+      "sum",
+      "reindex",
+      "image",
+      "injective",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-sum-image-injective"
+    ],
+    "prerequisites": [
+      "An injective index map."
+    ],
+    "strategy": "Map the index set and compose the summand with the map. Prove injectivity so no duplicate contribution is lost.",
+    "steps": [
+      "Map the index set and compose the summand with the map.",
+      "Prove injectivity so no duplicate contribution is lost."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Reindex a finite sum along an injective map.\n-- Map the index set and compose the summand with the map.\ntheorem recipe_sum_image_injective (s : Finset ℕ) (e : ℕ → ℕ) (he : Function.Injective e) (f : ℕ → ℝ) : (∑ j ∈ s.image e, f j) = ∑ i ∈ s, f (e i) := by\n  -- Injectivity prevents the image Finset from collapsing contributions.\n  exact Finset.sum_image (fun a _ b _ h => he h)\n",
+    "template": "-- Reindex a finite sum along an injective map.\n-- Map the index set and compose the summand with the map.\ntheorem ${1:recipe_sum_image_injective} (${2:s} : Finset ℕ) (${3:e} : ℕ → ℕ) (he : Function.Injective $3) (${4:f} : ℕ → ℝ) : (∑ j ∈ $2.image $3, $4 j) = ∑ i ∈ $2, $4 ($3 i) := by\n  -- Injectivity prevents the image Finset from collapsing contributions.\n  exact Finset.sum_image (fun a _ b _ h => he h)\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, e, f",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For maps injective only on s, provide the restricted membership-based proof expected by sum_image."
+      }
+    ],
+    "limitations": [
+      "A noninjective image removes duplicates and changes a sum.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-add-distribute",
+      "sum-pointwise-congruence",
+      "sum-pointwise-bound"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "double-sum-swap",
+    "title": "Swap two finite summations",
+    "domain": "Finite sums",
+    "level": "Building block",
+    "summary": "Recognize a rectangular finite domain. Swap the two finite summations without any analytic convergence argument.",
+    "goals": [
+      "swap two finite summations"
+    ],
+    "keywords": [
+      "double sum",
+      "swap",
+      "fubini",
+      "finite",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-double-sum-swap"
+    ],
+    "prerequisites": [
+      "Two finite index sets independent of the other index."
+    ],
+    "strategy": "Recognize a rectangular finite domain. Swap the two finite summations without any analytic convergence argument.",
+    "steps": [
+      "Recognize a rectangular finite domain.",
+      "Swap the two finite summations without any analytic convergence argument."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Swap two finite summations.\n-- Recognize a rectangular finite domain.\ntheorem recipe_double_sum_swap (s t : Finset ℕ) (f : ℕ → ℕ → ℝ) : (∑ i ∈ s, ∑ j ∈ t, f i j) = ∑ j ∈ t, ∑ i ∈ s, f i j := by\n  -- Independent finite domains allow the order exchange.\n  exact Finset.sum_comm\n",
+    "template": "-- Swap two finite summations.\n-- Recognize a rectangular finite domain.\ntheorem ${1:recipe_double_sum_swap} (${2:s} ${3:t} : Finset ℕ) (${4:f} : ℕ → ℕ → ℝ) : (∑ i ∈ $2, ∑ j ∈ $3, $4 i j) = ∑ j ∈ $3, ∑ i ∈ $2, $4 i j := by\n  -- Independent finite domains allow the order exchange.\n  exact Finset.sum_comm\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, t, f",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Dependent triangular domains need a reindexing argument first."
+      }
+    ],
+    "limitations": [
+      "This does not justify exchanging arbitrary infinite sums.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-add-distribute",
+      "sum-pointwise-congruence",
+      "sum-pointwise-bound"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "product-multiply-distribute",
+    "title": "Split a product of pointwise products",
+    "domain": "Finite sums",
+    "level": "Building block",
+    "summary": "Use commutativity to regroup pointwise factors across a finite product. Keep the index set fixed.",
+    "goals": [
+      "split a product of pointwise products"
+    ],
+    "keywords": [
+      "product",
+      "multiply",
+      "distribute",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-product-multiply-distribute"
+    ],
+    "prerequisites": [
+      "A commutative multiplicative target."
+    ],
+    "strategy": "Use commutativity to regroup pointwise factors across a finite product. Keep the index set fixed.",
+    "steps": [
+      "Use commutativity to regroup pointwise factors across a finite product.",
+      "Keep the index set fixed."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Split a product of pointwise products.\n-- Use commutativity to regroup pointwise factors across a finite product.\ntheorem recipe_product_multiply_distribute (s : Finset ℕ) (f g : ℕ → ℝ) : (∏ i ∈ s, f i * g i) = (∏ i ∈ s, f i) * ∏ i ∈ s, g i := by\n  -- Commutativity allows regrouping all f factors and all g factors.\n  exact Finset.prod_mul_distrib\n",
+    "template": "-- Split a product of pointwise products.\n-- Use commutativity to regroup pointwise factors across a finite product.\ntheorem ${1:recipe_product_multiply_distribute} (${2:s} : Finset ℕ) (${3:f} ${4:g} : ℕ → ℝ) : (∏ i ∈ $2, $3 i * $4 i) = (∏ i ∈ $2, $3 i) * ∏ i ∈ $2, $4 i := by\n  -- Commutativity allows regrouping all $3 factors and all $4 factors.\n  exact Finset.prod_mul_distrib\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, f, g",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For matrices or noncommutative multiplication, check whether an analogous regrouping is valid."
+      }
+    ],
+    "limitations": [
+      "The displayed formula is not valid for arbitrary noncommutative factors.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-add-distribute",
+      "sum-pointwise-congruence",
+      "sum-pointwise-bound"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "telescoping-sum",
+    "title": "Prove a telescoping identity by endpoint induction",
+    "domain": "Finite sums",
+    "level": "Workflow",
+    "summary": "Expand the new endpoint increment of the partial sum. Substitute the previous telescoping identity and cancel algebraically.",
+    "goals": [
+      "prove a telescoping identity by endpoint induction"
+    ],
+    "keywords": [
+      "telescoping",
+      "sum",
+      "difference",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-telescoping-sum"
+    ],
+    "prerequisites": [
+      "A real-valued sequence and a finite range."
+    ],
+    "strategy": "Expand the new endpoint increment of the partial sum. Substitute the previous telescoping identity and cancel algebraically.",
+    "steps": [
+      "Expand the new endpoint increment of the partial sum.",
+      "Substitute the previous telescoping identity and cancel algebraically."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "rw",
+        "why": "Rewrite by the displayed identity; check that the direction matches the goal."
+      },
+      {
+        "name": "simp",
+        "why": "Normalize using the explicitly named definitions and standard simplification rules."
+      },
+      {
+        "name": "ring",
+        "why": "Normalize commutative polynomial expressions, not arbitrary functions."
+      },
+      {
+        "name": "induction",
+        "why": "Make the base case and induction hypothesis explicit."
+      }
+    ],
+    "example": "-- Prove a telescoping identity by endpoint induction.\n-- Expand the new endpoint increment of the partial sum.\ntheorem recipe_telescoping_sum (u : ℕ → ℝ) (n : ℕ) : (∑ i ∈ Finset.range n, (u (i + 1) - u i)) = u n - u 0 := by\n  induction n with\n  | zero => simp\n  | succ n ih =>\n      -- Only the new increment remains after the previous partial sum cancels.\n      rw [Finset.sum_range_succ, ih]\n      ring\n",
+    "template": "-- Prove a telescoping identity by endpoint induction.\n-- Expand the new endpoint increment of the partial sum.\ntheorem ${1:recipe_telescoping_sum} (${2:u} : ℕ → ℝ) (${3:n} : ℕ) : (∑ i ∈ Finset.range $3, ($2 (i + 1) - $2 i)) = $2 $3 - $2 0 := by\n  induction $3 with\n  | zero => simp\n  | succ $3 ih =>\n      -- Only the new increment remains after the previous partial sum cancels.\n      rw [Finset.sum_range_succ, ih]\n      ring\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · u, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace the increment by a proved difference identity for your summand."
+      }
+    ],
+    "limitations": [
+      "Convergence of u n is an extra requirement for an infinite-series conclusion.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-add-distribute",
+      "sum-pointwise-congruence",
+      "sum-pointwise-bound"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "sum-restrict-support",
+    "title": "Remove zero terms outside a finite support",
+    "domain": "Finite sums",
+    "level": "Building block",
+    "summary": "Identify the part of a finite domain on which the summand vanishes. Prove each included term zero before discarding that contribution.",
+    "goals": [
+      "remove zero terms outside a finite support"
+    ],
+    "keywords": [
+      "sum",
+      "zero",
+      "support",
+      "vanish",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-sum-restrict-support"
+    ],
+    "prerequisites": [
+      "A vanishing proof on the finite domain."
+    ],
+    "strategy": "Identify the part of a finite domain on which the summand vanishes. Prove each included term zero before discarding that contribution.",
+    "steps": [
+      "Identify the part of a finite domain on which the summand vanishes.",
+      "Prove each included term zero before discarding that contribution."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Remove zero terms outside a finite support.\n-- Identify the part of a finite domain on which the summand vanishes.\ntheorem recipe_sum_restrict_support (s : Finset ℕ) (f : ℕ → ℝ) (h : ∀ i ∈ s, f i = 0) : (∑ i ∈ s, f i) = 0 := by\n  -- Every term on the declared domain is certified zero.\n  exact Finset.sum_eq_zero h\n",
+    "template": "-- Remove zero terms outside a finite support.\n-- Identify the part of a finite domain on which the summand vanishes.\ntheorem ${1:recipe_sum_restrict_support} (${2:s} : Finset ℕ) (${3:f} : ℕ → ℝ) (h : ∀ i ∈ $2, $3 i = 0) : (∑ i ∈ $2, $3 i) = 0 := by\n  -- Every term on the declared domain is certified zero.\n  exact Finset.sum_eq_zero h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, f",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Combine this with a domain decomposition to remove a zero-support part of a larger sum."
+      }
+    ],
+    "limitations": [
+      "Zero on only some of the included indices is insufficient.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-add-distribute",
+      "sum-pointwise-congruence",
+      "sum-pointwise-bound"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  },
+  {
+    "id": "finite-product-positive",
+    "title": "Prove positivity of a finite product",
+    "domain": "Finite sums",
+    "level": "Building block",
+    "summary": "Establish positivity at every included index. Lift the sign facts through the finite product.",
+    "goals": [
+      "prove positivity of a finite product"
+    ],
+    "keywords": [
+      "product",
+      "positive",
+      "finite",
+      "finite sums"
+    ],
+    "prefixes": [
+      "lean-finite-product-positive"
+    ],
+    "prerequisites": [
+      "Strict positivity of each factor on the domain."
+    ],
+    "strategy": "Establish positivity at every included index. Lift the sign facts through the finite product.",
+    "steps": [
+      "Establish positivity at every included index.",
+      "Lift the sign facts through the finite product."
+    ],
+    "imports": [
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic",
+      "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+      "Mathlib.Algebra.BigOperators.Ring.Finset"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      },
+      {
+        "name": "positivity",
+        "why": "Prove a supported sign goal from the expression structure and hypotheses."
+      }
+    ],
+    "example": "-- Prove positivity of a finite product.\n-- Establish positivity at every included index.\ntheorem recipe_finite_product_positive (s : Finset ℕ) (f : ℕ → ℝ) (h : ∀ i ∈ s, 0 < f i) : 0 < ∏ i ∈ s, f i := by\n  -- The empty product is one, consistent with strict positivity.\n  exact Finset.prod_pos h\n",
+    "template": "-- Prove positivity of a finite product.\n-- Establish positivity at every included index.\ntheorem ${1:recipe_finite_product_positive} (${2:s} : Finset ℕ) (${3:f} : ℕ → ℝ) (h : ∀ i ∈ $2, 0 < $3 i) : 0 < ∏ i ∈ $2, $3 i := by\n  -- The empty product is one, consistent with strict positivity.\n  exact Finset.prod_pos h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, f",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Use nonnegative variants if zero factors are allowed and revise the conclusion."
+      }
+    ],
+    "limitations": [
+      "A single zero factor destroys strict positivity.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "sum-add-distribute",
+      "sum-pointwise-congruence",
+      "sum-pointwise-bound"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Basic.Real.Basic",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Real/Basic.lean"
+      }
+    ]
+  }
+]

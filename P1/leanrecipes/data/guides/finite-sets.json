@@ -1,0 +1,553 @@
+[
+  {
+    "id": "finite-cardinality-monotone",
+    "title": "Bound cardinality by an inclusion",
+    "domain": "Finite sets",
+    "level": "Building block",
+    "summary": "Construct an inclusion between finite sets. Convert it into the corresponding cardinality inequality.",
+    "goals": [
+      "bound cardinality by an inclusion"
+    ],
+    "keywords": [
+      "cardinality",
+      "subset",
+      "count",
+      "finite sets"
+    ],
+    "prefixes": [
+      "lean-finite-cardinality-monotone"
+    ],
+    "prerequisites": [
+      "A subset proof for two Finsets."
+    ],
+    "strategy": "Construct an inclusion between finite sets. Convert it into the corresponding cardinality inequality.",
+    "steps": [
+      "Construct an inclusion between finite sets.",
+      "Convert it into the corresponding cardinality inequality."
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Bound cardinality by an inclusion.\n-- Construct an inclusion between finite sets.\ntheorem recipe_finite_cardinality_monotone (s t : Finset ℕ) (h : s ⊆ t) : s.card ≤ t.card := by\n  -- Membership inclusion is the combinatorial certificate.\n  exact Finset.card_le_card h\n",
+    "template": "-- Bound cardinality by an inclusion.\n-- Construct an inclusion between finite sets.\ntheorem ${1:recipe_finite_cardinality_monotone} (${2:s} ${3:t} : Finset ℕ) (h : $2 ⊆ $3) : $2.card ≤ $3.card := by\n  -- Membership inclusion is the combinatorial certificate.\n  exact Finset.card_le_card h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, t",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Build h from your membership conditions before comparing counts."
+      }
+    ],
+    "limitations": [
+      "Equal counts alone do not imply one set includes the other.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-disjoint-union",
+      "finite-image-cardinality",
+      "finite-type-bijection"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Finset.Card",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean"
+      }
+    ]
+  },
+  {
+    "id": "finite-disjoint-union",
+    "title": "Count a disjoint union",
+    "domain": "Finite sets",
+    "level": "Building block",
+    "summary": "Prove the pieces are disjoint before adding their sizes. Apply the disjoint-union cardinality identity.",
+    "goals": [
+      "count a disjoint union"
+    ],
+    "keywords": [
+      "disjoint",
+      "union",
+      "count",
+      "finite sets"
+    ],
+    "prefixes": [
+      "lean-finite-disjoint-union"
+    ],
+    "prerequisites": [
+      "A disjointness proof between the two finite pieces."
+    ],
+    "strategy": "Prove the pieces are disjoint before adding their sizes. Apply the disjoint-union cardinality identity.",
+    "steps": [
+      "Prove the pieces are disjoint before adding their sizes.",
+      "Apply the disjoint-union cardinality identity."
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Count a disjoint union.\n-- Prove the pieces are disjoint before adding their sizes.\ntheorem recipe_finite_disjoint_union (s t : Finset ℕ) (h : Disjoint s t) : (s ∪ t).card = s.card + t.card := by\n  -- Disjointness prevents double counting.\n  exact Finset.card_union_of_disjoint h\n",
+    "template": "-- Count a disjoint union.\n-- Prove the pieces are disjoint before adding their sizes.\ntheorem ${1:recipe_finite_disjoint_union} (${2:s} ${3:t} : Finset ℕ) (h : Disjoint $2 $3) : ($2 ∪ $3).card = $2.card + $3.card := by\n  -- Disjointness prevents double counting.\n  exact Finset.card_union_of_disjoint h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, t",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For overlapping pieces use inclusion-exclusion instead."
+      }
+    ],
+    "limitations": [
+      "Dropping disjointness makes the equality false.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-cardinality-monotone",
+      "finite-image-cardinality",
+      "finite-type-bijection"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Finset.Card",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean"
+      }
+    ]
+  },
+  {
+    "id": "finite-image-cardinality",
+    "title": "Preserve a finite count under an injective map",
+    "domain": "Finite sets",
+    "level": "Building block",
+    "summary": "Choose a representation map for the counted objects. Prove injectivity and transport the finite cardinality.",
+    "goals": [
+      "preserve a finite count under an injective map"
+    ],
+    "keywords": [
+      "image",
+      "injective",
+      "count",
+      "cardinality",
+      "finite sets"
+    ],
+    "prefixes": [
+      "lean-finite-image-cardinality"
+    ],
+    "prerequisites": [
+      "A globally injective map in this version of the template."
+    ],
+    "strategy": "Choose a representation map for the counted objects. Prove injectivity and transport the finite cardinality.",
+    "steps": [
+      "Choose a representation map for the counted objects.",
+      "Prove injectivity and transport the finite cardinality."
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Preserve a finite count under an injective map.\n-- Choose a representation map for the counted objects.\ntheorem recipe_finite_image_cardinality (s : Finset ℕ) (e : ℕ → ℕ) (he : Function.Injective e) : (s.image e).card = s.card := by\n  -- The map must not identify two input elements.\n  exact Finset.card_image_of_injective s he\n",
+    "template": "-- Preserve a finite count under an injective map.\n-- Choose a representation map for the counted objects.\ntheorem ${1:recipe_finite_image_cardinality} (${2:s} : Finset ℕ) (${3:e} : ℕ → ℕ) (he : Function.Injective $3) : ($2.image $3).card = $2.card := by\n  -- The map must not identify two input elements.\n  exact Finset.card_image_of_injective $2 he\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, e",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Restricted injectivity can be used with the corresponding library variant."
+      }
+    ],
+    "limitations": [
+      "Without injectivity an image can have a smaller count.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-cardinality-monotone",
+      "finite-disjoint-union",
+      "finite-type-bijection"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Finset.Card",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean"
+      }
+    ]
+  },
+  {
+    "id": "finite-type-bijection",
+    "title": "Transfer cardinality through an equivalence",
+    "domain": "Finite sets",
+    "level": "Workflow",
+    "summary": "Construct an equivalence between the finite types. Transfer the count through its checked inverse laws.",
+    "goals": [
+      "transfer cardinality through an equivalence"
+    ],
+    "keywords": [
+      "bijection",
+      "equivalence",
+      "finite type",
+      "count",
+      "finite sets"
+    ],
+    "prefixes": [
+      "lean-finite-type-bijection"
+    ],
+    "prerequisites": [
+      "Finite type instances and an equivalence."
+    ],
+    "strategy": "Construct an equivalence between the finite types. Transfer the count through its checked inverse laws.",
+    "steps": [
+      "Construct an equivalence between the finite types.",
+      "Transfer the count through its checked inverse laws."
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Transfer cardinality through an equivalence.\n-- Construct an equivalence between the finite types.\ntheorem recipe_finite_type_bijection (α β : Type) [Fintype α] [Fintype β] (e : α ≃ β) : Fintype.card α = Fintype.card β := by\n  -- Equiv packages both inverse laws, not just a forward map.\n  exact Fintype.card_congr e\n",
+    "template": "-- Transfer cardinality through an equivalence.\n-- Construct an equivalence between the finite types.\ntheorem ${1:recipe_finite_type_bijection} (α β : Type) [Fintype α] [Fintype β] (${2:e} : α ≃ β) : Fintype.card α = Fintype.card β := by\n  -- Equiv packages both inverse laws, not just a forward map.\n  exact Fintype.card_congr $2\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · e",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Build toFun, invFun and both inverse proofs for the application."
+      }
+    ],
+    "limitations": [
+      "A proposed inverse without proofs is not an equivalence.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-cardinality-monotone",
+      "finite-disjoint-union",
+      "finite-image-cardinality"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Finset.Card",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean"
+      }
+    ]
+  },
+  {
+    "id": "finite-set-extensionality",
+    "title": "Prove finite-set equality by membership",
+    "domain": "Finite sets",
+    "level": "Building block",
+    "summary": "Reduce set equality to a pointwise membership equivalence. Normalize the logical conditions defining each side.",
+    "goals": [
+      "prove finite-set equality by membership"
+    ],
+    "keywords": [
+      "set equality",
+      "extensionality",
+      "intersection",
+      "finite sets"
+    ],
+    "prefixes": [
+      "lean-finite-set-extensionality"
+    ],
+    "prerequisites": [
+      "Finite sets with decidable equality."
+    ],
+    "strategy": "Reduce set equality to a pointwise membership equivalence. Normalize the logical conditions defining each side.",
+    "steps": [
+      "Reduce set equality to a pointwise membership equivalence.",
+      "Normalize the logical conditions defining each side."
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "simp",
+        "why": "Normalize using the explicitly named definitions and standard simplification rules."
+      },
+      {
+        "name": "ext",
+        "why": "Reduce equality to the appropriate extensionality obligations."
+      }
+    ],
+    "example": "-- Prove finite-set equality by membership.\n-- Reduce set equality to a pointwise membership equivalence.\ntheorem recipe_finite_set_extensionality (s t : Finset ℕ) : s ∩ t = t ∩ s := by\n  -- ext replaces equality of sets by equality of membership propositions.\n  ext x\n  simp [and_comm]\n",
+    "template": "-- Prove finite-set equality by membership.\n-- Reduce set equality to a pointwise membership equivalence.\ntheorem ${1:recipe_finite_set_extensionality} (${2:s} ${3:t} : Finset ℕ) : $2 ∩ $3 = $3 ∩ $2 := by\n  -- ext replaces equality of sets by equality of membership propositions.\n  ext x\n  simp [and_comm]\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, t",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "For more complicated sets, prove the two membership implications explicitly."
+      }
+    ],
+    "limitations": [
+      "Equality of enumerations as lists is a different notion.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-cardinality-monotone",
+      "finite-disjoint-union",
+      "finite-image-cardinality"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Finset.Card",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean"
+      }
+    ]
+  },
+  {
+    "id": "finite-inclusion-exclusion",
+    "title": "Count a union without assuming disjointness",
+    "domain": "Finite sets",
+    "level": "Building block",
+    "summary": "Use the additive inclusion-exclusion identity so overlap is counted explicitly. Avoid subtraction until its natural-number side conditions are clear.",
+    "goals": [
+      "count a union without assuming disjointness"
+    ],
+    "keywords": [
+      "inclusion exclusion",
+      "union",
+      "intersection",
+      "count",
+      "finite sets"
+    ],
+    "prefixes": [
+      "lean-finite-inclusion-exclusion"
+    ],
+    "prerequisites": [
+      "Two finite sets, with no disjointness assumption."
+    ],
+    "strategy": "Use the additive inclusion-exclusion identity so overlap is counted explicitly. Avoid subtraction until its natural-number side conditions are clear.",
+    "steps": [
+      "Use the additive inclusion-exclusion identity so overlap is counted explicitly.",
+      "Avoid subtraction until its natural-number side conditions are clear."
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Count a union without assuming disjointness.\n-- Use the additive inclusion-exclusion identity so overlap is counted explicitly.\ntheorem recipe_finite_inclusion_exclusion (s t : Finset ℕ) : (s ∪ t).card + (s ∩ t).card = s.card + t.card := by\n  -- The additive form avoids truncated natural subtraction.\n  exact Finset.card_union_add_card_inter s t\n",
+    "template": "-- Count a union without assuming disjointness.\n-- Use the additive inclusion-exclusion identity so overlap is counted explicitly.\ntheorem ${1:recipe_finite_inclusion_exclusion} (${2:s} ${3:t} : Finset ℕ) : ($2 ∪ $3).card + ($2 ∩ $3).card = $2.card + $3.card := by\n  -- The additive form avoids truncated natural subtraction.\n  exact Finset.card_union_add_card_inter $2 $3\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, t",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Estimate the intersection term to obtain a bound for the union."
+      }
+    ],
+    "limitations": [
+      "Natural subtraction versions need additional order bookkeeping.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-cardinality-monotone",
+      "finite-disjoint-union",
+      "finite-image-cardinality"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Finset.Card",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean"
+      }
+    ]
+  },
+  {
+    "id": "finite-filter-membership",
+    "title": "Unpack membership in a filtered finite set",
+    "domain": "Finite sets",
+    "level": "Building block",
+    "summary": "Make both constraints of a filtered domain explicit. Use the membership equivalence to build or extract witnesses.",
+    "goals": [
+      "unpack membership in a filtered finite set"
+    ],
+    "keywords": [
+      "filter",
+      "predicate",
+      "membership",
+      "finite sets"
+    ],
+    "prefixes": [
+      "lean-finite-filter-membership"
+    ],
+    "prerequisites": [
+      "A decidable predicate on the finite domain."
+    ],
+    "strategy": "Make both constraints of a filtered domain explicit. Use the membership equivalence to build or extract witnesses.",
+    "steps": [
+      "Make both constraints of a filtered domain explicit.",
+      "Use the membership equivalence to build or extract witnesses."
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Unpack membership in a filtered finite set.\n-- Make both constraints of a filtered domain explicit.\ntheorem recipe_finite_filter_membership (s : Finset ℕ) (P : ℕ → Prop) [DecidablePred P] (n : ℕ) : n ∈ s.filter P ↔ n ∈ s ∧ P n := by\n  -- Membership carries both the original-domain and predicate conditions.\n  exact Finset.mem_filter\n",
+    "template": "-- Unpack membership in a filtered finite set.\n-- Make both constraints of a filtered domain explicit.\ntheorem ${1:recipe_finite_filter_membership} (${2:s} : Finset ℕ) (${3:P} : ℕ → Prop) [DecidablePred $3] (${4:n} : ℕ) : $4 ∈ $2.filter $3 ↔ $4 ∈ $2 ∧ $3 $4 := by\n  -- Membership carries both the original-domain and predicate conditions.\n  exact Finset.mem_filter\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s, P, n",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Replace P with the property defining the objects being counted."
+      }
+    ],
+    "limitations": [
+      "A predicate need not be computationally useful merely because a classical decision instance exists.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-cardinality-monotone",
+      "finite-disjoint-union",
+      "finite-image-cardinality"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Finset.Card",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean"
+      }
+    ]
+  },
+  {
+    "id": "positive-count-witness",
+    "title": "Turn finite nonemptiness into a positive count",
+    "domain": "Finite sets",
+    "level": "Building block",
+    "summary": "Provide a concrete member or a nonemptiness proof. Convert existence into a positive cardinality estimate.",
+    "goals": [
+      "turn finite nonemptiness into a positive count"
+    ],
+    "keywords": [
+      "nonempty",
+      "exists",
+      "positive cardinality",
+      "finite sets"
+    ],
+    "prefixes": [
+      "lean-positive-count-witness"
+    ],
+    "prerequisites": [
+      "Nonemptiness of the finite set."
+    ],
+    "strategy": "Provide a concrete member or a nonemptiness proof. Convert existence into a positive cardinality estimate.",
+    "steps": [
+      "Provide a concrete member or a nonemptiness proof.",
+      "Convert existence into a positive cardinality estimate."
+    ],
+    "imports": [
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Apply the stated theorem or hypothesis with all arguments checked."
+      }
+    ],
+    "example": "-- Turn finite nonemptiness into a positive count.\n-- Provide a concrete member or a nonemptiness proof.\ntheorem recipe_positive_count_witness (s : Finset ℕ) (h : s.Nonempty) : 0 < s.card := by\n  -- A witness rules out the empty finite set.\n  exact Finset.card_pos.mpr h\n",
+    "template": "-- Turn finite nonemptiness into a positive count.\n-- Provide a concrete member or a nonemptiness proof.\ntheorem ${1:recipe_positive_count_witness} (${2:s} : Finset ℕ) (h : $2.Nonempty) : 0 < $2.card := by\n  -- A witness rules out the empty finite set.\n  exact Finset.card_pos.mpr h\n",
+    "adaptations": [
+      {
+        "parameter": "1 · declaration name",
+        "instruction": "Choose a fresh theorem name; the supplied example is a top-level declaration, not a tactic fragment."
+      },
+      {
+        "parameter": "Linked names · s",
+        "instruction": "Tab renames the linked identifiers only. Mathematical changes require adapting the statement and proof together."
+      },
+      {
+        "parameter": "Mathematical adaptation",
+        "instruction": "Use a membership witness from your mathematical construction."
+      }
+    ],
+    "limitations": [
+      "This gives a lower bound of one, not a quantitative abundance estimate.",
+      "Only the displayed default example has the compiled badge. Different parameters, statements or project versions require fresh Lean checking."
+    ],
+    "related": [
+      "finite-cardinality-monotone",
+      "finite-disjoint-union",
+      "finite-image-cardinality"
+    ],
+    "references": [
+      {
+        "label": "Version-pinned Mathlib source: Mathlib.Data.Finset.Card",
+        "url": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Card.lean"
+      }
+    ]
+  }
+]
