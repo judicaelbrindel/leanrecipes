@@ -54,15 +54,16 @@ class ConverterTests(unittest.TestCase):
         self.assertEqual(g['template'].replace('${1:community_demo}', 'community_demo'), g['example'])
         self.assertEqual(g['references'][-1]['url'], event()['issue']['html_url'])
         self.assertNotIn('```', g['example'])
-    def test_full_101_recipe_catalog_validates(self):
+    def test_catalog_grows_by_one_recipe_and_validates(self):
         module.convert(event(), self.root)
         c = json.loads((ROOT / 'generated/catalog.json').read_text())
+        base_count = len(c['guides'])
         c['guides'] += json.loads((self.root / 'data/guides/community-issue-123.json').read_text())
         c['compatibility']['compiled'] = False  # The new fixture has not been Lean-compiled.
         c['paths'] = json.loads((self.root / 'data/paths.json').read_text())
         p = subprocess.run(['node', '-e', 'const c=JSON.parse(require("fs").readFileSync(0,"utf8"));require(process.argv[1]).validateCatalog(c);console.log(c.guides.length)', str(ROOT / 'dist/core.cjs')], input=json.dumps(c), text=True, capture_output=True)
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertEqual(int(p.stdout), 101)
+        self.assertEqual(int(p.stdout), base_count + 1)
     def test_provenance_is_preserved(self):
         module.convert(event(), self.root)
         p = json.loads((self.root / 'contributions/issue-123.json').read_text())
