@@ -52,6 +52,6 @@
   "devDependencies": {
     "@types/node": "22.10.2", "@types/vscode": "1.95.0",
     "@vscode/test-web": "0.0.81", "@vscode/vsce": "4.1.1",
-    "esbuild": "0.28.2", "playwright": "1.65.2", "typescript": "5.7.3"
+    "esbuild": "0.28.2", "playwright": "1.65.2", "typescript": "7.0.2"
   }
 }
