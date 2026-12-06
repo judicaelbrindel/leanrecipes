@@ -112,7 +112,7 @@ async function enableReviewedMerge({ github, context, core }, number) {
 async function publishStatus(args) {
   const { github, context } = args;
   const number = Number(process.env.CANDIDATE_NUMBER), sha = process.env.CANDIDATE_SHA;
-  if (!number || !/^[0-9a-f]{40}$/.test(sha || '')) return;
+  if (!number || !/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(sha || '')) return;
   const pr = (await github.rest.pulls.get({ ...context.repo, pull_number: number })).data;
   if (pr.head.sha !== sha || !allowedChanges(pr, await filesFor(github, context, number), `${context.repo.owner}/${context.repo.repo}`)) throw new Error('Candidate changed; refusing to publish a stale status');
   const ok = process.env.EXTENSION_RESULT === 'success' && process.env.LEAN_RESULT === 'success';

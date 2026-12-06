@@ -29,6 +29,8 @@ jobs:
       sha: ${{ steps.resolve.outputs.sha }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
@@ -54,6 +56,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
           ref: ${{ needs.candidate.outputs.ref }}
           persist-credentials: false
@@ -84,6 +88,8 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
           ref: ${{ needs.candidate.outputs.ref }}
           persist-credentials: false
@@ -115,6 +121,8 @@ jobs:
       issues: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        env:
+          GIT_DEFAULT_HASH: sha256
         with:
           ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
