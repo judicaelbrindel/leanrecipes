@@ -1,0 +1,65 @@
+[
+  {
+    "id": "community-issue-7",
+    "title": "Community workflow smoke test",
+    "domain": "Arithmetic",
+    "level": "Building block",
+    "summary": "Workflow test only, not a proposed catalog addition. Prove that a natural number is at most its successor. Close the resulting test PR without merging.",
+    "goals": [
+      "Workflow test only, not a proposed catalog addition. Prove that a natural number is at most its successor. Close the resulting test PR without merging."
+    ],
+    "keywords": [
+      "community",
+      "workflow",
+      "smoke",
+      "test"
+    ],
+    "prefixes": [
+      "lean-community-issue-7"
+    ],
+    "prerequisites": [
+      "n is a natural number."
+    ],
+    "strategy": "Apply the standard theorem Nat.le_succ directly.",
+    "steps": [
+      "Introduce the natural-number parameter.",
+      "Apply Nat.le_succ to that parameter."
+    ],
+    "imports": [
+      "Mathlib.Tactic"
+    ],
+    "tactics": [
+      {
+        "name": "exact",
+        "why": "Closes the goal using the supplied proof."
+      },
+      {
+        "name": "Nat.le_succ",
+        "why": "States that a natural number is at most its successor."
+      }
+    ],
+    "example": "theorem leanrecipes_workflow_smoke_test (n : Nat) : n ≤ n + 1 := by\n  exact Nat.le_succ n\n",
+    "template": "theorem ${1:leanrecipes_workflow_smoke_test} (n : Nat) : n ≤ n + 1 := by\n  exact Nat.le_succ n\n",
+    "adaptations": [
+      {
+        "parameter": "1 · theorem name",
+        "instruction": "Choose a fresh declaration name."
+      },
+      {
+        "parameter": "Mathematical data (manual edits)",
+        "instruction": "The theorem name may change. Changes to the statement require a new proof and fresh Lean checking."
+      }
+    ],
+    "limitations": [
+      "This is an infrastructure test, not a new mathematical method.",
+      "Do not merge it into the catalog."
+    ],
+    "related": [],
+    "references": [
+      {
+        "label": "Contribution and provenance: issue #7",
+        "url": "https://github.com/judicaelbrindel/leanrecipes/issues/7"
+      }
+    ]
+  }
+]
