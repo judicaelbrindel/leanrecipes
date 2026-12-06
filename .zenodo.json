@@ -5,7 +5,7 @@
   "creators": [{"name": "Brindel, Judicael", "orcid": "0009-0007-4590-9874", "affiliation": "Independent Researcher, Cotonou, Benin"}],
   "license": "mit",
   "access_right": "open",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "keywords": ["Lean 4", "Mathlib", "formalization", "proof recipes", "VS Code"],
   "related_identifiers": [{"identifier": "https://github.com/judicaelbrindel/leanrecipes", "relation": "isSupplementTo", "scheme": "url"}]
 }
