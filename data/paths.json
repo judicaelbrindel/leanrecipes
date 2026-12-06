@@ -113,6 +113,13 @@
           "positive-ratio",
           "minimum-bound"
         ]
+      },
+      {
+        "label": "Community proposal #7",
+        "description": "Community workflow smoke test",
+        "guideIds": [
+          "community-issue-7"
+        ]
       }
     ]
   },
