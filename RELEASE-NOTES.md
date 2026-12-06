@@ -1,15 +1,12 @@
-# LeanRecipes 0.3.0 — Browser host and optional imports
+# LeanRecipes 0.3.1 — Extension icon
 
-- Add a browser-worker entry point alongside the desktop bundle; runtime catalog data is bundled, with no Node filesystem or crypto imports.
-- Register the Lean language identity for example/template editing. Actual proof checking still requires an appropriate Lean environment.
-- Add explicit, default-off automatic imports, with duplicate avoidance, conservative header handling and one Undo group on successful insertion.
-- Add real Microsoft VS Code web-host tests for activation, fuzzy search, example opening, native snippet Tab navigation, automatic imports and Undo.
-- Compile the actual browser-inserted Lucas document with the separate reference Lean CLI.
-- Retain the unchanged 100 recipes and their matching full 0.2.0 Lean-audit evidence.
-- Provide a unified source tree, a transitive npm lockfile, updated CI/release workflows, publication instructions and an actual demo GIF.
+This presentation update adds the existing LeanRecipes PNG icon to the packaged extension metadata, allowing Open VSX and extension lists to show the product logo.
 
-## Status
+- Register `assets/icon-128.png` as the extension icon.
+- Use the approved publisher identity `judicael-brindel`, matching the existing Open VSX 0.3.0 installation.
+- Keep the existing README logo and demonstration GIF.
+- Synchronize version metadata to 0.3.1.
 
-Early release. A full 0.3.0 Windows desktop walkthrough and production registry installation checks remain outstanding. Browser-host capability does not include an in-browser Lean prover. GitHub/Marketplace/Open VSX publication requires the maintainer's authenticated accounts and is not implied by this prepared package.
+There are no changes to proof recipes, mathematical examples, snippets, imports or extension behavior. Existing automated tests remain in place. No new Lean proof compilation is claimed by the preparation of this cosmetic update; unchanged proof inputs retain their previous audit evidence.
 
-Zulip communication is deferred.
+This is a new package version. It does not overwrite the existing 0.3.0 GitHub release or Open VSX package. Publication requires the maintainer to run the authenticated release workflow.

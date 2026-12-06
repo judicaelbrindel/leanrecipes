@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — Extension icon
+
+- Declare the existing 128 × 128 PNG icon in the extension manifest so registries and extension lists can display the LeanRecipes logo.
+- Set the default publisher to the approved `judicael-brindel` namespace, matching the published Open VSX extension identity.
+- Synchronize package, lockfile and citation version metadata.
+- Retain the existing presentation logo and demonstration GIF; no new illustrative content is fabricated.
+- No changes to extension behavior, proof recipes, imports, snippets or mathematical examples.
+
 ## Repository preparation — community governance (no new runtime version)
 
 - Add CFF/Zenodo citation metadata, a structured recipe Issue Form and a data-only converter with provenance.
