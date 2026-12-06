@@ -287,8 +287,8 @@ The concept, the idea, the methodological rigor, the scope and the editorial rul
 > Brindel, J. (2026). *On the Gap Between Perfect Squares and the Nearest Prime Below: A Revised Logarithmic Bound Conjecture*. Zenodo. [https://doi.org/10.5281/zenodo.24507753](https://doi.org/10.5281/zenodo.24507753)
  
 **AI assistance**
- 
-- **Academia's Co-scientist** — implementation (TypeScript and Lean code).
+
+- **Academia Co-scientist** — TypeScript implementation, Lean examples and methodological guides, automated testing and proof-audit scripts, GitHub CI configuration and troubleshooting, VSIX packaging, source archives, and technical documentation.
 - **Claude (Anthropic)** — technical proofreading and formatting.
  
 To cite LeanRecipes, see [CITATION.cff](CITATION.cff). Please cite the archived software version you used.
