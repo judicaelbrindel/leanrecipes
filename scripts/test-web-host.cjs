@@ -32,13 +32,29 @@ async function ready(){const deadline=Date.now()+180000;while(Date.now()<deadlin
    throw new Error('LeanRecipes webview did not load.');
   });
   await check('all catalog recipes visible',async()=>{const count=require(path.join(root,'generated/catalog.json')).guides.length;await view.locator('.result').nth(count-1).waitFor();assert.equal(await view.locator('.result').count(),count);});
+  // Host commands cross the webview/extension-host boundary asynchronously.
+  // An existing focused editor is not evidence that a requested edit has finished.
+  await view.evaluate(()=>{
+   window.__leanrecipesTestFeedback=[];
+   window.addEventListener('message',event=>{
+    const m=event.data;
+    if(m?.type==='feedback'&&typeof m.text==='string')window.__leanrecipesTestFeedback.push({text:m.text,error:m.error});
+   });
+  });
+  const performAndWait=async(action,prefix)=>{
+   const from=await view.evaluate(()=>window.__leanrecipesTestFeedback.length);
+   await action();
+   const handle=await view.waitForFunction(({from,prefix})=>window.__leanrecipesTestFeedback.slice(from).find(m=>m.error===true||m.text.startsWith(prefix))||false,{from,prefix},{timeout:30000,polling:25});
+   const feedback=await handle.jsonValue();await handle.dispose();
+   assert.equal(feedback.error,false,feedback.text);
+  };
   // Widen the sidebar using its real workbench sash, without changing app data.
   await page.mouse.move(350,450);await page.mouse.down();await page.mouse.move(650,450,{steps:15});await page.mouse.up();
   await snap('01-library');
   await view.locator('#search').fill('primalty certficate');
   await check('real-host fuzzy search selects Lucas guide',async()=>assert.match(await view.locator('article h2').innerText(),/Lucas/));
   await snap('02-search');
-  await view.getByRole('button',{name:'Open complete example',exact:true}).click();
+  await performAndWait(()=>view.getByRole('button',{name:'Open complete example',exact:true}).click(),'Complete example opened with imports.');
   const focused=()=>page.locator('.monaco-editor.focused textarea').first();
   await check('complete example opens in a real Lean-mode editor',async()=>{await focused().waitFor();await page.getByRole('button',{name:/Lean 4/}).first().waitFor();});
   const clipboard=()=>page.evaluate(()=>navigator.clipboard.readText());
@@ -47,8 +63,8 @@ async function ready(){const deadline=Date.now()+180000;while(Date.now()<deadlin
   await check('complete example includes exact imports and certificate',async()=>{const text=await copy();assert(text.startsWith('import Mathlib.Tactic.Primality'));assert(text.includes('primeFactors := [2]'));});
   await page.keyboard.press('Backspace');await snap('03-target');
   await check('automatic imports start disabled',async()=>assert.equal(await view.locator('#auto-imports').isChecked(),false));
-  await view.locator('#auto-imports').check();
-  await view.getByRole('button',{name:'Insert template into .lean',exact:true}).click();
+  await performAndWait(()=>view.locator('#auto-imports').check(),'Automatic imports enabled.');
+  await performAndWait(()=>view.getByRole('button',{name:'Insert template into .lean',exact:true}).click(),'Template inserted.');
   await check('native snippet activates first tabstop',async()=>{await focused().waitFor();assert.equal(await copy(),'certified_prime');});
   await snap('04-insert');
   await page.keyboard.press('Tab');
@@ -59,15 +75,15 @@ async function ready(){const deadline=Date.now()+180000;while(Date.now()<deadlin
   await page.keyboard.press('Control+z');
   await check('one Undo removes both import and snippet',async()=>{await page.waitForFunction(()=>[...document.querySelectorAll('.monaco-editor.focused .view-lines')].some(e=>!e.textContent.replace(/\s|\u00a0/g,'')));});
   // Insert a second time after undo: catches stale target/selection handling.
-  await view.getByRole('button',{name:'Insert template into .lean',exact:true}).click();
+  await performAndWait(()=>view.getByRole('button',{name:'Insert template into .lean',exact:true}).click(),'Template inserted.');
   await focused().waitFor();await page.keyboard.press('Escape');await page.keyboard.press('Control+a');
-  await check('insertion still works after undo with no duplicate imports',async()=>{const text=await copy();assert.equal((text.match(/import Mathlib.Tactic.Primality/g)||[]).length,1);});
+  await check('insertion still works after undo with no duplicate imports',async()=>{const text=await copy();assert.equal((text.match(/import Mathlib.Tactic.Primality/g)||[]).length,1);assert.equal((text.match(/theorem certified_prime/g)||[]).length,1);assert(text.includes('primeFactors := [2]'));});
   await page.keyboard.press('ArrowRight');await page.keyboard.press('Enter');
-  await view.getByRole('button',{name:'Insert template into .lean',exact:true}).click();
+  await performAndWait(()=>view.getByRole('button',{name:'Insert template into .lean',exact:true}).click(),'Template inserted.');
   await focused().waitFor();await page.keyboard.press('Escape');await page.keyboard.press('Control+a');
   await check('repeated insertion does not duplicate an existing import',async()=>{const text=await copy();assert.equal((text.match(/import Mathlib.Tactic.Primality/g)||[]).length,1);assert.equal((text.match(/theorem certified_prime/g)||[]).length,2);});
   await page.keyboard.press('ArrowRight');
-  await view.locator('#auto-imports').uncheck();
+  await performAndWait(()=>view.locator('#auto-imports').uncheck(),'Automatic imports disabled.');
   await check('automatic imports can be disabled in the real host',async()=>assert.equal(await view.locator('#auto-imports').isChecked(),false));
   const result={testedAt:started,completedAt:new Date().toISOString(),passed:checks.length,checks,scope:'Real Microsoft VS Code web workbench and browser-worker extension host, Chromium headless. No Lean proof checker executed. The repeated theorem name tests editing only, not validity of the adapted document.',vscodeCommit:commit,notes};
   fs.writeFileSync(path.join(root,'verification/web-host-results.json'),JSON.stringify(result,null,2)+'\n');
