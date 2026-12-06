@@ -59,10 +59,18 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:ui
       - run: npm run test:web
-      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
-        with:
-          lake-package-directory: lean-tests
-      - run: lake -d lean-tests env node scripts/test-lean.cjs
+      - name: Initialize pinned Lean and Mathlib
+        working-directory: lean-tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh | sh -s -- -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/lake" update
+          "$HOME/.elan/bin/lake" exe cache get
+          "$HOME/.elan/bin/lake" build
+      - run: lake env node "$GITHUB_WORKSPACE/scripts/test-lean.cjs"
+        working-directory: lean-tests
       - run: npm run build
       - run: mkdir -p artifacts && node scripts/package.cjs "artifacts/leanrecipes-$(node -p 'require("./package.json").version').vsix"
       - run: python3 scripts/archive.py artifacts
