@@ -1,0 +1,28 @@
+PASS import planner: empty document
+PASS import planner: duplicate requests deduplicated
+PASS import planner: existing import retained
+PASS import planner: multiple modules on one line recognized
+PASS import planner: public imports recognized
+PASS import planner: meta imports recognized
+PASS import planner: public meta imports recognized
+PASS import planner: commented import not treated as real
+PASS import planner: nested comments masked
+PASS import planner: copyright remains first
+PASS import planner: documentation remains attached to theorem
+PASS import planner: module docs not consumed
+PASS import planner: module header preserved
+PASS import planner: prelude preserved
+PASS import planner: new import after last existing import
+PASS import planner: header without final newline
+PASS import planner: CRLF retained
+PASS import planner: BOM remains first
+PASS import planner: Unicode module name recognized
+PASS import planner: trailing multi-line comment is rejected safely
+PASS import planner: ambiguous escaped module rejected
+PASS import planner: unterminated initial comment rejected
+PASS import planner: invalid bundled module name rejected
+PASS import planner: does not mistake body strings for import header
+PASS import planner: unchanged theorem body after planning
+PASS import planner: idempotent repeated application
+
+26 import-planner checks passed.

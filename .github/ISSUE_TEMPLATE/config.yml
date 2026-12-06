@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contribution and governance guide
+    url: https://github.com/judicaelbrindel/leanrecipes/blob/main/GOVERNANCE.md
+    about: Review the recipe criteria, verification boundaries and maintainer responsibilities.

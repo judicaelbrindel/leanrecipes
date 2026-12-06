@@ -1,54 +1,50 @@
 # Architecture
 
-## Runtime
+## Source tree
 
-```text
-Bundled JSON guides
-    ↓ build-time validation + generation
-catalog.json + lean.code-snippets + Lean test modules
-    ↓
-TypeScript extension host ── whitelisted messages ── Vanilla DOM webview
-    │                                                 │
-    ├─ VS Code QuickPick                              ├─ local intent search
-    ├─ clipboard imports                              ├─ four-section guide
-    ├─ untitled full example                          └─ text-based highlighting
-    └─ TextEditor.insertSnippet
-```
+- `data/guides/`: 100 source-of-truth recipes in 11 domain files.
+- `data/paths.json`: 11 objective paths and explicit answer-to-recipe routes.
+- `data/compatibility.json`: pinned proof environment.
+- `src/core.ts`: schemas/semantic checks, deterministic fuzzy retrieval and snippet default expansion.
+- `src/imports.ts`: pure conservative import planner; no editor or filesystem dependencies.
+- `src/extension.ts`: shared desktop/browser extension logic, secure webview, target tracking, settings, clipboard and native insertion through VS Code APIs.
+- `web/main.ts`: webview UI, local state and whitelisted messages.
+- `generated/`: catalog and native snippets derived from the JSON guides.
+- `dist/extension.js`: desktop CommonJS bundle.
+- `dist/web-extension.js`: browser-worker CommonJS bundle, externalizing only `vscode`.
+- `dist/webview.js`: renderer script.
+- `lean-tests/`: generated Lean modules and pinned Lake project.
+- `scripts/`: generation, tests, packaging and root-layout source archiving.
+- `.github/workflows/`: validation and manual release/publication automation.
 
-There is no runtime database, AI, server, terminal invocation, network access or npm dependency. The extension delegates proof checking to the user's Lean environment; it neither implements a prover nor queries the Lean language server.
+No `P1`, `P2`, or `P3` folders belong in a development checkout. An existing repository is not reorganized until its owner applies these files with write access.
 
-## Files
+## Desktop and web runtime
 
-- `src/core.ts`: data types, validation, Unicode/accent normalization, ranked search and restricted snippet expansion.
-- `src/extension.ts`: VS Code commands, secure WebviewView, target tracking and native snippet insertion.
-- `web/main.ts`: accessible search/guide UI, state restoration and fixed action messages.
-- `media/`: local styles and Activity Bar icon.
-- `data/guides/`: 100 source-of-truth recipes grouped in 11 domain JSON files.
-- `data/paths.json`: 11 local objective paths, questions and answer-to-guide routes.
-- `data/compatibility.json`: Lean version and exact Mathlib revision.
-- `scripts/generate.cjs`: validation and generation; derives compilation status from a matching report.
-- `generated/`: packaged catalog and native snippets.
-- `lean-tests/`: reproducible Lean project; examples generated from catalog defaults.
-- `verification/`: raw evidence, included in the source archive but not needed at runtime.
+Both entry points bundle the same catalog JSON at build time. Runtime code uses the VS Code API and Web Crypto, not Node `fs`/`crypto`. The browser entry is actually compiled for the browser and tested in a real web-worker host. Language identity registration allows `.lean` editing without installing a language server, but does not implement Lean checking or syntax highlighting.
 
-## Search
+No subprocess, network client, server, AI request or workspace scan is part of the extension runtime. Development tests and Microsoft's browser workbench are separate programs with different behavior.
 
-The search is a small dependency-free fuzzy matcher. It weights exact tokens in titles, goals and keywords more strongly than explanation text, supports prefix matches and bounded Levenshtein distance for sufficiently long words, drops common English stopwords, and rejects queries with fewer than half their tokens matched. Domain filtering is exact. Search length and token count are bounded.
+## Safe webview boundary
 
-This retrieves editorially authored guides. It does not parse mathematical notation, infer theorem hypotheses, generate new proofs or provide calibrated relevance probabilities. A broad query can return several methods; an uncovered objective receives an explicit empty result. The objective chooser implements explicit local clarification paths. Each answer selects a curated subset of guide IDs; manual search exits guided mode. These are editorial routes, not inferred mathematical diagnoses.
+The webview has nonce-authorized external scripts, limited local resource roots and a CSP disabling runtime connections. Catalog strings are rendered as text, not interpreted as HTML. Actions contain a whitelisted action and bundled recipe ID; the host never accepts arbitrary inserted code from webview payloads. The settings message accepts only a boolean.
 
-## Insertion contract
+## Insertion and optional imports
 
-Only a bundled guide ID is accepted from the webview. The host looks up the template; it never accepts arbitrary proof code in an action message. The current Lean editor, or the last remembered open Lean editor, is the target. The filename is shown in the view. VS Code receives the original SnippetString with linked tabstops, selection and undo boundaries. A changed document version aborts insertion; a nonempty selection requires explicit confirmation. No import or other file is silently modified.
+The host remembers the last open Lean editor. It captures document version, selection and offsets, obtains consent before replacing a selection, and rechecks the version before editing. A per-provider guard prevents overlapping insertion actions.
 
-The initial templates insert top-level declarations only. Context-sensitive proof-fragment insertion and automatic import placement are intentionally out of scope.
+Automatic imports are disabled by default. The planner operates on the header, masks nested comments, recognizes explicit import lines and refuses ambiguous headers. It never reorders/deletes imports or infers transitive coverage. The user must insert after the header. Added imports shift the saved snippet range explicitly.
 
-## Verification boundary
+On the successful path, an editor edit with no trailing undo stop and a snippet insertion with no leading undo stop form one Undo group; real-host tests verify this. Failure after import insertion is reported explicitly with undo instructions rather than falsely claiming atomic rollback.
 
-All 100 default examples plus imports are compiled, and theorem axioms are checked against the explicit standard allowlist. Six invalid adaptations must fail. Their SHA-256 digests connect the saved report to the generated catalog badge. This protects against stale evidence during ordinary edits, not an adversary forging a JSON report. Changed substitutions, old Mathlib versions and different project options are outside that guarantee.
+The checkbox writes workspace settings when a workspace is open, otherwise user settings. Native snippet tabstops are handled by VS Code.
 
-TypeScript checks validate types; mock-host tests validate message/action logic; browser tests exercise the built webview. None replaces the remaining real VS Code desktop smoke test. The build/test scripts can use subprocesses and a loopback server during development; they are excluded from the VSIX.
+## Verification boundaries
 
-## Expansion path
+A compiled badge matches exact example/import digests against the saved Lean audit and pinned versions. It is not a certificate of arbitrary edits or an independent signed attestation. The unchanged 100-example evidence is retained from 0.2.0, with separate 0.3.0 digest checks and a fresh compilation of the actual browser-inserted Lucas document.
 
-Add deeper, independently tested workflows first: explicit certificates with documented input formats, function-specific analytic estimates with side conditions, and reusable proof architectures. Keep each guide's mathematical contract explicit. Avoid growing a large unreviewed tactic dump or claiming universal natural-language understanding.
+See `TESTING.md` for real-vs-mocked host distinctions and remaining desktop checks.
+
+## Community automation (repository only)
+
+`scripts/issue_to_recipe.py` converts a triaged Issue Form into JSON and provenance data without executing Lean. `scripts/community-github.cjs` implements restricted PR preparation, explicit verification dispatch, current-head status/approval gates and stable dependency proposals. Privileged jobs check out trusted default-branch code; candidate execution is isolated in read-only jobs without shared GitHub caches. A separate `workflow_run` handler publishes ordinary PR verification status from GitHub job metadata, not candidate artifacts. Installed extension runtime behavior is unchanged. See `GOVERNANCE.md` for activation requirements, review delegation, DOI boundaries and branch protection.

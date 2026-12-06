@@ -1,0 +1,31 @@
+ INFO  Files included in the VSIX:
+leanrecipes-0.3.0.vsix
+├─ [Content_Types].xml 
+├─ extension.vsixmanifest 
+└─ extension/
+   ├─ CATALOG.md [26.05 KB]
+   ├─ LICENSE.txt [1.05 KB]
+   ├─ RELEASE-NOTES.md [1.29 KB]
+   ├─ THIRD_PARTY_NOTICES.md [1.69 KB]
+   ├─ changelog.md 
+   ├─ package.json [2.8 KB]
+   ├─ readme.md 
+   ├─ data/
+   │  ├─ compatibility.json [0.32 KB]
+   │  ├─ paths.json [13.27 KB]
+   │  └─ guides/ (11 files) [318.94 KB]
+   ├─ dist/
+   │  ├─ extension.js [365.45 KB]
+   │  ├─ web-extension.js [365.32 KB]
+   │  └─ webview.js [13.87 KB]
+   ├─ generated/
+   │  ├─ catalog.json [347.43 KB]
+   │  └─ lean.code-snippets [80.3 KB]
+   └─ media/
+      ├─ demo.gif [408.95 KB]
+      ├─ icon.svg [0.3 KB]
+      └─ styles.css [5.13 KB]
+
+=> Run vsce ls --tree to see all included files.
+
+ DONE  Packaged: /home/sprite/workspace/co-scientist-outputs/Extension VS Code de modèles de preuves Lean 4/leanrecipes-0.3.0.vsix (30 files, 637.05 KB)

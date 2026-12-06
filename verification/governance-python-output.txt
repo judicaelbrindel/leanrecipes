@@ -1,0 +1,31 @@
+test_crlf_accepted (__main__.ConverterTests.test_crlf_accepted) ... ok
+test_explicit_references (__main__.ConverterTests.test_explicit_references) ... ok
+test_full_101_recipe_catalog_validates (__main__.ConverterTests.test_full_101_recipe_catalog_validates) ... ok
+test_heading_inside_lean_fence_not_a_form_field (__main__.ConverterTests.test_heading_inside_lean_fence_not_a_form_field) ... ok
+test_metadata_consistent (__main__.ConverterTests.test_metadata_consistent) ... ok
+test_no_overwriting (__main__.ConverterTests.test_no_overwriting) ... ok
+test_provenance_is_preserved (__main__.ConverterTests.test_provenance_is_preserved) ... ok
+test_reject_anonymous_example (__main__.ConverterTests.test_reject_anonymous_example) ... ok
+test_reject_duplicate_heading (__main__.ConverterTests.test_reject_duplicate_heading) ... ok
+test_reject_issue_path_traversal (__main__.ConverterTests.test_reject_issue_path_traversal) ... ok
+test_reject_malformed_tactics (__main__.ConverterTests.test_reject_malformed_tactics) ... ok
+test_reject_missing_field (__main__.ConverterTests.test_reject_missing_field) ... ok
+test_reject_missing_import (__main__.ConverterTests.test_reject_missing_import) ... ok
+test_reject_multiple_theorems (__main__.ConverterTests.test_reject_multiple_theorems) ... ok
+test_reject_non_https_reference (__main__.ConverterTests.test_reject_non_https_reference) ... ok
+test_reject_non_mathlib_import (__main__.ConverterTests.test_reject_non_mathlib_import) ... ok
+test_reject_oversized_body (__main__.ConverterTests.test_reject_oversized_body) ... ok
+test_reject_shortcuts (__main__.ConverterTests.test_reject_shortcuts) ... ok
+test_reject_snippet_injection (__main__.ConverterTests.test_reject_snippet_injection) ... ok
+test_reject_unchecked_license (__main__.ConverterTests.test_reject_unchecked_license) ... ok
+test_reject_unclosed_fence (__main__.ConverterTests.test_reject_unclosed_fence) ... ok
+test_reject_unknown_heading (__main__.ConverterTests.test_reject_unknown_heading) ... ok
+test_reject_unknown_route (__main__.ConverterTests.test_reject_unknown_route) ... ok
+test_reject_wrong_issue_url (__main__.ConverterTests.test_reject_wrong_issue_url) ... ok
+test_shell_payload_is_only_data (__main__.ConverterTests.test_shell_payload_is_only_data) ... ok
+test_valid_conversion_and_exact_default (__main__.ConverterTests.test_valid_conversion_and_exact_default) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.191s
+
+OK

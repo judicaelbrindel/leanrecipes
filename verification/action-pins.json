@@ -1,0 +1,7 @@
+{
+  "actions/checkout@v4": "11d5960a326750d5838078e36cf38b85af677262",
+  "actions/setup-node@v4": "49933ea5288caeca8642d1e84afbd3f7d6820020",
+  "actions/upload-artifact@v4": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+  "actions/github-script@v7": "f28e40c7f34bde8b3046d885e986cb6290c5673b",
+  "leanprover/lean-action@v1": "ba3fdfe5c4476c925da13bf11a005ddb47e47aee"
+}

@@ -2,6 +2,10 @@
 
 The unit of contribution is a **goal → method → documented template → adaptation contract**, not an isolated tactic example.
 
+## Submit without Git or TypeScript
+
+Use the **Propose a Lean 4 recipe** Issue Form. Explain the proof and adaptation obligations in English and include complete Lean code. A maintainer can triage the issue into a testable PR; no arbitrary issue is merged or executed automatically. See `GOVERNANCE.md` for supported layouts, provenance and review requirements.
+
 ## Add a guide
 
 1. Add an array containing one or more guides to `data/guides/<topic>.json`. Files can be grouped by domain or split by objective; the loader merges them in filename order.
@@ -26,6 +30,7 @@ The initial catalog deliberately rejects nested placeholders, choices, transform
 ## Verification workflow
 
 ```sh
+npm ci
 npm run build
 lake -d lean-tests update
 lake -d lean-tests exe cache get
@@ -35,6 +40,7 @@ npm run build
 npm run check
 npm test
 npm run test:ui
+npm run test:web
 ```
 
 Keep `verification/lean-results.json` and generated files in the PR. The compilation badge is recalculated from the report and exact example/import digests. A stale report cannot confer a matching badge after proof text changes. The badge is evidence recorded by the project, not an independent signed certificate.
@@ -52,4 +58,4 @@ The Lean script compares the toolchain and Mathlib revision, compiles each defau
 
 ## Feature contributions
 
-Runtime must remain local: no telemetry, remote knowledge fetches, paid APIs or automatic command execution. New webview actions must be explicitly whitelisted and tested. User-controlled guide directories, certificate-file parsing, tactic-fragment templates, project compatibility detection and automatic import edits are not currently implemented; propose their trust and UX contracts before adding them.
+Runtime must remain local: no telemetry, remote knowledge fetches, paid APIs or automatic command execution. New webview actions must be explicitly whitelisted and tested. Both runtime bundles must stay browser-compatible through VS Code APIs; do not introduce Node dependencies into the shared entry point. Automatic imports are implemented as an explicit default-off feature: preserve the conservative header checks, selection/version protections and real-host Undo test. User-controlled guide directories, arbitrary certificate parsing, tactic-fragment templates and project compatibility detection remain unimplemented; propose their trust and UX contracts before adding them.

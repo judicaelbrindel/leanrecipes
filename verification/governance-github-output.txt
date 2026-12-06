@@ -1,0 +1,35 @@
+PASS governance: restricted recipe diff accepted
+PASS governance: workflow injection rejected
+PASS governance: foreign head rejected
+PASS governance: renames rejected
+PASS governance: deletions rejected
+PASS governance: missing file pagination detected
+PASS governance: existing guide overwrite rejected
+PASS governance: unrestricted branch rejected
+PASS governance: restricted maintenance diff accepted
+PASS governance: same-head human approval accepted
+PASS governance: outdated approval rejected
+PASS governance: outsider approval rejected
+PASS governance: self approval rejected
+PASS governance: bot approval rejected
+PASS governance: changes requested blocks approval
+PASS governance: dismissal removes approval
+PASS governance: newer stable toolchain accepted
+PASS governance: same toolchain allowed for revision comparison
+PASS governance: older toolchain rejected
+PASS governance: prerelease toolchain rejected
+PASS governance: auto-merge off by default
+PASS governance: merge is bound to the exact approved head SHA
+PASS governance: pending repository requirements queue protected auto-merge
+PASS governance: head conflict never merges or queues
+PASS governance: no approval means no merge
+PASS governance: old approval means no merge
+PASS governance: failed verification means no merge
+PASS governance: untrusted status creator rejected
+PASS governance: bot cannot approve itself
+PASS governance: resolver binds the exact head SHA
+PASS governance: resolver rejects extra modified files
+PASS governance: failed Lean job cannot post success
+PASS governance: stale verification is never posted
+
+33 governance/API-policy checks passed.

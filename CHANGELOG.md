@@ -1,5 +1,26 @@
 # Changelog
 
+## Repository preparation — community governance (no new runtime version)
+
+- Add CFF/Zenodo citation metadata, a structured recipe Issue Form and a data-only converter with provenance.
+- Add restricted bot PR verification dispatch, isolated read-only test jobs, trusted status publication and optional human-approved, commit-bound recipe merging (off by default).
+- Add stable Mathlib/Lean proposal monitoring, technical Dependabot updates, CODEOWNERS and governance guidance.
+- Retain the 100 reference recipes while allowing catalog growth in tests; validate a 101-recipe structural fixture.
+- Pin workflow actions to verified upstream commits and target GitHub release tags at the tested workflow commit.
+- Add 70 local governance/converter/API-simulation checks. No remote workflow, merge, DOI deposit or publication is claimed.
+- Leave the installed 0.3.0 runtime, catalog and proof examples unchanged; no full Lean recompilation is performed for this repository-only update.
+
+## 0.3.0 — Browser host and optional imports
+
+- Add a browser entry point and bundled runtime catalog without Node filesystem/crypto dependencies.
+- Register the Lean language identity for editing; proof checking remains separate.
+- Add default-off automatic imports with conservative header parsing, exact duplicate avoidance, shifted snippet ranges and one normal Undo group.
+- Pass 13 real VS Code browser-host checks, including native snippet tabstops and Undo; compile the actual inserted Lucas document using the separate reference Lean CLI.
+- Add 26 import-planner checks, expand each mocked host to 30 checks and standalone webview tests to 20.
+- Keep all 100 mathematical examples unchanged and verify their saved full-audit digests.
+- Add a pinned transitive lockfile, packaging dependency fix, actual demo GIF, unified root-layout source ZIP and CI/manual publication workflows.
+- Defer Zulip communication; account-level publication and a full new Windows walkthrough remain pending.
+
 ## 0.2.0 — Curated-100 edition
 
 - Expand the local knowledge base from 5 to exactly 100 recipes in 11 domains.

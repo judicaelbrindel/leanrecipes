@@ -16,3 +16,9 @@ TESTING.md
 **/*.vsix
 **/*.map
 dist/core.cjs
+dist/imports.cjs
+test-host/**
+ci-templates/**
+package-lock.json
+PUBLISHING.md
+**/*.zip

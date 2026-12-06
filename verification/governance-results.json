@@ -1,0 +1,30 @@
+{
+  "targetedChecks": 70,
+  "converterChecks": 26,
+  "apiPolicyChecks": 33,
+  "integrationSimulations": 11,
+  "browserWebviewChecks": 20,
+  "unchangedRuntimeAssetSHA256": {
+    "dist/extension.js": "266ff7d10d9c176c1ebc167a721eb772f565bc36d8e2e65f13a1e9646557f5e0",
+    "dist/web-extension.js": "9b56f0b4e4feea2b5d8f34ce92d63b5878ef3dd3498b091c8bc952712a5b54df",
+    "dist/webview.js": "0e253684f38810ac6b85d1a0dcc9474f0d9f78f412dd24c6e1c92694da0db110",
+    "generated/catalog.json": "158359af5f9b57c5e7aa8f658f2fd12e1de81067fe74f63d9cbcc162445ce88d",
+    "generated/lean.code-snippets": "1892e66bcc274ee6ad5fef87365f0e6332ac93acbfddd84e02fb00ef76f7cab9"
+  },
+  "referenceExamplesUnchanged": 100,
+  "newFullLeanRun": false,
+  "newRealHostRun": false,
+  "realHostEvidenceRetained": 13,
+  "githubWritesPerformed": false,
+  "githubWorkflowsExecuted": false,
+  "zenodoDepositPerformed": false,
+  "registryPublicationPerformed": false,
+  "autoMergeDefault": "off",
+  "readOnlyUpstreamProbe": {
+    "release": "https://api.github.com/repos/leanprover-community/mathlib4/releases/latest",
+    "tag": "v4.36.0",
+    "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "matchesCurrentPin": true
+  },
+  "scope": "Local tests, mock API operations and read-only upstream checks. Deployment and account configuration remain pending."
+}

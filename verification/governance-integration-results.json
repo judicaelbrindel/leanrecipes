@@ -1,0 +1,17 @@
+{
+  "passed": 11,
+  "checks": [
+    "ordinary PR status uses completed job metadata",
+    "Markdown-only PR recognizes intentional skips",
+    "code PR cannot pass with skipped proof jobs",
+    "stale ordinary PR run is ignored",
+    "wrong workflow identity is refused",
+    "form conversion opens only a data PR and explicitly dispatches CI",
+    "outsider cannot trigger privileged conversion",
+    "stable Mathlib target and its matching Lean create a test PR",
+    "older Lean release cannot rewrite pins",
+    "backwards same-toolchain revision cannot rewrite pins",
+    "maintenance failure issue is deduplicated"
+  ],
+  "scope": "Local API simulations with disposable filesystem fixtures. No remote operation or submitted proof was executed."
+}

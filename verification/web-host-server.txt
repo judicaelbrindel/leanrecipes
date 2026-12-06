@@ -1,0 +1,6 @@
+@vscode/test-web: 0.0.81
+Serving dev extensions from /tmp/leanrecipes-v030
+Listening on http://localhost:3019
+Using ESM loader: true
+Using ESM loader: true
+[0mGET /static/devextensions/package.nls.json [33m404[0m 6.781 ms - 9[0m

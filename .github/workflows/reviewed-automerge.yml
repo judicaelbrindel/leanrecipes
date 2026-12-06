@@ -1,0 +1,24 @@
+name: Enable reviewed recipe auto-merge
+on:
+  pull_request_review:
+    types: [submitted]
+permissions: {}
+jobs:
+  enable:
+    if: github.event.review.state == 'approved' && vars.LEANRECIPES_REVIEWED_AUTOMERGE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      statuses: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          LEANRECIPES_REVIEWED_AUTOMERGE: ${{ vars.LEANRECIPES_REVIEWED_AUTOMERGE }}
+        with:
+          script: await require('./scripts/community-github.cjs').enableReviewedMerge({github, context, core}, context.payload.pull_request.number)

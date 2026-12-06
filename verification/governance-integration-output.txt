@@ -1,0 +1,13 @@
+PASS governance integration: ordinary PR status uses completed job metadata
+PASS governance integration: Markdown-only PR recognizes intentional skips
+PASS governance integration: code PR cannot pass with skipped proof jobs
+PASS governance integration: stale ordinary PR run is ignored
+PASS governance integration: wrong workflow identity is refused
+PASS governance integration: form conversion opens only a data PR and explicitly dispatches CI
+PASS governance integration: outsider cannot trigger privileged conversion
+PASS governance integration: stable Mathlib target and its matching Lean create a test PR
+PASS governance integration: older Lean release cannot rewrite pins
+PASS governance integration: backwards same-toolchain revision cannot rewrite pins
+PASS governance integration: maintenance failure issue is deduplicated
+
+11 governance integration checks passed.

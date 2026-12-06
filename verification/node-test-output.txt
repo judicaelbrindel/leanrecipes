@@ -1,0 +1,361 @@
+PASS catalog validation
+PASS search: verify a primality certificate
+PASS search: primalty certficate
+PASS search: nombre premier
+PASS search: primalité
+PASS search: positive denominator
+PASS search: rational inequality
+PASS search: induction recurrence
+PASS search: récurrence
+PASS search: exponential estimate
+PASS search: finite exhaustive computation
+PASS unknown objective has no fabricated answer
+PASS domain filter
+PASS reference collection retained and community growth allowed
+PASS reference objective paths retained and growth allowed
+PASS workflow routes refer to existing recipes
+PASS unknown workflow target is rejected
+PASS empty query lists all guides
+PASS normalization
+PASS edit distance
+PASS snippet defaults and mirrors
+PASS unbound mirror rejected
+PASS unsupported variable rejected
+PASS unsupported transform rejected
+PASS conflicting defaults rejected
+PASS duplicate IDs rejected
+PASS unknown related guide rejected
+PASS proof holes rejected
+PASS defaults reproduce example: lucas-primality-certificate
+PASS generated snippet matches guide: lucas-primality-certificate
+PASS executable example matches guide: lucas-primality-certificate
+PASS defaults reproduce example: concrete-primality
+PASS generated snippet matches guide: concrete-primality
+PASS executable example matches guide: concrete-primality
+PASS defaults reproduce example: composite-factor
+PASS generated snippet matches guide: composite-factor
+PASS executable example matches guide: composite-factor
+PASS defaults reproduce example: divisibility-witness
+PASS generated snippet matches guide: divisibility-witness
+PASS executable example matches guide: divisibility-witness
+PASS defaults reproduce example: divisibility-transitivity
+PASS generated snippet matches guide: divisibility-transitivity
+PASS executable example matches guide: divisibility-transitivity
+PASS defaults reproduce example: modular-remainder
+PASS generated snippet matches guide: modular-remainder
+PASS executable example matches guide: modular-remainder
+PASS defaults reproduce example: zmod-polynomial
+PASS generated snippet matches guide: zmod-polynomial
+PASS executable example matches guide: zmod-polynomial
+PASS defaults reproduce example: even-witness
+PASS generated snippet matches guide: even-witness
+PASS executable example matches guide: even-witness
+PASS defaults reproduce example: odd-witness
+PASS generated snippet matches guide: odd-witness
+PASS executable example matches guide: odd-witness
+PASS defaults reproduce example: gcd-certificate
+PASS generated snippet matches guide: gcd-certificate
+PASS executable example matches guide: gcd-certificate
+PASS defaults reproduce example: bezout-certificate
+PASS generated snippet matches guide: bezout-certificate
+PASS executable example matches guide: bezout-certificate
+PASS defaults reproduce example: prime-divides-product
+PASS generated snippet matches guide: prime-divides-product
+PASS executable example matches guide: prime-divides-product
+PASS defaults reproduce example: finite-computation-certificate
+PASS generated snippet matches guide: finite-computation-certificate
+PASS executable example matches guide: finite-computation-certificate
+PASS defaults reproduce example: finite-residue-certificate
+PASS generated snippet matches guide: finite-residue-certificate
+PASS executable example matches guide: finite-residue-certificate
+PASS defaults reproduce example: prime-list-certificate
+PASS generated snippet matches guide: prime-list-certificate
+PASS executable example matches guide: prime-list-certificate
+PASS defaults reproduce example: boolean-list-soundness
+PASS generated snippet matches guide: boolean-list-soundness
+PASS executable example matches guide: boolean-list-soundness
+PASS defaults reproduce example: bounded-case-enumeration
+PASS generated snippet matches guide: bounded-case-enumeration
+PASS executable example matches guide: bounded-case-enumeration
+PASS defaults reproduce example: sos-certificate-transfer
+PASS generated snippet matches guide: sos-certificate-transfer
+PASS executable example matches guide: sos-certificate-transfer
+PASS defaults reproduce example: periodic-finite-transfer
+PASS generated snippet matches guide: periodic-finite-transfer
+PASS executable example matches guide: periodic-finite-transfer
+PASS defaults reproduce example: derivative-addition
+PASS generated snippet matches guide: derivative-addition
+PASS executable example matches guide: derivative-addition
+PASS defaults reproduce example: derivative-product
+PASS generated snippet matches guide: derivative-product
+PASS executable example matches guide: derivative-product
+PASS defaults reproduce example: derivative-chain
+PASS generated snippet matches guide: derivative-chain
+PASS executable example matches guide: derivative-chain
+PASS defaults reproduce example: derivative-power
+PASS generated snippet matches guide: derivative-power
+PASS executable example matches guide: derivative-power
+PASS defaults reproduce example: derivative-exponential
+PASS generated snippet matches guide: derivative-exponential
+PASS executable example matches guide: derivative-exponential
+PASS defaults reproduce example: derivative-implies-continuity
+PASS generated snippet matches guide: derivative-implies-continuity
+PASS executable example matches guide: derivative-implies-continuity
+PASS defaults reproduce example: derivative-reciprocal
+PASS generated snippet matches guide: derivative-reciprocal
+PASS executable example matches guide: derivative-reciprocal
+PASS defaults reproduce example: derivative-monotonicity
+PASS generated snippet matches guide: derivative-monotonicity
+PASS executable example matches guide: derivative-monotonicity
+PASS defaults reproduce example: finite-cardinality-monotone
+PASS generated snippet matches guide: finite-cardinality-monotone
+PASS executable example matches guide: finite-cardinality-monotone
+PASS defaults reproduce example: finite-disjoint-union
+PASS generated snippet matches guide: finite-disjoint-union
+PASS executable example matches guide: finite-disjoint-union
+PASS defaults reproduce example: finite-image-cardinality
+PASS generated snippet matches guide: finite-image-cardinality
+PASS executable example matches guide: finite-image-cardinality
+PASS defaults reproduce example: finite-type-bijection
+PASS generated snippet matches guide: finite-type-bijection
+PASS executable example matches guide: finite-type-bijection
+PASS defaults reproduce example: finite-set-extensionality
+PASS generated snippet matches guide: finite-set-extensionality
+PASS executable example matches guide: finite-set-extensionality
+PASS defaults reproduce example: finite-inclusion-exclusion
+PASS generated snippet matches guide: finite-inclusion-exclusion
+PASS executable example matches guide: finite-inclusion-exclusion
+PASS defaults reproduce example: finite-filter-membership
+PASS generated snippet matches guide: finite-filter-membership
+PASS executable example matches guide: finite-filter-membership
+PASS defaults reproduce example: positive-count-witness
+PASS generated snippet matches guide: positive-count-witness
+PASS executable example matches guide: positive-count-witness
+PASS defaults reproduce example: sum-add-distribute
+PASS generated snippet matches guide: sum-add-distribute
+PASS executable example matches guide: sum-add-distribute
+PASS defaults reproduce example: sum-pointwise-congruence
+PASS generated snippet matches guide: sum-pointwise-congruence
+PASS executable example matches guide: sum-pointwise-congruence
+PASS defaults reproduce example: sum-pointwise-bound
+PASS generated snippet matches guide: sum-pointwise-bound
+PASS executable example matches guide: sum-pointwise-bound
+PASS defaults reproduce example: sum-range-endpoint
+PASS generated snippet matches guide: sum-range-endpoint
+PASS executable example matches guide: sum-range-endpoint
+PASS defaults reproduce example: sum-image-injective
+PASS generated snippet matches guide: sum-image-injective
+PASS executable example matches guide: sum-image-injective
+PASS defaults reproduce example: double-sum-swap
+PASS generated snippet matches guide: double-sum-swap
+PASS executable example matches guide: double-sum-swap
+PASS defaults reproduce example: product-multiply-distribute
+PASS generated snippet matches guide: product-multiply-distribute
+PASS executable example matches guide: product-multiply-distribute
+PASS defaults reproduce example: telescoping-sum
+PASS generated snippet matches guide: telescoping-sum
+PASS executable example matches guide: telescoping-sum
+PASS defaults reproduce example: sum-restrict-support
+PASS generated snippet matches guide: sum-restrict-support
+PASS executable example matches guide: sum-restrict-support
+PASS defaults reproduce example: finite-product-positive
+PASS generated snippet matches guide: finite-product-positive
+PASS executable example matches guide: finite-product-positive
+PASS defaults reproduce example: inductive-lower-invariant
+PASS generated snippet matches guide: inductive-lower-invariant
+PASS executable example matches guide: inductive-lower-invariant
+PASS defaults reproduce example: induction-exponential-bound
+PASS generated snippet matches guide: induction-exponential-bound
+PASS executable example matches guide: induction-exponential-bound
+PASS defaults reproduce example: strong-induction-contract
+PASS generated snippet matches guide: strong-induction-contract
+PASS executable example matches guide: strong-induction-contract
+PASS defaults reproduce example: predicate-invariant
+PASS generated snippet matches guide: predicate-invariant
+PASS executable example matches guide: predicate-invariant
+PASS defaults reproduce example: additive-recurrence
+PASS generated snippet matches guide: additive-recurrence
+PASS executable example matches guide: additive-recurrence
+PASS defaults reproduce example: geometric-recurrence
+PASS generated snippet matches guide: geometric-recurrence
+PASS executable example matches guide: geometric-recurrence
+PASS defaults reproduce example: monotone-successor
+PASS generated snippet matches guide: monotone-successor
+PASS executable example matches guide: monotone-successor
+PASS defaults reproduce example: induction-generalize
+PASS generated snippet matches guide: induction-generalize
+PASS executable example matches guide: induction-generalize
+PASS defaults reproduce example: constant-sum-induction
+PASS generated snippet matches guide: constant-sum-induction
+PASS executable example matches guide: constant-sum-induction
+PASS defaults reproduce example: list-nonnegative-induction
+PASS generated snippet matches guide: list-nonnegative-induction
+PASS executable example matches guide: list-nonnegative-induction
+PASS defaults reproduce example: rational-bound-positive-denominator
+PASS generated snippet matches guide: rational-bound-positive-denominator
+PASS executable example matches guide: rational-bound-positive-denominator
+PASS defaults reproduce example: linear-system-bound
+PASS generated snippet matches guide: linear-system-bound
+PASS executable example matches guide: linear-system-bound
+PASS defaults reproduce example: strict-linear-bound
+PASS generated snippet matches guide: strict-linear-bound
+PASS executable example matches guide: strict-linear-bound
+PASS defaults reproduce example: natural-linear-bound
+PASS generated snippet matches guide: natural-linear-bound
+PASS executable example matches guide: natural-linear-bound
+PASS defaults reproduce example: square-nonnegative
+PASS generated snippet matches guide: square-nonnegative
+PASS executable example matches guide: square-nonnegative
+PASS defaults reproduce example: product-nonnegative
+PASS generated snippet matches guide: product-nonnegative
+PASS executable example matches guide: product-nonnegative
+PASS defaults reproduce example: quadratic-sos-bound
+PASS generated snippet matches guide: quadratic-sos-bound
+PASS executable example matches guide: quadratic-sos-bound
+PASS defaults reproduce example: absolute-value-interval
+PASS generated snippet matches guide: absolute-value-interval
+PASS executable example matches guide: absolute-value-interval
+PASS defaults reproduce example: triangle-bound
+PASS generated snippet matches guide: triangle-bound
+PASS executable example matches guide: triangle-bound
+PASS defaults reproduce example: sum-upper-bounds
+PASS generated snippet matches guide: sum-upper-bounds
+PASS executable example matches guide: sum-upper-bounds
+PASS defaults reproduce example: positive-ratio
+PASS generated snippet matches guide: positive-ratio
+PASS executable example matches guide: positive-ratio
+PASS defaults reproduce example: reciprocal-order
+PASS generated snippet matches guide: reciprocal-order
+PASS executable example matches guide: reciprocal-order
+PASS defaults reproduce example: cross-multiply-positive
+PASS generated snippet matches guide: cross-multiply-positive
+PASS executable example matches guide: cross-multiply-positive
+PASS defaults reproduce example: convex-combination-bound
+PASS generated snippet matches guide: convex-combination-bound
+PASS executable example matches guide: convex-combination-bound
+PASS defaults reproduce example: minimum-bound
+PASS generated snippet matches guide: minimum-bound
+PASS executable example matches guide: minimum-bound
+PASS defaults reproduce example: analytic-bound-library-transfer
+PASS generated snippet matches guide: analytic-bound-library-transfer
+PASS executable example matches guide: analytic-bound-library-transfer
+PASS defaults reproduce example: integral-additivity
+PASS generated snippet matches guide: integral-additivity
+PASS executable example matches guide: integral-additivity
+PASS defaults reproduce example: integral-constant
+PASS generated snippet matches guide: integral-constant
+PASS executable example matches guide: integral-constant
+PASS defaults reproduce example: integral-nonnegative
+PASS generated snippet matches guide: integral-nonnegative
+PASS executable example matches guide: integral-nonnegative
+PASS defaults reproduce example: integral-comparison
+PASS generated snippet matches guide: integral-comparison
+PASS executable example matches guide: integral-comparison
+PASS defaults reproduce example: geometric-series-sum
+PASS generated snippet matches guide: geometric-series-sum
+PASS executable example matches guide: geometric-series-sum
+PASS defaults reproduce example: series-nonnegative
+PASS generated snippet matches guide: series-nonnegative
+PASS executable example matches guide: series-nonnegative
+PASS defaults reproduce example: series-comparison-summability
+PASS generated snippet matches guide: series-comparison-summability
+PASS executable example matches guide: series-comparison-summability
+PASS defaults reproduce example: limit-addition
+PASS generated snippet matches guide: limit-addition
+PASS executable example matches guide: limit-addition
+PASS defaults reproduce example: limit-multiplication
+PASS generated snippet matches guide: limit-multiplication
+PASS executable example matches guide: limit-multiplication
+PASS defaults reproduce example: limit-continuous-composition
+PASS generated snippet matches guide: limit-continuous-composition
+PASS executable example matches guide: limit-continuous-composition
+PASS defaults reproduce example: limit-uniqueness
+PASS generated snippet matches guide: limit-uniqueness
+PASS executable example matches guide: limit-uniqueness
+PASS defaults reproduce example: squeeze-sequence-zero
+PASS generated snippet matches guide: squeeze-sequence-zero
+PASS executable example matches guide: squeeze-sequence-zero
+PASS defaults reproduce example: continuous-addition
+PASS generated snippet matches guide: continuous-addition
+PASS executable example matches guide: continuous-addition
+PASS defaults reproduce example: continuous-composition
+PASS generated snippet matches guide: continuous-composition
+PASS executable example matches guide: continuous-composition
+PASS defaults reproduce example: continuous-reciprocal
+PASS generated snippet matches guide: continuous-reciprocal
+PASS executable example matches guide: continuous-reciprocal
+PASS defaults reproduce example: nat-int-order
+PASS generated snippet matches guide: nat-int-order
+PASS executable example matches guide: nat-int-order
+PASS defaults reproduce example: nat-real-add
+PASS generated snippet matches guide: nat-real-add
+PASS executable example matches guide: nat-real-add
+PASS defaults reproduce example: int-real-order
+PASS generated snippet matches guide: int-real-order
+PASS executable example matches guide: int-real-order
+PASS defaults reproduce example: cast-natural-subtraction
+PASS generated snippet matches guide: cast-natural-subtraction
+PASS executable example matches guide: cast-natural-subtraction
+PASS defaults reproduce example: natural-division-semantics
+PASS generated snippet matches guide: natural-division-semantics
+PASS executable example matches guide: natural-division-semantics
+PASS defaults reproduce example: cast-finite-sum
+PASS generated snippet matches guide: cast-finite-sum
+PASS executable example matches guide: cast-finite-sum
+PASS defaults reproduce example: cast-powers
+PASS generated snippet matches guide: cast-powers
+PASS executable example matches guide: cast-powers
+PASS defaults reproduce example: cast-positive-natural
+PASS generated snippet matches guide: cast-positive-natural
+PASS executable example matches guide: cast-positive-natural
+PASS defaults reproduce example: equivalence-two-directions
+PASS generated snippet matches guide: equivalence-two-directions
+PASS executable example matches guide: equivalence-two-directions
+PASS defaults reproduce example: existential-witness-bound
+PASS generated snippet matches guide: existential-witness-bound
+PASS executable example matches guide: existential-witness-bound
+PASS defaults reproduce example: extract-existential-witness
+PASS generated snippet matches guide: extract-existential-witness
+PASS executable example matches guide: extract-existential-witness
+PASS defaults reproduce example: contrapositive-structure
+PASS generated snippet matches guide: contrapositive-structure
+PASS executable example matches guide: contrapositive-structure
+PASS defaults reproduce example: case-split-interface
+PASS generated snippet matches guide: case-split-interface
+PASS executable example matches guide: case-split-interface
+PASS defaults reproduce example: function-extensionality
+PASS generated snippet matches guide: function-extensionality
+PASS executable example matches guide: function-extensionality
+PASS no runtime network calls
+PASS manifest contributes real Lean 4 language ID
+
+330 catalog/search/generation checks passed.
+PASS desktop mocked host: dedicated panel registered
+PASS desktop mocked host: CSP blocks runtime network connections
+PASS desktop mocked host: no unsafe-inline CSP
+PASS desktop mocked host: webview resource roots limited
+PASS desktop mocked host: complete bundled catalog delivered
+PASS desktop mocked host: automatic imports initially off
+PASS desktop mocked host: native snippet keeps tabstops
+PASS desktop mocked host: target range preserved with imports off
+PASS desktop mocked host: normal insertion undo boundaries
+PASS desktop mocked host: imports not silently inserted
+PASS desktop mocked host: clipboard contains imports only
+PASS desktop mocked host: unknown action ignored
+PASS desktop mocked host: replacement requires consent
+PASS desktop mocked host: last Lean target remembered
+PASS desktop mocked host: complete example includes import
+PASS desktop mocked host: example opens in Lean mode
+PASS desktop mocked host: QuickPick fuzzy search
+PASS desktop mocked host: commands registered
+PASS desktop mocked host: malformed setting rejected
+PASS desktop mocked host: explicit setting enabled
+PASS desktop mocked host: missing import added
+PASS desktop mocked host: license comment remains first
+PASS desktop mocked host: snippet range shifted after import insertion
+PASS desktop mocked host: imports and snippet join undo group
+PASS desktop mocked host: existing import not duplicated
+PASS desktop mocked host: invalid insertion location leaves document intact
+PASS desktop mocked host: automatic imports can be disabled
+
+30 desktop mocked extension-host checks passed.

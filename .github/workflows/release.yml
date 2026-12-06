@@ -1,0 +1,91 @@
+name: Prepare or publish a release
+on:
+  workflow_dispatch:
+    inputs:
+      publisher:
+        description: 'Registered publisher/namespace (leave blank for a local-publisher GitHub-only prerelease)'
+        required: false
+        default: ''
+        type: string
+      github_release:
+        description: 'Create the GitHub prerelease and attach the packages'
+        default: true
+        type: boolean
+      marketplace:
+        description: 'Publish to VS Code Marketplace (requires VSCE_PAT secret and registered publisher)'
+        default: false
+        type: boolean
+      open_vsx:
+        description: 'Publish to Open VSX (requires OVSX_PAT secret and matching namespace)'
+        default: false
+        type: boolean
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Validate publication settings before building
+        env:
+          PUBLISHER: ${{ inputs.publisher }}
+          MARKETPLACE: ${{ inputs.marketplace }}
+          OPEN_VSX: ${{ inputs.open_vsx }}
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const p = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          const publisher = process.env.PUBLISHER.trim();
+          if (publisher && !/^[A-Za-z0-9][A-Za-z0-9-]*$/.test(publisher)) throw new Error('Invalid publisher ID');
+          if (publisher) p.publisher = publisher;
+          const marketplace = process.env.MARKETPLACE === 'true', open = process.env.OPEN_VSX === 'true';
+          if ((marketplace || open) && p.publisher === 'leanrecipes-local') throw new Error('Register a publisher first; the local placeholder cannot be published.');
+          if (marketplace && !process.env.VSCE_PAT) throw new Error('Missing VSCE_PAT repository secret');
+          if (open && !process.env.OVSX_PAT) throw new Error('Missing OVSX_PAT repository secret');
+          fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');
+          JS
+      - run: npm ci
+      - run: npm run verify
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:ui
+      - run: npm run test:web
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          lake-package-directory: lean-tests
+      - run: lake -d lean-tests env node scripts/test-lean.cjs
+      - run: npm run build
+      - run: mkdir -p artifacts && node scripts/package.cjs "artifacts/leanrecipes-$(node -p 'require("./package.json").version').vsix"
+      - run: python3 scripts/archive.py artifacts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release-packages
+          path: artifacts/*
+      - name: Create GitHub prerelease
+        if: inputs.github_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p 'require("./package.json").version')
+          gh release create "v${VERSION}" artifacts/* --target "$GITHUB_SHA" --prerelease --title "LeanRecipes ${VERSION}" --notes-file RELEASE-NOTES.md
+      - name: Publish to VS Code Marketplace
+        if: inputs.marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          VERSION=$(node -p 'require("./package.json").version')
+          npx --no-install vsce publish --packagePath "artifacts/leanrecipes-${VERSION}.vsix"
+      - name: Publish to Open VSX
+        if: inputs.open_vsx
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          VERSION=$(node -p 'require("./package.json").version')
+          npx --yes ovsx@1.4.0 publish "artifacts/leanrecipes-${VERSION}.vsix" --pat "$OVSX_PAT"

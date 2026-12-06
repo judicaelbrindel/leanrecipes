@@ -1,0 +1,11 @@
+{
+  "version": "0.3.0",
+  "files": 30,
+  "bytes": 652344,
+  "sha256": "5e302bea750defdfa3eef6dfc31ebe2d1370c7dc1d146ce8e43cd6d9520ee16a",
+  "desktopAndBrowserEntriesPresent": true,
+  "sourceBundlesMatch": true,
+  "runtimeDependencies": 0,
+  "autoImportsDefault": false,
+  "registryPublicationPerformed": false
+}

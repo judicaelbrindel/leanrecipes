@@ -1,0 +1,16 @@
+# Add consenting co-maintainers here after granting appropriate repository access.
+# This file does not grant permissions or enforce review by itself.
+# Require code-owner approval, stale-approval dismissal and required checks in branch protection.
+* @judicaelbrindel
+
+# Technical/security-sensitive areas remain owner-reviewed unless explicitly delegated.
+/.github/ @judicaelbrindel
+/scripts/ @judicaelbrindel
+/src/ @judicaelbrindel
+/package.json @judicaelbrindel
+/package-lock.json @judicaelbrindel
+/lean-tests/lakefile.toml @judicaelbrindel
+/lean-tests/lean-toolchain @judicaelbrindel
+/data/compatibility.json @judicaelbrindel
+/CITATION.cff @judicaelbrindel
+/.zenodo.json @judicaelbrindel

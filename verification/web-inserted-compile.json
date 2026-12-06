@@ -1,0 +1,7 @@
+{
+  "scope": "Actual document produced by native insertion in the real VS Code web host, then checked by the separate reference Lean CLI; no in-browser Lean prover is claimed.",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "sha256": "130aa0780cb5d280ea078159c8095cf076146b89b04a77adbf537875997c51ed",
+  "exitCode": 0,
+  "log": "'certified_prime' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

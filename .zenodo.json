@@ -1,0 +1,11 @@
+{
+  "title": "LeanRecipes: Curated Proof Recipes for Lean 4 Formalization",
+  "upload_type": "software",
+  "description": "A local, MIT-licensed methodological VS Code extension for Lean 4: explained proof methods, reference examples and adaptable templates. A software archive is not a certification of mathematical novelty or a proof of priority. Cite the actual version and DOI assigned by Zenodo after a successful deposit.",
+  "creators": [{"name": "Brindel, Judicael", "orcid": "0009-0007-4590-9874", "affiliation": "Independent Researcher, Cotonou, Benin"}],
+  "license": "mit",
+  "access_right": "open",
+  "version": "0.3.0",
+  "keywords": ["Lean 4", "Mathlib", "formalization", "proof recipes", "VS Code"],
+  "related_identifiers": [{"identifier": "https://github.com/judicaelbrindel/leanrecipes", "relation": "isSupplementTo", "scheme": "url"}]
+}

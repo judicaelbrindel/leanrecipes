@@ -1,0 +1,8 @@
+{
+  "yamlFiles": [
+    "ci.yml",
+    "release.yml"
+  ],
+  "syntaxParsed": true,
+  "executedOnGitHub": false
+}

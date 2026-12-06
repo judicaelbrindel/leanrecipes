@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use LeanRecipes, please cite the archived software version you used."
+type: software
+title: "LeanRecipes: Curated Proof Recipes for Lean 4 Formalization"
+version: 0.3.0
+url: "https://github.com/judicaelbrindel/leanrecipes"
+repository-code: "https://github.com/judicaelbrindel/leanrecipes"
+license: MIT
+abstract: "A local methodological VS Code extension connecting mathematical objectives to explained Lean 4 proof methods, checked reference examples and adaptable templates. It is not a general automatic theorem prover."
+authors:
+  - family-names: Brindel
+    given-names: Judicael
+    orcid: "https://orcid.org/0009-0007-4590-9874"
+    affiliation: "Independent Researcher, Cotonou, Benin"

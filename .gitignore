@@ -5,3 +5,7 @@ lean-tests/.lake/
 *.ilean
 *.trace
 .DS_Store
+.vscode-test-web/
+artifacts/
+*.zip
+__pycache__/

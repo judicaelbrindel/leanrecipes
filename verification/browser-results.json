@@ -1,0 +1,28 @@
+{
+  "testedAt": "2026-12-05T23:53:22.953Z",
+  "engine": "Playwright Chromium",
+  "passed": 20,
+  "checks": [
+    "loads the full catalog",
+    "methodological sections rendered",
+    "typo-tolerant intent search",
+    "documented certificate code displayed",
+    "snippet preview preserves tabstops",
+    "all action buttons send guide IDs",
+    "mobile layout has no horizontal page overflow",
+    "missing objective explicitly reported",
+    "domain filtering",
+    "objective clarification selects the certificate workflow",
+    "guided path is persisted",
+    "guided selection clears to the full catalog",
+    "manual search leaves guided mode",
+    "state persisted locally",
+    "insertion target displayed",
+    "wide layout remains bounded",
+    "automatic import option sends an explicit boolean",
+    "host setting controls the import checkbox",
+    "no browser script errors",
+    "catalog text is not interpreted as HTML"
+  ],
+  "scope": "Real browser bundle; mocked VS Code messaging, not a real extension host"
+}

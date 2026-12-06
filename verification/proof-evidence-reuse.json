@@ -1,0 +1,5 @@
+{
+  "examples": 100,
+  "allDigestsMatch": true,
+  "note": "Examples and imports unchanged from the recorded 0.2.0 full audit. The actual browser-inserted Lucas example was additionally compiled for 0.3.0."
+}

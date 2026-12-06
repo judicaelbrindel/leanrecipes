@@ -1,0 +1,23 @@
+{
+  "testedAt": "2026-12-05T23:12:55.635Z",
+  "completedAt": "2026-12-05T23:13:31.778Z",
+  "passed": 13,
+  "checks": [
+    "web-worker extension activates and loads the real webview",
+    "all one hundred recipes visible",
+    "real-host fuzzy search selects Lucas guide",
+    "complete example opens in a real Lean-mode editor",
+    "complete example includes exact imports and certificate",
+    "automatic imports start disabled",
+    "native snippet activates first tabstop",
+    "native Tab navigation reaches candidate number",
+    "automatic import and proof inserted in the actual document",
+    "one Undo removes both import and snippet",
+    "insertion still works after undo with no duplicate imports",
+    "repeated insertion does not duplicate an existing import",
+    "automatic imports can be disabled in the real host"
+  ],
+  "scope": "Real Microsoft VS Code web workbench and browser-worker extension host, Chromium headless. No Lean proof checker executed. The repeated theorem name tests editing only, not validity of the adapted document.",
+  "vscodeCommit": "fd90a6deb021003d28f232fd2199a70348aa3d28",
+  "notes": []
+}

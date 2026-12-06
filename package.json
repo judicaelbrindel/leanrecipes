@@ -1,43 +1,57 @@
 {
   "name": "leanrecipes",
   "displayName": "LeanRecipes",
-  "description": "100 curated Lean 4 proof recipes, guided objective paths and documented code templates. Fully local, no AI service.",
-  "version": "0.2.0",
+  "description": "100 curated Lean 4 proof recipes with explained methods, adaptable templates and optional automatic imports. Desktop and web extension.",
+  "version": "0.3.0",
   "publisher": "leanrecipes-local",
   "license": "MIT",
   "author": "Judicael Brindel",
+  "repository": { "type": "git", "url": "https://github.com/judicaelbrindel/leanrecipes.git" },
+  "homepage": "https://github.com/judicaelbrindel/leanrecipes#readme",
+  "bugs": { "url": "https://github.com/judicaelbrindel/leanrecipes/issues" },
   "engines": { "vscode": "^1.95.0" },
   "categories": ["Education", "Snippets", "Programming Languages"],
   "keywords": ["Lean", "Lean 4", "Mathlib", "proof", "mathematics", "templates"],
   "main": "./dist/extension.js",
-  "extensionKind": ["workspace"],
+  "browser": "./dist/web-extension.js",
+  "extensionKind": ["ui", "workspace"],
   "activationEvents": ["onLanguage:lean4"],
   "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": { "supported": true } },
   "contributes": {
+    "languages": [{ "id": "lean4", "aliases": ["Lean 4", "Lean"], "extensions": [".lean"] }],
     "viewsContainers": { "activitybar": [{ "id": "leanrecipes", "title": "LeanRecipes", "icon": "media/icon.svg" }] },
     "views": { "leanrecipes": [{ "id": "leanrecipes.guides", "name": "Proof guides", "type": "webview" }] },
     "commands": [
       { "command": "leanrecipes.search", "title": "LeanRecipes: Find a Proof Guide" },
       { "command": "leanrecipes.open", "title": "LeanRecipes: Open Methodological Assistant" }
     ],
+    "configuration": {
+      "title": "LeanRecipes",
+      "properties": {
+        "leanrecipes.autoImports": {
+          "type": "boolean", "default": false, "scope": "window",
+          "markdownDescription": "Add missing explicit imports when inserting a recipe. Off by default. Existing imports are not reordered or removed. Ambiguous headers require manual review."
+        }
+      }
+    },
     "snippets": [{ "language": "lean4", "path": "./generated/lean.code-snippets" }]
   },
   "scripts": {
     "generate": "node scripts/generate.cjs",
     "build": "npm run generate && node scripts/build.cjs",
     "check": "tsc --noEmit",
-    "test": "node scripts/test.cjs",
+    "test": "node scripts/test.cjs && node scripts/test-imports.cjs && node scripts/test-extension.cjs browser && npm run test:governance",
+    "test:governance": "python3 scripts/test_community.py && node scripts/test-community-github.cjs && node scripts/test-community-integration.cjs",
     "test:ui": "node scripts/test-ui.cjs",
     "test:lean": "node scripts/test-lean.cjs",
+    "test:web": "node scripts/test-web-host.cjs",
     "verify": "npm run build && npm run check && npm test",
     "package": "npm run verify && node scripts/package.cjs"
   },
+  "overrides": { "@vscode/vsce": { "minimatch": "11.0.10" } },
   "devDependencies": {
-    "@types/node": "22.10.2",
-    "@types/vscode": "1.95.0",
-    "@vscode/vsce": "4.1.1",
-    "esbuild": "0.28.2",
-    "playwright": "1.65.2",
-    "typescript": "5.7.3"
+    "@types/node": "22.10.2", "@types/vscode": "1.95.0",
+    "@vscode/test-web": "0.0.81", "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2", "playwright": "1.65.2", "typescript": "5.7.3"
   }
 }

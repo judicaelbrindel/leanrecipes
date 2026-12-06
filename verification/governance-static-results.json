@@ -1,0 +1,19 @@
+{
+  "workflowYamlParsed": [
+    "release.yml",
+    "issue-to-pr.yml",
+    "pr-verification-status.yml",
+    "update-lean.yml",
+    "reviewed-automerge.yml",
+    "ci.yml"
+  ],
+  "allActionRefsPinned": true,
+  "formMatchesConverter": true,
+  "cffOfficialSchema": "CFF 1.2.0",
+  "cffSchemaURL": "https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json",
+  "cffSchemaSHA256": "0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b",
+  "cffValidated": true,
+  "zenodoLiveIngestionTested": false,
+  "remoteActionsExecuted": false,
+  "scope": "Local schema/syntax validation only, not a GitHub execution or Zenodo deposit."
+}

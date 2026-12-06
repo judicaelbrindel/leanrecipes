@@ -1,0 +1,116 @@
+name: Propose a Lean 4 recipe
+description: Submit an explained proof without Git or TypeScript. A maintainer reviews every proposal.
+title: '[Recipe] '
+labels: ['new-recipe']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write the explanation in English. This form does not execute Lean or publish a recipe.
+        After triage, a maintainer can add `recipe-ready` to prepare a pull request and run CI.
+        The initial adapter supports Mathlib imports followed by one named top-level theorem.
+        More complex modules can be discussed here and adapted in a maintainer PR.
+  - type: input
+    id: recipe_title
+    attributes:
+      label: Recipe title
+      placeholder: Prove a bound using an explicit invariant
+    validations:
+      required: true
+  - type: input
+    id: domain
+    attributes:
+      label: Mathematical domain
+      placeholder: Arithmetic, Inequalities, Derivatives, or another precise domain
+    validations:
+      required: true
+  - type: dropdown
+    id: route
+    attributes:
+      label: Objective path
+      options:
+        - primality
+        - inequalities
+        - numeric-types
+        - induction
+        - finite-sums
+        - counting
+        - certification
+        - limits
+        - derivatives
+        - integrals-series
+        - proof-structure
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Summary and goal
+      description: State exactly what is proved and when the method is useful.
+    validations:
+      required: true
+  - type: textarea
+    id: prerequisites
+    attributes:
+      label: Prerequisites
+      description: Required mathematical hypotheses and library assumptions, one per line.
+    validations:
+      required: true
+  - type: textarea
+    id: strategy
+    attributes:
+      label: Proof strategy
+      description: Explain why the method works, not merely which tactic to run.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Proof steps
+      description: One proof stage per line.
+    validations:
+      required: true
+  - type: textarea
+    id: lean_code
+    attributes:
+      label: Lean code
+      description: Mathlib import lines first, then exactly one column-zero named theorem; no namespace wrappers or proof holes.
+      render: lean
+    validations:
+      required: true
+  - type: textarea
+    id: adaptation
+    attributes:
+      label: Adaptation instructions
+      description: Which mathematical data may change? Which hypotheses and proof steps need fresh checking? Only the theorem name is turned into a native tabstop automatically.
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: Limitations
+      description: Failure cases and remaining proof obligations, one per line.
+    validations:
+      required: true
+  - type: textarea
+    id: tactics
+    attributes:
+      label: Tactics and roles
+      description: One tactic or lemma per line, using name | explanation.
+      placeholder: 'omega | Discharges the resulting natural-number arithmetic.'
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Optional HTTPS source URLs, one per line. Explain third-party provenance in the issue discussion where needed.
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License and provenance
+      options:
+        - label: I have the right to contribute this content under the MIT license.
+          required: true
+        - label: I understand that compilation does not replace mathematical and editorial review.
+          required: true

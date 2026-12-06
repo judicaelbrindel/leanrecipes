@@ -1,0 +1,6 @@
+{
+  "json.schemas": [
+    { "fileMatch": ["/data/guides/*.json"], "url": "./schemas/guides.schema.json" },
+    { "fileMatch": ["/data/paths.json"], "url": "./schemas/paths.schema.json" }
+  ]
+}

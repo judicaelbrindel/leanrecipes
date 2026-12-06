@@ -1,6 +1,6 @@
 # LeanRecipes — 100 curated proof recipes
 
-Version 0.2.0: 100 recipes, 11 domains, 11 local objective paths.
+Version 0.3.0: 100 recipes, 11 domains, 11 local objective paths.
 
 17 Workflow recipes expose several proof stages; 83 Building block recipes cover reusable supporting steps. This is an editorial selection, not a statistical ranking or a claim to cover all research mathematics.
 

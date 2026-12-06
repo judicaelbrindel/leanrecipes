@@ -1,0 +1,29 @@
+PASS browser mocked host: dedicated panel registered
+PASS browser mocked host: CSP blocks runtime network connections
+PASS browser mocked host: no unsafe-inline CSP
+PASS browser mocked host: webview resource roots limited
+PASS browser mocked host: complete bundled catalog delivered
+PASS browser mocked host: automatic imports initially off
+PASS browser mocked host: native snippet keeps tabstops
+PASS browser mocked host: target range preserved with imports off
+PASS browser mocked host: normal insertion undo boundaries
+PASS browser mocked host: imports not silently inserted
+PASS browser mocked host: clipboard contains imports only
+PASS browser mocked host: unknown action ignored
+PASS browser mocked host: replacement requires consent
+PASS browser mocked host: last Lean target remembered
+PASS browser mocked host: complete example includes import
+PASS browser mocked host: example opens in Lean mode
+PASS browser mocked host: QuickPick fuzzy search
+PASS browser mocked host: commands registered
+PASS browser mocked host: malformed setting rejected
+PASS browser mocked host: explicit setting enabled
+PASS browser mocked host: missing import added
+PASS browser mocked host: license comment remains first
+PASS browser mocked host: snippet range shifted after import insertion
+PASS browser mocked host: imports and snippet join undo group
+PASS browser mocked host: existing import not duplicated
+PASS browser mocked host: invalid insertion location leaves document intact
+PASS browser mocked host: automatic imports can be disabled
+
+30 browser mocked extension-host checks passed.
